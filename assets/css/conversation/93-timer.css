@@ -1,0 +1,46 @@
+/* L2 · components -- 93-timer
+ * 5.3.0: 基础 .dcui-block-clock 覆盖限定 html[data-dcui-theme]；mono / pill 档位仍对所有预设生效。
+ *
+ * 5.2.0 会话机制层：计时（标准 / 等宽 / 胶囊）。
+ * 宿主计时钩子：span[class*="_durationNumber"]（本轮时长）、
+ * span[class*="_timeStart|_timeEnd"]（消息时间）、[data-clock]。
+ * 我们自己的 .dcui-block-clock 徽标在 global/50-clock.css 里有基线样式，
+ * 这里把默认态从胶囊改成淡色文本，胶囊只留给 timer=pill。
+ */
+
+/* 宿主的所有计时数字一律等宽 */
+[data-chat-flow] :is([class*="_durationNumber"], [class*="_timeStart"], [class*="_timeEnd"], [data-clock]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 块计时徽标：默认淡色文本（去掉 50-clock 的胶囊外观） */
+html[data-dcui-theme] .dcui-block-clock {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--dcui-fg-faint);
+}
+html[data-dcui-theme] .dcui-block-clock:not([data-done="1"]) { color: var(--dcui-state-busy); }
+html[data-dcui-theme] .dcui-block-clock[data-done="1"] { color: var(--dcui-fg-faint); border-color: transparent; }
+
+/* mono 档：等宽字体 + 方括号 [12s]（::before 原为脉冲点，改成左括号） */
+html[data-dcui-timer="mono"] .dcui-block-clock {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html[data-dcui-timer="mono"] .dcui-block-clock::before {
+  content: "[";
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  animation: none;
+}
+html[data-dcui-timer="mono"] .dcui-block-clock::after { content: "]"; }
+
+/* pill 档：小胶囊（底 --dcui-surface-sunken、1px 边框、pill 圆角、padding 0 6px） */
+html[data-dcui-timer="pill"] .dcui-block-clock {
+  padding: 0 6px;
+  border: 1px solid var(--dcui-stroke);
+  border-radius: var(--dcui-radius-pill);
+  background: var(--dcui-surface-sunken);
+}

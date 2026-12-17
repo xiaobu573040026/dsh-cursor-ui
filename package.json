@@ -1,0 +1,51 @@
+{
+  "name": "dsh-cursor-ui",
+  "version": "8.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH会话样式美化小布定制：全局皮肤 + 会话样式双层体系，Cursor/Codex/Claude/Gemini 四模板 + 216 项设定 + 节日彩蛋；纯注入零运行时依赖。实测 DSH 0.3.0-rc.3 / Windows 11。",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "ABOUT.md",
+    "CHANGELOG.md",
+    "DESIGN-SYSTEM.md",
+    "DELIVERY.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "theme",
+    "skin",
+    "会话样式",
+    "小布定制"
+  ],
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-goal"
+      ]
+    }
+  }
+}

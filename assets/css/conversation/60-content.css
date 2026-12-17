@@ -1,0 +1,167 @@
+/* L2 · components -- 60-content */
+
+[data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  max-width: var(--dcui-bubble-max);
+  border-radius: var(--dcui-bubble-radius);
+  background: var(--dcui-surface);
+  color: var(--dcui-fg);
+  padding: var(--dcui-space-2) var(--dcui-space-3);
+}
+/*
+ * 会话正文的字号与行高。
+ * 两个值都带 fallback：只要其中一个变量没定义，整条声明就会失效，
+ * 那样连另一个也会跟着丢 —— 这类"整块规则失效"最难查，所以逐个兜底。
+ */
+/* 消息之间的纵向间距。四套模板取值不同（14/16/22/20），这是"疏密气质"的一部分。 */
+html[data-dcui-theme] [data-chat-flow] > * + *,
+html[data-dcui-msg] [data-chat-flow] > * + * {
+  margin-top: var(--dcui-msg-gap, 16px);
+}
+
+[data-chat-flow] :is(p, li, td, th) {
+  font-size: var(--dcui-body-fs, 16px);
+  line-height: var(--dcui-leading-normal, 1.6);
+}
+
+/* 对话列宽：只约束整列宽度并居中，不动单条消息内部排版。
+   用户气泡的 max-width 由 --dcui-bubble-max 单独管，两者互不干扰。 */
+[data-chat-flow] {
+  max-width: var(--dcui-lane-max, 780px);
+  margin-left: auto;
+  margin-right: auto;
+}
+[data-chat-flow] pre {
+  font-size: var(--dcui-code-fs, 13px);
+  border: 1px solid var(--dcui-stroke);
+  border-radius: var(--dcui-card-radius);
+  background: var(--dsw-alias-markdown-code-block);
+  overflow: auto;
+}
+[data-chat-flow] :not(pre) > code {
+  font-size: var(--dcui-code-fs, 13px);
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  background: var(--dsw-alias-markdown-inline-code);
+}
+[data-chat-flow] table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--dcui-stroke);
+  border-radius: var(--dcui-card-radius);
+  overflow: hidden;
+}
+[data-chat-flow] :is(th, td) { padding: 6px var(--dcui-space-3); border-color: var(--dcui-stroke); }
+[data-chat-flow] th { background: var(--dcui-surface-sunken); color: var(--dcui-fg); font-weight: 600; }
+[data-chat-flow] blockquote {
+  margin: var(--dcui-space-2) 0;
+  padding: var(--dcui-space-1) 0 var(--dcui-space-1) var(--dcui-space-3);
+  border-left: 3px solid var(--dsw-alias-border-l3);
+  color: var(--dcui-fg-muted);
+}
+[data-chat-flow] hr { border: 0; border-top: 1px solid var(--dcui-stroke); margin: var(--dcui-space-4) 0; }
+
+[data-chat-flow] [data-variant="others"][data-state="running"] {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--dcui-state-busy) 55%, transparent) 0 2px, transparent 2px);
+}
+[data-chat-flow] [data-variant="others"][data-state="ok"] {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--dcui-state-done) 45%, transparent) 0 2px, transparent 2px);
+}
+[data-chat-flow] [data-variant="others"][data-state="error"] {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--dcui-state-error) 60%, transparent) 0 2px, transparent 2px);
+}
+[data-chat-flow] [data-error] { color: var(--dcui-state-error); }
+
+[data-chat-flow] [data-clock],
+[data-chat-flow] [data-chat-running] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--dcui-fg-faint);
+}
+[data-chat-flow] [data-chat-running] { color: var(--dcui-state-busy); }
+[data-chat-flow] [data-state="running"] [data-shimmer-decoration] { background-color: var(--dcui-state-busy); }
+
+[data-chat-flow] [data-chat-flow-kind="turn-process"] { --dsw-alias-label-secondary: var(--dcui-accent); }
+[data-chat-flow] [data-chat-flow-kind="tool-call"] { --dsw-alias-label-secondary: var(--dcui-accent); }
+[data-chat-flow] [data-variant="others"] { --dsw-alias-label-secondary: var(--dcui-accent); }
+[data-chat-flow] [data-chat-flow-kind="turn-process"] [data-slot="conversation.chat.reasoning.body"] {
+  --dsw-alias-label-tertiary: var(--dcui-accent);
+  color: var(--dcui-fg-muted);
+}
+
+html:not([data-dcui-skin="0"]) ::selection {
+  background: var(--dsw-alias-bg-document-selection, var(--dcui-accent));
+}
+html:not([data-dcui-skin="0"]) ::-webkit-scrollbar {
+  width: var(--dsh-scrollbar-width, 10px);
+  height: var(--dsh-scrollbar-width, 10px);
+}
+html:not([data-dcui-skin="0"]) ::-webkit-scrollbar-track { background: transparent; }
+html:not([data-dcui-skin="0"]) ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--dcui-radius-pill);
+  background: var(--dsh-scrollbar-thumb, var(--dsw-alias-scrollbar-bg-l1));
+  background-clip: content-box;
+}
+html:not([data-dcui-skin="0"]) ::-webkit-scrollbar-thumb:hover {
+  background: var(--dsh-scrollbar-thumb-hover, var(--dsw-alias-scrollbar-hover-l1));
+  background-clip: content-box;
+}
+
+html[data-dcui-offscreen="1"] [data-chat-anchor-key][data-dcui-far="1"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+@media (max-width: 520px) {
+  .dcui-dock-inner { flex-wrap: wrap; }
+}
+
+/* 7.57.0 · 子调用行反馈：工具子调用行（宿主 data-chat-call-id）hover 背景反馈 */
+html[data-dcui-call-row-tint="on"] [data-chat-call-id]:hover {
+  background: var(--dcui-hover);
+}
+
+/* 7.61.0 · 可检视块反馈：带检视范围的工具块（宿主 data-inspect-scope）hover 虚线轮廓，提示可检视 */
+html[data-dcui-inspect-scope="on"] [data-inspect-scope]:hover {
+  outline: 1px dashed var(--dcui-stroke-bold);
+  outline-offset: 2px;
+}
+
+/* 7.63.0 · 会话区淡染：会话区根（region=chat）极淡强调色底色，聚焦会话主区 */
+html[data-dcui-region-tint="on"] [data-conversation-region="chat"] {
+  background: color-mix(in srgb, var(--dcui-accent) 4%, transparent);
+}
+
+/* 7.65.0 · 错误轮次标记：出错/超长/重试轮次（flow-kind）左侧错误色竖条（:is 防多段选择器超长） */
+html[data-dcui-error-turn="on"] :is([data-chat-flow-kind="turn-error"],[data-chat-flow-kind="turn-max-tokens"],[data-chat-flow-kind="model-retry"]) {
+  box-shadow: inset 3px 0 0 var(--dcui-state-error);
+  padding-left: 6px;
+}
+
+/* 7.65.0 · 系统流项淡化：context/command/compaction 等系统行压淡，突出用户与助手内容（拆两条防超长） */
+html[data-dcui-sys-line-dim="on"] :is([data-chat-flow-kind="context"],[data-chat-flow-kind="command"],[data-chat-flow-kind="compaction"]) {
+  opacity: 0.72;
+}
+html[data-dcui-sys-line-dim="on"] :is([data-chat-flow-kind="manual-compaction"],[data-chat-flow-kind="inherited-history"]) {
+  opacity: 0.72;
+}
+
+/* 7.66.0 · 折叠头反馈：通用折叠块头部（宿主 disclosure-header）hover 背景，整块可点提示 */
+html[data-dcui-head-hover="on"] [data-disclosure-header]:hover {
+  background: var(--dcui-hover);
+  border-radius: 6px;
+}
+
+
+/* 7.67.0 · 过程组紧凑：过程组内容（宿主 data-step-process-content）行距收紧，长工具链少占屏 */
+html[data-dcui-group-compact="on"] [data-step-process-content] {
+  line-height: 1.45;
+}
+
+/* 7.67.0 · 会话滚动条隐藏：会话滚动体（宿主 data-conversation-scroll）去滚动条，与侧栏/输入框滚动条隐藏配套 */
+html[data-dcui-scroll-hide="on"] [data-conversation-scroll] {
+  scrollbar-width: none;
+}
+html[data-dcui-scroll-hide="on"] [data-conversation-scroll]::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,181 @@
+/* L2 · components -- 20-popover */
+
+/*
+ * 浮层。之前"看不到样式"的根因不在这些规则，而在 00-tokens.css 里一个未闭合的
+ * 注释把整个 :root 吞掉了 —— 所有 --dcui-* 变量都没定义，背景/边框/阴影自然全丢。
+ * 现在变量生效，这里再补一层对比度：更实的阴影、更清晰的边框、分组标题。
+ */
+.dcui-pop {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - var(--dcui-space-5, 24px)));
+  /* 固定高度上限 + 内部滚动：内容再多也不长高（内联 maxHeight 会覆盖这一行，值相同）。 */
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* 滚动条出现/消失时预留槽位，避免内容宽度跳一下。 */
+  scrollbar-gutter: stable;
+  padding: var(--dcui-space-3, 12px) var(--dcui-space-3, 12px) var(--dcui-space-2, 8px);
+  /* 边框用最深一档：l2 在近白背景上看不见，浮层会显得"糊在页面上"。
+     圆角 12px 对齐老插件的 #dcui-panel（之前 14px 偏大，观感更松散）。 */
+  border: 1px solid var(--dcui-stroke-bold, var(--dcui-stroke-strong));
+  border-radius: var(--dcui-radius-panel, 12px);
+  /*
+   * 背景必须不透明。原来只写 background: var(--dcui-surface-raised)，
+   * 而宿主的 bg-layer-* 在部分主题下是半透明的 —— 结果浮层能透出后面的对话内容。
+   * 这里先铺一层实色 base，再把 layer-3 叠上去：layer 半透明也没关系，
+   * 底下已经有实色兜底，视觉上一定是一个实心面板。
+   */
+  background-color: var(--dsw-alias-bg-base, var(--dsw-alias-bg-layer-1));
+  background-image: linear-gradient(
+    var(--dsw-alias-bg-layer-3, transparent),
+    var(--dsw-alias-bg-layer-3, transparent)
+  );
+  /* 对齐老插件的 0 8px 24px rgba(0,0,0,0.12)，再加一层近阴影把面板"托起来"。 */
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 0.14),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  color: var(--dcui-fg, inherit);
+  font-size: var(--dcui-font-sm, 12px);
+  line-height: var(--dcui-leading-normal, 1.6);
+  outline: none;
+  overscroll-behavior: contain;
+}
+
+.dcui-pop-head {
+  display: flex;
+  align-items: center;
+  gap: var(--dcui-space-2, 8px);
+  margin: 0 0 var(--dcui-space-3, 12px);
+  padding: 0 0 var(--dcui-space-2, 8px);
+  border-bottom: 1px solid var(--dcui-stroke);
+}
+
+.dcui-pop-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--dcui-font-md, 13px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--dcui-fg, inherit);
+}
+
+.dcui-pop-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dcui-radius-sm, 6px);
+  background: transparent;
+  color: var(--dcui-fg-muted, inherit);
+  cursor: pointer;
+  transition: background var(--dcui-dur-fast, 90ms) var(--dcui-ease, ease);
+}
+.dcui-pop-close:hover { background: var(--dcui-hover); color: var(--dcui-fg, inherit); }
+
+/*
+ * 分组标题。中文没有大小写，uppercase + 字距在这里只会让字变怪；
+ * 改成"小号 + 中等粗细 + 次要色"，靠字号和颜色分层，不靠变形。
+ */
+.dcui-group-title {
+  margin: var(--dcui-space-3, 12px) 0 var(--dcui-space-1, 4px);
+  font-size: var(--dcui-font-xs, 11px);
+  font-weight: 600;
+  color: var(--dcui-fg-muted);
+}
+.dcui-group-title:first-child { margin-top: 0; }
+
+.dcui-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dcui-space-2, 8px);
+  min-height: var(--dcui-control-h, 28px);
+  /* 老插件是 margin:9px 0；用 space-2(8/10) 保持栅格，视觉密度接近。 */
+  margin: var(--dcui-space-2, 8px) 0;
+}
+.dcui-row > span { flex: 1; min-width: 0; }
+
+.dcui-hint {
+  margin: var(--dcui-space-1, 4px) 0 var(--dcui-space-2, 8px);
+  font-size: var(--dcui-font-xs, 11px);
+  line-height: 1.5;
+  color: var(--dcui-fg-faint);
+}
+
+.dcui-sep {
+  height: 1px;
+  margin: var(--dcui-space-3, 12px) 0;
+  background: var(--dcui-stroke);
+}
+
+/* 操作行：恢复默认占满整行，比缩在右下角好点。 */
+.dcui-row-actions { margin-top: var(--dcui-space-1, 4px); }
+.dcui-chip-wide {
+  flex: 1;
+  justify-content: center;
+}
+
+
+/* 7.0.0 选项卡版：横滑 tab 栏，粘性固定顶部，单一行不换行。 */
+.dcui-panel-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 6px 6px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--dcui-surface);
+  border-bottom: 1px solid var(--dcui-stroke);
+}
+.dcui-panel-tabs-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.dcui-panel-tabs-row::-webkit-scrollbar { display: none; }
+.dcui-panel-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--dcui-font-xs, 11px);
+  padding: 3px 9px;
+}
+
+
+/* 7.0.0 布局打磨：新选项卡栏已接管导航，隐藏旧工作区分类 tab 行，消除双层导航。 */
+.dcui-ws-tabs { display: none !important; }
+
+
+
+
+/* 7.2.0 预设风格方案：单一选项框（下拉）替代平铺卡片，省空间。 */
+.dcui-preset-pick { gap: 8px; }
+.dcui-preset-pick .dcui-select { flex: 1; min-width: 0; }
+.dcui-preset-desc { margin-top: 2px; opacity: .75; }
+
+
+/* 7.3.0 选项卡左右控制箭头：固定两侧，点击循环切换 tab。 */
+.dcui-tab-arrow {
+  flex: 0 0 20px; width: 20px; height: 22px; padding: 0;
+  border: 1px solid var(--dcui-stroke); border-radius: var(--dcui-radius-sm, 6px);
+  background: var(--dcui-surface); color: var(--dcui-fg); font-size: 15px; line-height: 1;
+  cursor: pointer;
+}
+.dcui-tab-arrow:hover { border-color: var(--dcui-accent); color: var(--dcui-accent); }
+.dcui-panel-tabs-row { flex: 1; min-width: 0; }
+
+/* 7.8.0 · 搜索命中计数：与「展开/折叠全部」同排，靠右显示 N 项匹配 */
+.dcui-search-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--dcui-fg-muted);
+  white-space: nowrap;
+}

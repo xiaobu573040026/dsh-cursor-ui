@@ -1,0 +1,447 @@
+[
+ {
+  "k": "actions-reveal",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "animating",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-anchor-key",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "chat-call-id",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-flow",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "chat-flow-key",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "chat-flow-kind",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "chat-following-tail",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-group-key",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "chat-group-part",
+  "css": false,
+  "skin": true
+ },
+ {
+  "k": "chat-history",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "chat-motion",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-node-key",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "chat-running",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "chat-steering-batch",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-turn",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "chat-turn-spacer",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "clock",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "code-block-banner",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "code-block-content",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "code-wrap",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "composer-card",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "composer-dock",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "composer-input",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "composer-overlay",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "composer-placeholder",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "composer-seat",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "composer-stat",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "content-phase",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "conversation-content",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "conversation-header-leading",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "conversation-region",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "conversation-scroll",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "conversation-session",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "conversation-tabs",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "disclosure-header",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "disclosure-row",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "dragging",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "ds-dark-theme",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "error",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "expandable",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "expanded",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "global-panel",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "group-expanded-mode",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "holding",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "input-scroll",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "inspect-scope",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "line-numbers",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "message-attachments",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "message-bubble",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "open",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "pending-steering",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "phase",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "placeholder",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "platform",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "preview",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "process-activity",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "rightbar-col",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "rightbar-collapsed",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "rightbar-fullscreen",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "sending",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "shell-bottom",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "shell-leading",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "shell-overlay",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "sidebar-collapsed",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "sidebar-drawer",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "sidebar-scrollport",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "slot",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "state",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "step-process",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "step-process-body",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "step-process-chevron",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "step-process-content",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "step-process-icon",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "streaming",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "subcalls",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "subcalls-omitted",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "submission-echo",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "testid",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "text-interaction-surface",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "tool",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "turn-process",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "turn-process-messages",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "turn-process-subagents",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "turn-process-tool-calls",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "turn-tail",
+  "css": false,
+  "skin": false
+ },
+ {
+  "k": "variant",
+  "css": true,
+  "skin": true
+ },
+ {
+  "k": "window-drag",
+  "css": true,
+  "skin": false
+ },
+ {
+  "k": "windows-titlebar",
+  "css": true,
+  "skin": false
+ }
+]

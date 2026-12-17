@@ -1,0 +1,112 @@
+/* L2 · components -- 94-motion
+ * 5.3.0: 运行态入场动画限定 html[data-dcui-theme]；fx=rich 与 motion=off 仍对所有预设生效。
+ *
+ * 5.2.0 会话机制层：动效。
+ *   1) 五个关键帧（dcui-enter / dcui-pulse / dcui-sweep / dcui-shimmer / dcui-blink）
+ *   2) 消息入场只在运行态（html[data-dcui-busy="1"]）播放，首屏不闪
+ *   3) fx=rich：思考块标题 shimmer、状态行流光、运行图标呼吸
+ *   4) motion=off 与 prefers-reduced-motion 下把所有我们加的 animation/transition 归零
+ *      （选择器覆盖宿主元素本身，不只 .dcui-*；同特异性、靠文件顺序在后取胜）
+ * 不用通配符：verify-perf 禁 *，[data-chat-flow] 的直接子元素都是 div。
+ */
+
+@keyframes dcui-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes dcui-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.86); } }
+@keyframes dcui-sweep { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+@keyframes dcui-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes dcui-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* 消息进入：只在运行态播放（首屏 busy 未置位，不闪） */
+html[data-dcui-theme][data-dcui-busy="1"] [data-chat-flow] > div {
+  animation: dcui-enter var(--dcui-dur-slow) var(--dcui-ease) both;
+}
+
+/* fx=rich：思考块标题 shimmer */
+html[data-dcui-fx="rich"] [data-chat-flow] [data-variant="think"] [data-disclosure-row] {
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dcui-accent) 12%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: dcui-shimmer var(--dcui-shimmer-dur) linear infinite;
+}
+
+/* fx=rich：状态行底部流光 */
+html[data-dcui-fx="rich"] [data-chat-flow] [data-chat-running]:not([data-holding])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 2px;
+  border-radius: var(--dcui-radius-pill);
+  background: linear-gradient(90deg, transparent, var(--dcui-accent), transparent);
+  animation: dcui-sweep 1.8s linear infinite;
+}
+
+/* fx=rich：运行鲸鱼图标呼吸 */
+html[data-dcui-fx="rich"] [data-chat-running] [class*="_runningIcon"] {
+  animation: dcui-blink 2s ease-in-out infinite;
+}
+
+/* ── motion=off：所有我们加的 animation / transition 归零 ─────────────── */
+html[data-dcui-motion="off"] [data-chat-flow] > div,
+html[data-dcui-motion="off"] [data-composer-card] {
+  animation: none;
+  transition: none;
+}
+html[data-dcui-motion="off"] [data-chat-flow] [data-state="running"] [data-disclosure-row] > [class*="_leading"] {
+  animation: none;
+  transition: none;
+}
+html[data-dcui-motion="off"] [data-chat-running] [class*="_runningContent"]::before,
+html[data-dcui-motion="off"] [data-chat-running] [class*="_runningIcon"] {
+  animation: none;
+  transition: none;
+}
+html[data-dcui-motion="off"] [data-chat-flow] [data-chat-running]:not([data-holding])::after {
+  animation: none;
+  transition: none;
+}
+html[data-dcui-motion="off"] [data-chat-flow] [data-variant="think"] [data-disclosure-row] {
+  animation: none;
+  transition: none;
+}
+/* 模板签名在折叠行上加了 color 过渡（80-theme-decor），一并归零 */
+html[data-dcui-motion="off"] [data-chat-flow] [data-disclosure-row] {
+  animation: none;
+  transition: none;
+}
+
+/* ── 系统减少动效偏好：与 motion=off 同效 ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html[data-dcui-busy="1"] [data-chat-flow] > div,
+  html [data-composer-card] {
+    animation: none;
+    transition: none;
+  }
+  [data-chat-flow] [data-state="running"] [data-disclosure-row] > [class*="_leading"] {
+    animation: none;
+    transition: none;
+  }
+  html[data-dcui-status] [data-chat-running] [class*="_runningContent"]::before {
+    animation: none;
+    transition: none;
+  }
+  html[data-dcui-status] [data-chat-running]:not([data-holding])::after,
+  html[data-dcui-fx] [data-chat-flow] [data-variant="think"] [data-disclosure-row] {
+    animation: none;
+    transition: none;
+  }
+  html[data-dcui-fx] [data-chat-flow] [data-chat-running]:not([data-holding])::after,
+  html[data-dcui-fx] [data-chat-running] [class*="_runningIcon"] {
+    animation: none;
+    transition: none;
+  }
+  html[data-dcui-theme] [data-chat-flow] [data-disclosure-row] {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* 7.74.0 · 节日彩蛋：emoji 由 46-festive 投影到 data-dcui-festive-emoji，一条 attr 吃整个节日表 */
+html[data-dcui-festive-toggle="auto"][data-dcui-festive]:not([data-dcui-festive="none"]) [data-conversation-header-leading]::after {
+  content: ' ' attr(data-dcui-festive-emoji);
+}

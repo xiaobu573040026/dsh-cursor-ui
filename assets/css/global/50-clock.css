@@ -1,0 +1,52 @@
+/* L2 · components -- 50-clock
+ * 5.7.0：计时徽标改为纯文本（用户要求「计时样式不需要带框」）——
+ * 去掉 1px 边框 / 底色 / 胶囊圆角，只留一个运行态小圆点 + 等宽数字。
+ * 位置不变：仍挂在块行尾（每块自己的计时）。
+ */
+
+.dcui-block-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dcui-space-1);
+  height: 16px;
+  margin-left: var(--dcui-space-1);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dcui-fg-faint);
+  font-size: var(--dcui-font-2xs);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.dcui-block-clock::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dcui-state-busy);
+  animation: dcui-pulse 1.1s ease-in-out infinite;
+}
+.dcui-block-clock[data-done="1"] { color: var(--dcui-state-done); }
+.dcui-block-clock[data-done="1"]::before { background: var(--dcui-state-done); animation: none; }
+
+@keyframes dcui-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+/* 7.33.0 · 轮次总用时：用宿主原生文案「已完成，用时 X」，字号跟正文一致 */
+.dcui-block-clock.dcui-turn-total {
+  font-size: var(--dcui-font-sm);
+  color: var(--dcui-fg);
+  margin-left: 0;
+}
+
+/* 7.35.0 · 中文计时：中文数字更宽，固定等宽数字避免跳格 */
+html[data-dcui-clock-fmt="zh"] .dcui-block-clock {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* 7.39.0 · 轮次总用时开关：off 时不显示 turn-tail 上的总用时徽章 */
+html[data-dcui-turn-total="off"] .dcui-turn-total { display: none !important; }

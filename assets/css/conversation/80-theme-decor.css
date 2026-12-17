@@ -1,0 +1,153 @@
+/* L2 - themes -- 80-theme-decor
+ *
+ * 每套模板的「签名装饰」。只换颜色和圆角，四套仍然像同一个界面换了配色；
+ * 真正让 Cursor 像 Cursor、Codex 像 Codex 的，是各平台的界面习惯：
+ *   Cursor  IDE 里消息像一段被标记的代码（左侧细线 + 文件标签式代码头）
+ *   Codex   终端里的输入有提示符（›）、工具行是 CLI bullet、等宽字体
+ *   Claude  推理过程是斜体旁白、衬线标题、更慢的纸感节奏
+ *   Gemini  顶部品牌光晕、渐变标题、气泡右下角尖角、代码块顶部渐变细线
+ *
+ * 全部只用 CSS 伪元素 / 边框 / 背景，不改 DOM。选择器一律挂在
+ * html[data-dcui-theme="x"] 下，不会误伤其它模板；宿主钩子取自
+ * research/DOM-AUDIT.md（0.3.0-rc.2 的 data-* / 字面量类，不用哈希类名）。
+ */
+
+/* ==========================================================================
+ * Cursor
+ * ========================================================================== */
+
+/* 用户消息左侧一条强调色细线，像编辑器里的改动标记 */
+html[data-dcui-theme="cursor"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  border-left: 2px solid var(--dcui-accent);
+  padding-left: calc(var(--dcui-space-3) + 2px);
+}
+
+/* 代码块 banner 像文件标签：左侧强调条（inset 阴影不占布局宽度） */
+html[data-dcui-theme="cursor"] [data-chat-flow] [data-code-block-banner] {
+  box-shadow: inset 2px 0 0 var(--dcui-accent);
+}
+
+/* 本轮计时：等宽数字 + 强调色小字（IDE 状态栏的读数感） */
+html[data-dcui-theme="cursor"] [data-chat-flow] [class*="_durationNumber"] {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--dcui-font-xs);
+  color: var(--dcui-accent);
+}
+
+/* 折叠行 hover 用快节奏（90ms 精准缓动） */
+html[data-dcui-theme="cursor"] [data-chat-flow] [data-disclosure-row] {
+  transition: color var(--dcui-dur-fast) var(--dcui-ease);
+}
+
+/* ==========================================================================
+ * Codex
+ * ========================================================================== */
+
+/* 用户消息前的终端提示符（› 比 > 更像现代 TUI） */
+html[data-dcui-theme="codex"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble]::before {
+  content: "›";
+  margin-right: 6px;
+  color: var(--dcui-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* 工具行前加 CLI bullet（•），和用户提示符同一套语法 */
+html[data-dcui-theme="codex"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-disclosure-row]::before {
+  content: "•";
+  margin-right: 4px;
+  color: var(--dcui-accent);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* 工具行整体等宽字体（终端味） */
+html[data-dcui-theme="codex"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-disclosure-row] {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* 代码块直角贴边：用模板自己的 --dcui-code-radius（Codex = 0） */
+html[data-dcui-theme="codex"] [data-chat-flow] .md-code-block,
+html[data-dcui-theme="codex"] [data-chat-flow] .md-code-block pre {
+  border-radius: var(--dcui-code-radius);
+}
+
+/* banner 用等宽标签，像终端里的命令提示 */
+html[data-dcui-theme="codex"] [data-chat-flow] [data-code-block-banner] {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+ * Claude
+ * ========================================================================== */
+
+/* 思考块：斜体旁白 + 暖色（clay 强调色与次级文字混色，深浅主题都成立） */
+html[data-dcui-theme="claude"] [data-chat-flow] :is([data-variant="think"], [data-variant="think"] [data-disclosure-row]) {
+  font-style: italic;
+  color: color-mix(in srgb, var(--dcui-accent) 45%, var(--dcui-fg-muted));
+}
+
+/* 列表符号换成短横，比圆点更「纸感」 */
+html[data-dcui-theme="claude"] [data-chat-flow] :is(ul, ol) > li::marker {
+  content: "– ";
+}
+
+/* 会话内标题用衬线（系统衬线栈，不打包字体） */
+html[data-dcui-theme="claude"] [data-chat-flow] :is(h1, h2, h3) {
+  font-family: Georgia, "Songti SC", "SimSun", serif;
+  letter-spacing: 0.01em;
+}
+
+/* 折叠行过渡走慢档（450ms），Claude 的节奏是缓的 */
+html[data-dcui-theme="claude"] [data-chat-flow] [data-disclosure-row] {
+  transition: color var(--dcui-dur-slow) var(--dcui-ease);
+}
+
+/* ==========================================================================
+ * Gemini
+ * ========================================================================== */
+
+/* 顶部一层品牌色光晕（极低透明度，不干扰阅读，且不吃点击） */
+html[data-dcui-theme="gemini"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 220px;
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 0%,
+    color-mix(in srgb, var(--dcui-accent) 9%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 会话内 h1/h2 用渐变文字（Gemini 的渐变字标） */
+html[data-dcui-theme="gemini"] [data-chat-flow] :is(h1, h2) {
+  background: linear-gradient(
+    90deg,
+    var(--dcui-accent),
+    color-mix(in srgb, var(--dcui-accent) 55%, var(--dsw-static-violet-400, var(--dcui-accent)))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 用户气泡右下角尖角（--dcui-bubble-tail，Gemini = 4px；其余模板为 0） */
+html[data-dcui-theme="gemini"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  border-bottom-right-radius: var(--dcui-bubble-tail);
+}
+
+/* 代码块顶部一条渐变细线（盖在 sticky banner 之上，不吃点击） */
+html[data-dcui-theme="gemini"] [data-chat-flow] .md-code-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: var(--dcui-radius-pill) var(--dcui-radius-pill) 0 0;
+  background: linear-gradient(90deg, var(--dcui-accent), color-mix(in srgb, var(--dcui-accent) 55%, var(--dsw-static-violet-400, var(--dcui-accent))));
+  pointer-events: none;
+  z-index: 7;
+}

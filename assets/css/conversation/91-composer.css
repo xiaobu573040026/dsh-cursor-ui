@@ -1,0 +1,116 @@
+/* L2 · components -- 91-composer
+ * 5.3.0: 基础卡片规则限定 html[data-dcui-theme]；显式档位（outline / glow）仍对所有预设生效。
+ *
+ * 5.2.0 会话机制层：输入框形态（标准 / 描边 / 光晕）。
+ * 钩子取自 research/DOM-AUDIT.md（0.3.0-rc.2）：
+ *   [data-composer-card]        输入框卡片
+ *   [data-composer-input]       contenteditable 编辑区
+ *   [data-composer-placeholder] 占位层
+ *   button[aria-label="发送消息"] / button[aria-busy][data-sending]  主按钮
+ *   button[aria-label="停止生成"]  停止按钮
+ *
+ * 全文件只有 5 条 !important：skin-base.css 的 [class*="GRgSLq_card"] 用硬编码
+ * !important 钉死了 composer 卡片的圆角 / 底色 / 阴影（继承层在前）。组件层
+ * 不用 !important 压不过它 —— verify-perf 的 !important 预算就是为这一处留的。
+ * 聚焦环用 outline 而不是 box-shadow，不参与那场 !important 争夺。
+ */
+
+/* 基础卡片：圆角跟随模板的 --dcui-composer-radius，底色接到主题表面 */
+html[data-dcui-theme] [data-composer-card] {
+  border-radius: var(--dcui-composer-radius) !important;
+  background: var(--dcui-surface) !important;
+  transition:
+    background-color var(--dcui-dur-normal) var(--dcui-ease),
+    border-color var(--dcui-dur-normal) var(--dcui-ease),
+    box-shadow var(--dcui-dur-normal) var(--dcui-ease);
+}
+
+/* 聚焦态：accent ring（color-mix 出半透明环） */
+html[data-dcui-theme] [data-composer-card]:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--dcui-accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* outline 档：透明底 + 1.5px 边框；聚焦变 accent 边框 + 3px 淡环 */
+html[data-dcui-composer="outline"] [data-composer-card] {
+  background: transparent !important;
+  border: 1.5px solid var(--dcui-stroke-strong);
+}
+html[data-dcui-composer="outline"] [data-composer-card]:focus-within {
+  border-color: var(--dcui-accent);
+  outline: 3px solid color-mix(in srgb, var(--dcui-accent) 22%, transparent);
+  outline-offset: 0;
+}
+
+/* glow 档：常态就有 accent 光晕，聚焦更强 */
+html[data-dcui-composer="glow"] [data-composer-card] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--dcui-accent) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--dcui-accent) 22%, transparent) !important;
+}
+html[data-dcui-composer="glow"] [data-composer-card]:focus-within {
+  outline: none;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--dcui-accent) 45%, transparent),
+    0 0 28px color-mix(in srgb, var(--dcui-accent) 30%, transparent) !important;
+}
+
+/* 主按钮（发送 / 发送中）：accent 底，圆角随 composer */
+html[data-dcui-theme] [data-composer-card] button[aria-label="发送消息"],
+html[data-dcui-theme] [data-composer-card] button[aria-busy][data-sending] {
+  background: var(--dcui-accent);
+  border-radius: var(--dcui-composer-radius);
+}
+
+/* 停止按钮：状态色描边，不抢主按钮的实心 accent */
+html[data-dcui-theme] [data-composer-card] button[aria-label="停止生成"] {
+  background: transparent;
+  border: 1px solid var(--dcui-state-busy);
+  color: var(--dcui-state-busy);
+}
+
+/* 编辑区字体继承会话字体；占位文案压到最淡一档 */
+html[data-dcui-theme] [data-composer-card] [data-composer-input] {
+  font-family: inherit;
+}
+html[data-dcui-theme] [data-composer-card] [data-composer-placeholder],
+html[data-dcui-theme] [data-composer-card] [data-composer-input]::placeholder {
+  color: var(--dcui-fg-faint);
+}
+
+/* 7.34.0 · 输入阶段提示：发送中/提交中时给编辑区加一圈强调描边（宿主 data-phase） */
+html[data-dcui-composer-phase="on"] [data-phase="sending"],
+html[data-dcui-composer-phase="on"] [data-phase="submitting"] {
+  box-shadow: inset 0 0 0 2px var(--dcui-accent);
+  border-radius: var(--dcui-composer-radius);
+}
+
+/* 7.43.0 · 隐藏输入框滚动条：只影响 [data-input-scroll]（输入框 14 行上限的滚动体） */
+html[data-dcui-input-scroll="hidden"] [data-input-scroll] { scrollbar-width: none; }
+html[data-dcui-input-scroll="hidden"] [data-input-scroll]::-webkit-scrollbar { display: none; }
+
+/* 7.45.0 · 占位文字淡化：空草稿时 [data-composer-placeholder] 用最淡色（默认 on，off 恢复原色） */
+html[data-dcui-placeholder-fade="on"] [data-composer-card] [data-composer-placeholder] {
+  color: var(--dcui-fg-faint);
+}
+
+/* 7.46.0 · 状态胶囊：[data-composer-stat] 活动统计 / 用量胶囊的显示强度 */
+html[data-dcui-stat-pill="muted"] [data-composer-stat] {
+  opacity: 0.62;
+}
+html[data-dcui-stat-pill="accent"] [data-composer-stat] {
+  color: var(--dcui-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 7.54.0 · dock 分隔线：输入卡片下方 dock 区（上下文计量所在）顶部分层线 */
+html[data-dcui-dock-sep="on"] [data-composer-dock] {
+  border-top: 1px solid var(--dcui-stroke);
+  padding-top: 4px;
+}
+
+/* 7.57.0 · 输入浮层投影：composer overlay 锚内的浮层（补全/建议）投影分离 */
+html[data-dcui-overlay-glow="on"] [data-composer-overlay]:not(:empty) > :first-child {
+  box-shadow: 0 6px 24px rgb(0 0 0 / 22%);
+  border-radius: var(--dcui-composer-radius);
+}

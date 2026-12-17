@@ -1,0 +1,14 @@
+/* L2 · window chrome -- 85-window
+   平台/窗口专属：Windows 标题栏主题染色等。global 层自由属性开关，不受模板限定检查。
+   （从 80-global-chrome 拆分，防其 250 行预算爆掉；host/skin.js 按目录动态收集，无需注册。） */
+
+/* 7.64.0 · Windows 标题栏主题（winbarTint）：顶栏底色跟主题表面色，消除原生标题条与模板脱节 */
+html[data-dcui-winbar-tint="on"][data-windows-titlebar] header[data-window-drag] {
+  background: var(--dcui-surface);
+  color: var(--dcui-fg-muted);
+}
+
+/* 7.66.0 · 动画态淡化：AppFrame 布局动画中（宿主 data-animating）会话内容压淡，明确正在切换 */
+html[data-dcui-anim-dim="on"] [data-animating] [data-chat-flow] {
+  opacity: 0.7;
+}

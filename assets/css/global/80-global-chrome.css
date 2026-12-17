@@ -1,0 +1,244 @@
+/* 5.5.0: 全局皮肤层是 5.2.0 的新设计（侧栏底色 / 标签页 / 焦点环 / 选区 / 滚动条）。
+ * 选「预设自定义」时回到 5.1.0 的样式，这一层只在选了模板时生效。
+ * 本文件所有选择器已加 html[data-dcui-theme] 前缀（build 时自动加，勿手改）。 */
+/* L2 · global chrome -- 80-global-chrome
+ *
+ * 5.2.0 全局皮肤层：把四套模板的设计语言从会话内容扩展到 DSH 的整副外壳。
+ * 本文件只碰全局 chrome —— 侧栏 / 会话标签页 / focus 环 / 滚动条 / 选区 /
+ * 四模板全局签名 / 深色适配；会话内容区由 conversation/ 下的文件负责。
+ *
+ * 稳定钩子（0.3.0-rc.2，见 research/DOM-AUDIT.md §1.3 与宿主源码）：
+ *   [data-slot="sidebar"]                       侧栏槽（display:contents）
+ *   [data-row-key^="session:"][aria-selected]    会话行（Rows.tsx:592-599）
+ *   [data-conversation-tabs] [role="tab"]       会话标签页（ConversationSession.tsx:235-242）
+ *   body[data-ds-dark-theme]                    深色
+ * 不碰 [data-chat-flow] / [data-composer-card]，避免和会话层抢优先级。
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. 侧栏
+ * ------------------------------------------------------------------------- */
+
+/* 侧栏底色：把宿主的 --dsw-specific-sidebar-fill 压进 sunken 层的极淡层次。
+ * 覆盖变量而不是写 background：宿主的 .root 读它，换值即可整列生效。
+ * 这里直接读宿主 body 级 token --dsw-alias-bg-layer-1（即 --dcui-surface-sunken
+ * 的宿主来源）：宿主把 --dsw-* 定义在 body，而 00-tokens 的 --dcui-surface-sunken
+ * 定义在 :root、在 html 层拿不到宿主 token（宿主 scrollbar.css 有同样的警告）。
+ * 直接读宿主 token 明暗切换自动跟随，也不依赖 00-tokens 后续是否修正。 */
+html[data-dcui-theme] [data-slot="sidebar"] {
+  --dsw-specific-sidebar-fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 55%, transparent);
+}
+
+/* 折叠态只剩 56px 图标轨：把层次再压淡，不引入任何强调条或装饰。 */
+html[data-dcui-theme] [data-sidebar-collapsed] [data-slot="sidebar"] {
+  --dsw-specific-sidebar-fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 28%, transparent);
+}
+
+/* 会话行 hover：显式走 --dcui-hover，并带宿主 body 级 token 兜底 ——
+ * --dcui-hover 在 00-tokens 里定义于 :root（引用 body 级 --dsw-*），当前解析为
+ * guaranteed-invalid；var() 的 fallback 在它无效时生效，等 00-tokens 修好后
+ * 又会优先用 --dcui-hover。 */
+html[data-dcui-theme] [data-slot="sidebar"] [data-row-key^="session:"]:hover {
+  background-color: var(--dcui-hover, var(--dsw-alias-interactive-bg-hover));
+}
+
+/* 当前会话行：左缘 2px 强调条（IDE active line 的读法）+ 极淡强调底。
+ * 用 box-shadow 而不是 border：宿主行已有 3px 透明 border-inline 做绘制内缩，
+ * 再加 border 会改布局宽度；inset shadow 不改任何尺寸。 */
+html[data-dcui-theme] [data-slot="sidebar"] [data-row-key^="session:"][aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--dcui-accent) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--chrome-mark, var(--dcui-accent));
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 会话标签页
+ * ------------------------------------------------------------------------- */
+
+/* 宿主标签页的激活文字与 ::after 下划线都读 --dsw-alias-state-business-primary。
+ * 在标签页作用域里把它接到主题 accent：激活色与下划线一起换色，且不用去猜
+ * 宿主的哈希类名（.tabActive 的哈希每次构建都会变）。 */
+html[data-dcui-theme] [data-conversation-tabs] {
+  --dsw-alias-state-business-primary: var(--dcui-accent);
+}
+
+/* hover 过渡：只过渡颜色与背景（合成友好），时长/缓动走主题的 --dcui-dur-fast /
+ * --dcui-ease，四套模板节奏不同。 */
+html[data-dcui-theme] [data-conversation-tabs] [role="tab"] {
+  transition:
+    color var(--dcui-dur-fast) var(--dcui-ease),
+    background-color var(--dcui-dur-fast) var(--dcui-ease);
+}
+
+/* hover：文字提到 accent + 淡胶囊底，鼠标移入时立刻有“可点”的反馈。 */
+html[data-dcui-theme] [data-conversation-tabs] [role="tab"]:hover {
+  color: var(--dcui-accent);
+  background-color: color-mix(in srgb, var(--dcui-accent) 8%, transparent);
+  border-radius: var(--dcui-radius-sm);
+}
+
+/* 动效关闭时不再过渡（html[data-dcui-motion="off"] 是插件自己的总开关）。 */
+html[data-dcui-theme][data-dcui-motion="off"] [data-conversation-tabs] [role="tab"] {
+  transition: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. 全局交互反馈
+ * ------------------------------------------------------------------------- */
+
+/* 键盘 focus 环：只改颜色，不动 outline 的宽度/样式/偏移 —— 宿主的 focus.css
+ * 已经把几何定义好，指针模式下把颜色压成透明的规则特异性更高，仍会生效。
+ * 前缀与 60-content.css 的全局规则一致，确保覆盖宿主默认的 outline-color。 */
+html[data-dcui-theme]:not([data-dcui-skin="0"]) :focus-visible {
+  outline-color: color-mix(in srgb, var(--dcui-accent) 70%, transparent);
+}
+
+/* 滚动条 hover：accent tint。60-content.css 已有通用拇指规则（含 content-box
+ * 内缩），这里只覆盖 hover 的颜色，并加 body 提高一层特异性以确保排在其后生效。 */
+html[data-dcui-theme]:not([data-dcui-skin="0"]) body ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--dcui-accent) 55%, transparent);
+  background-clip: content-box;
+}
+
+/* 选区：accent 20% 的淡色（比宿主的 document-selection 更贴主题 accent）。 */
+html[data-dcui-theme]:not([data-dcui-skin="0"]) body ::selection {
+  background: color-mix(in srgb, var(--dcui-accent) 20%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. 四套模板的全局签名（每套至少一条，全部挂在 html[data-dcui-theme="x"] 下）
+ * ------------------------------------------------------------------------- */
+
+/* Cursor：直角 + 细线。标签页与会话行都去掉圆角，强调条读起来像编辑器的 active line。 */
+html[data-dcui-theme="cursor"] [data-conversation-tabs] [role="tab"],
+html[data-dcui-theme="cursor"] [data-slot="sidebar"] [data-row-key^="session:"] {
+  border-radius: 0;
+}
+
+/* Cursor：当前标签页左侧 2px 强调条 + 极淡底，和侧栏当前行同一套 active-line 语言。 */
+html[data-dcui-theme="cursor"] [data-conversation-tabs] [role="tab"][aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--dcui-accent) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--dcui-accent);
+}
+
+/* Codex：等宽标签 + 终端 tab 的上边框。所有 tab 先给一条淡的顶线，激活项再加满。 */
+html[data-dcui-theme="codex"] [data-conversation-tabs] [role="tab"] {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.01em;
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--dcui-accent) 32%, transparent);
+}
+html[data-dcui-theme="codex"] [data-conversation-tabs] [role="tab"][aria-selected="true"] {
+  box-shadow: inset 0 2px 0 var(--dcui-accent);
+}
+
+/* Codex：等宽外壳 + 极淡的侧栏层次。
+ * 之前是 layer-1 88% 混黑 —— 在浅色下是一整块明显的灰（用户反馈「左侧灰层」）。
+ * 现在只留 35% 的 sunken 层做轻微分层，靠等宽字与标签顶线维持 Codex 的终端语言。 */
+html[data-dcui-theme="codex"] [data-slot="sidebar"] {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --dsw-specific-sidebar-fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 35%, transparent);
+}
+
+/* Claude：暖纸感侧栏（accent 是 clay，7% 混进 sunken 得到暖底）+ 更大圆角。 */
+html[data-dcui-theme="claude"] [data-slot="sidebar"] {
+  --dsw-specific-sidebar-fill: color-mix(in srgb, var(--dcui-accent) 7%, var(--dsw-alias-bg-layer-1));
+}
+html[data-dcui-theme="claude"] [data-conversation-tabs] [role="tab"],
+html[data-dcui-theme="claude"] [data-slot="sidebar"] [data-row-key^="session:"] {
+  border-radius: var(--dcui-radius-panel);
+}
+
+/* Claude：激活标签用 clay 淡胶囊，配合大圆角。 */
+html[data-dcui-theme="claude"] [data-conversation-tabs] [role="tab"][aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--dcui-accent) 12%, transparent);
+}
+
+/* Gemini：激活标签的 2px 下划线换成品牌渐变 + 光晕。品牌紫用宿主的
+ * --dsw-static-violet-400 近似（不写裸 hex，verify-design 只允许两处 fallback），
+ * color-mix 混 55% 得到同一档紫。 */
+html[data-dcui-theme="gemini"] [data-conversation-tabs] [role="tab"][aria-selected="true"]::after {
+  background: linear-gradient(
+    90deg,
+    var(--dcui-accent),
+    color-mix(in srgb, var(--dcui-accent) 55%, var(--dsw-static-violet-400, var(--dcui-accent)))
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--dcui-accent) 55%, transparent);
+}
+
+/* Gemini：激活标签文字也带一点光晕，和渐变下划线组成同一组“星芒”语言。 */
+html[data-dcui-theme="gemini"] [data-conversation-tabs] [role="tab"][aria-selected="true"] {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--dcui-accent) 30%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. 深色模式
+ * ------------------------------------------------------------------------- */
+
+/* 深色下 sunken 与侧栏底色本来就接近，把 sunken 层提到 72% 让层次还在；
+ * 强调条在深底上偏暗，混 18% 白提高一档亮度（--chrome-mark 只在本作用域定义，
+ * 不是 --dcui-* token，不参与 token 表）。 */
+html[data-dcui-theme] body[data-ds-dark-theme] [data-slot="sidebar"] {
+  --dsw-specific-sidebar-fill: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 72%, transparent);
+  --chrome-mark: color-mix(in srgb, var(--dcui-accent) 82%, white);
+}
+
+/* 深色下标签页的 accent 同样提亮一档，避免深底上的蓝/绿发闷。 */
+html[data-dcui-theme] body[data-ds-dark-theme] [data-conversation-tabs] {
+  --dsw-alias-state-business-primary: color-mix(in srgb, var(--dcui-accent) 86%, white);
+}
+
+/* 系统偏好减少动效时，标签页 hover 不做过渡。 */
+@media (prefers-reduced-motion: reduce) {
+  [data-conversation-tabs] [role="tab"] {
+    transition: none;
+  }
+}
+
+/* 7.36.0 · 隐藏侧栏滚动条：只影响侧栏滚动区，不动会话滚动条 */
+html[data-dcui-sidebar-scroll="hidden"] [data-sidebar-scrollport] { scrollbar-width: none; }
+html[data-dcui-sidebar-scroll="hidden"] [data-sidebar-scrollport]::-webkit-scrollbar { display: none; }
+
+/* 7.58.0 · 非会话面板标记：MainPanel 处于非会话面板（宿主标记有值）时顶部强调色细线 */
+html[data-dcui-panel-tint="on"] [data-global-panel] {
+  border-top: 2px solid var(--dcui-accent);
+}
+
+/* 7.58.0 · 侧栏抽屉边线：侧栏抽屉态（宿主标记）右缘一条强描边，区分抽屉浮层 */
+html[data-dcui-drawer-tint="on"] [data-sidebar-drawer] {
+  border-right: 1px solid var(--dcui-stroke-bold);
+}
+
+/* 7.59.0 · 顶栏分隔线：窗口拖拽顶栏（宿主标记）底部一条描边，区分顶栏与内容 */
+html[data-dcui-header-line="on"] header[data-window-drag] {
+  border-bottom: 1px solid var(--dcui-stroke);
+}
+
+/* 7.59.0 · 右栏全屏边线：右栏全屏态（宿主标记）左缘强调色边线，标识右栏占满 */
+html[data-dcui-right-tint="on"] [data-rightbar-fullscreen] {
+  border-left: 2px solid var(--dcui-accent);
+}
+
+/* 7.60.0 · 拖分栏淡化：AppFrame 根处于拖拽分栏态（宿主 data-dragging）时会话流淡化，明确正在调整布局 */
+html[data-dcui-drag-dim="on"] [data-dragging] [data-chat-flow] {
+  opacity: 0.55;
+}
+
+/* 7.60.0 · 右栏收起边线：右栏收起态（宿主 data-rightbar-collapsed）下右栏列左缘描边，标识收起边界 */
+html[data-dcui-right-collapse="on"] [data-rightbar-collapsed] [data-rightbar-col] {
+  border-left: 1px solid var(--dcui-stroke-bold);
+}
+
+/* 7.61.0 · 全局底栏线：AppFrame 底栏（宿主标记）顶部描边，区分全局状态栏与内容区 */
+html[data-dcui-shell-bottom-line="on"] [data-shell-bottom] {
+  border-top: 1px solid var(--dcui-stroke);
+}
+
+/* 7.62.0 · 前导座边线：AppFrame 前导座（宿主标记）右缘描边，区分顶部标题区与主区 */
+html[data-dcui-leading-line="on"] [data-shell-leading] {
+  border-right: 1px solid var(--dcui-stroke);
+}
+
+/* 7.62.0 · 覆盖层压暗：AppFrame 覆盖层（对话框/命令面板容器）背景压暗，强化模态感 */
+html[data-dcui-overlay-dim="on"] [data-shell-overlay] {
+  background: rgb(0 0 0 / 18%);
+}

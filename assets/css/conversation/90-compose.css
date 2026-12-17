@@ -1,0 +1,131 @@
+/* L2 - themes -- 90-compose
+ *
+ * 自由组合的第二组维度：形状/材质类。
+ *
+ * conversation/05-theme-conversation.css 由生成器产出，只放"每套模板的基线值"。这里放"用户可单独覆盖
+ * 的开关与档位" —— 手写，因为它们的属性名和取值语义都不适合批量生成。
+ *
+ * 与 05 的优先级约定一致：只在用户显式选择时才写属性，未选择即跟随模板。
+ * 文件名 90- 排在最后，确保覆盖前面的组件层默认值。
+ */
+
+/* ---------------------------------------------------------------------------
+ * 代码块材质
+ *   filled   有底色（默认观感）
+ *   outlined 透明底 + 描边
+ *   flat     无圆角无边框，贴边排版（终端风）
+ * ------------------------------------------------------------------------- */
+html[data-dcui-code-style="outlined"] [data-chat-flow] pre {
+  background: transparent;
+  border: 1px solid var(--dcui-stroke-strong);
+}
+html[data-dcui-code-style="flat"] [data-chat-flow] pre {
+  background: var(--dcui-surface-sunken);
+  border: 0;
+  border-radius: 0;
+  margin-left: calc(var(--dcui-space-3) * -1);
+  margin-right: calc(var(--dcui-space-3) * -1);
+  padding-left: var(--dcui-space-3);
+  padding-right: var(--dcui-space-3);
+}
+
+/* ---------------------------------------------------------------------------
+ * 消息气泡材质
+ *   filled   有底色（默认）
+ *   outlined 透明底 + 描边
+ *   plain    完全无背景无边框，像纯文本段落
+ * ------------------------------------------------------------------------- */
+/* 6.0.0：材质只改「用户的 --dcui-msg-bg 变量」—— legacy 的 [data-message-bubble]
+   背景带 !important，直接写 background 压不过它，走变量才能生效。 */
+html[data-dcui-bubble-style="outlined"] { --dcui-msg-bg: transparent; }
+html[data-dcui-bubble-style="outlined"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  border: 1px solid var(--dcui-stroke-strong);
+}
+html[data-dcui-bubble-style="plain"] { --dcui-msg-bg: transparent; }
+html[data-dcui-bubble-style="plain"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  border: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 正文字体族
+ *   serif 衬线（纸感，适合长文阅读）
+ *   mono  等宽（终端感）
+ * ------------------------------------------------------------------------- */
+/* 5.10.0：字体族也应用到全局（body） */
+html[data-dcui-font="serif"] body {
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Songti SC", "SimSun", serif;
+}
+html[data-dcui-font="mono"] body {
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+ * 浮层阴影强度
+ *   none   无阴影，只靠边框分层（极简 / 低端设备省绘制）
+ *   strong 更重的投影，浮层更"浮"起来
+ * ------------------------------------------------------------------------- */
+html[data-dcui-shadow="none"] .dcui-pop {
+  box-shadow: none;
+  border-color: var(--dcui-stroke-bold);
+}
+html[data-dcui-shadow="strong"] .dcui-pop {
+  box-shadow:
+    0 24px 64px rgb(0 0 0 / 0.28),
+    0 8px 20px rgb(0 0 0 / 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+ * 动效总开关
+ *   关闭后所有过渡与动画归零 —— 低配机更跟手，也是无障碍偏好。
+ * ------------------------------------------------------------------------- */
+html[data-dcui-motion="off"] [class^="dcui-"],
+html[data-dcui-motion="off"] [class^="dcui-"]::before,
+html[data-dcui-motion="off"] [class^="dcui-"]::after {
+  transition-duration: 0ms;
+  animation-duration: 0ms;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5.9.0 字体与配色：把会话页当网页设计（背景 / 文字色 / 用户消息气泡）
+ *   bg      会话背景（paper 纸白 / slate 浅灰蓝）
+ *   ink     正文文字色（ink 墨黑 / soft 柔灰）
+ *   userBg  用户消息气泡背景（tint 淡蓝 / solid 实心蓝）
+ *   userInk 用户消息文字色（ink 墨黑 / light 白）
+ *   userFs  用户消息字号（sm / lg）
+ *   userFont 用户消息字体（serif / mono）
+ * ------------------------------------------------------------------------- */
+/* 5.10.0：背景 / 正文色 应用到全局（body），不再只限会话流 */
+/* 6.0.0：同时覆盖宿主的 --dsw-alias-bg-base（页面骨架用它），否则只有 body 背景变、页面看不到变化；
+   并加 :not([data-ds-dark-theme]) —— 亮色档位不该在暗色主题下把页面刷白 / 把文字刷黑。 */
+html[data-dcui-bg="paper"] body:not([data-ds-dark-theme]) { background: rgb(250, 249, 245); --dsw-alias-bg-base: rgb(250, 249, 245); }
+html[data-dcui-bg="slate"] body:not([data-ds-dark-theme]) { background: rgb(244, 246, 249); --dsw-alias-bg-base: rgb(244, 246, 249); }
+html[data-dcui-ink="ink"] body:not([data-ds-dark-theme]) { --dsw-alias-label-primary: rgb(17, 17, 17); }
+html[data-dcui-ink="soft"] body:not([data-ds-dark-theme]) { --dsw-alias-label-primary: rgb(60, 64, 70); }
+/* 6.0.0：背景 / 文字色写成 html 上的变量，交给 legacy 的 !important 规则读取（fallback 不变） */
+html[data-dcui-user-bg="tint"] { --dcui-msg-bg: rgb(232, 240, 254); }
+html[data-dcui-user-bg="solid"] { --dcui-msg-bg: rgb(47, 111, 235); }
+html[data-dcui-user-ink="ink"] { --dcui-msg-fg: rgb(17, 17, 17); }
+html[data-dcui-user-ink="light"] { --dcui-msg-fg: rgb(255, 255, 255); }
+html[data-dcui-user-fs="sm"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] { font-size: 13px; }
+html[data-dcui-user-fs="lg"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] { font-size: 17px; }
+html[data-dcui-user-font="serif"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] { font-family: Georgia, "Songti SC", "SimSun", serif; }
+html[data-dcui-user-font="mono"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] { font-family: ui-monospace, Consolas, monospace; }
+
+/* 5.9.1 文字对比度：crisp 提高正文/次要文字对比（解决「好看但不够清晰」） */
+/* 6.0.0：对比度必须动宿主变量（--dsw-alias-label-*），只改 --dcui-fg 系列在正文上看不出变化 */
+html[data-dcui-contrast="crisp"] body:not([data-ds-dark-theme]) {
+  --dcui-fg: rgb(10, 12, 16);
+  --dcui-fg-muted: rgb(52, 58, 66);
+  --dcui-fg-faint: rgb(96, 102, 110);
+  --dsw-alias-label-primary: rgb(10, 12, 16);
+  --dsw-alias-label-secondary: rgb(52, 58, 66);
+  --dsw-alias-label-tertiary: rgb(96, 102, 110);
+}
+
+/* 7.63.0 · 输入座毛玻璃：sticky 输入座（宿主 composer-seat）滚动时半透明毛玻璃，内容从下方透出 */
+html[data-dcui-seat-blur="on"] [data-composer-seat] {
+  background: color-mix(in srgb, var(--dcui-surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+}

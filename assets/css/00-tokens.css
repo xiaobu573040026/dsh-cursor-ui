@@ -1,0 +1,121 @@
+/* L1 · tokens -- 00-tokens */
+
+/* ============================================================================
+ * dsh-cursor-ui -- component layer (L2)
+ *
+ * This file is intentionally ASCII-only: it is edited by tooling that may
+ * rewrite it, and non-ASCII bytes were corrupted once by a mis-encoded write.
+ * Design rationale and the full token table live in DESIGN-SYSTEM.md.
+ *
+ * Layer contract: assets/skin-base.css (inherited 702 rules) comes first,
+ * this file second. L2 consumes L1 tokens only -- no raw hex, no magic numbers.
+ * ========================================================================== */
+
+/*
+ * 5.2.0: 选择器是 `:root, body` 而不是 `:root`。
+ *
+ * 宿主的 --dsw-* 变量只定义在 body 上（design-platform.css 的 body{...}）。
+ * 在 :root 上写 var(--dsw-alias-label-primary) 会得到 guaranteed-invalid 值，
+ * 并被后代继承 —— 于是 --dcui-fg / --dcui-surface / --dcui-stroke / --dcui-hover /
+ * --dcui-state-* 这些"派生 token"全部失效，凡是引用它们的规则整条丢掉。
+ * 两个选择器都写：:root 保留给非派生的常量，body 让派生 token 能解析到 body 上的 --dsw-*。
+ */
+:root, body {
+  --dcui-space-0: 0;
+  --dcui-space-1: 4px;
+  --dcui-space-2: 8px;
+  --dcui-space-3: 12px;
+  --dcui-space-4: 16px;
+  --dcui-space-5: 24px;
+
+  --dcui-radius-sm: 6px;
+  --dcui-radius-md: 10px;
+  --dcui-radius-lg: 14px;
+  --dcui-radius-panel: 12px;
+  --dcui-radius-pill: 999px;
+
+  --dcui-font-2xs: 10px;
+  --dcui-font-xs: 11px;
+  --dcui-font-sm: 12px;
+  --dcui-font-md: 13px;
+  --dcui-font-lg: 16px;
+
+  --dcui-leading-tight: 1.35;
+  --dcui-leading-normal: 1.6;
+  /* 会话正文的字号与行高。这两个才是用户真正会感知的"界面样式" ——
+     插件自己的控件尺寸固定即可，不需要做成设置项。 */
+  --dcui-body-fs: 16px;
+
+  --dcui-dur-fast: 90ms;
+  --dcui-dur-normal: 140ms;
+  --dcui-dur-slow: 200ms;
+  --dcui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --dcui-control-h: 28px;
+  /* 设置按钮相对卡片顶部的偏移。实测卡片 686..786（高 100），中线 736；
+     按钮高 32，要中心对齐中线 => 顶边 720 => 偏移 34px，取栅格 32（中心 734，差 2px）。
+     见 70-overlay.css；宿主改 composer 高度时只需要调这一个数。 */
+  --dcui-dock-top: 32px;
+  --dcui-icon: 16px;
+  --dcui-dot: 6px;
+  --dcui-lane-max: 780px;
+  --dcui-code-fs: 13px;
+
+  /*
+   * 正文尺度。模板会覆盖这两个值，但必须有默认档 ——
+   * 组件层（85-host-content.css）无条件引用它们，缺定义会让整条声明失效，
+   * verify-design 的「引用的 token 都有定义」就是抓这个。
+   * 默认值取宿主的正文规格：15px / 1.6。
+   */
+  --dcui-body-size: 15px;
+  --dcui-leading: 1.6;
+
+  --dcui-fg: var(--dsw-alias-label-primary);
+  --dcui-fg-muted: var(--dsw-alias-label-secondary);
+  --dcui-fg-faint: var(--dsw-alias-label-tertiary);
+  /*
+   * 强调色。原来写的是 var(--dsw-alias-link) —— 宿主里根本没有这个变量
+   * （只有 --dsw-static-blue-*），于是整条声明失效、--dcui-accent 变成未定义：
+   *   背景 background: var(--dcui-accent) 失效 => 透明
+   *   文字 color: var(--dcui-on-accent) 有白色兜底 => 白字
+   * 结果分段控件里"当前选中项"在白色面板上完全隐形（用户截图里每行中间那格消失）。
+   *
+   * 现在给两级兜底，最后落到确定存在的 --dsw-static-blue-500。
+   */
+  --dcui-accent: var(--dsw-alias-link, var(--dsw-static-blue-500, rgb(59, 130, 246)));
+  --dcui-surface: var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-base));
+  --dcui-surface-sunken: var(--dsw-alias-bg-layer-1, transparent);
+  --dcui-surface-raised: var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2));
+  --dcui-stroke: var(--dsw-alias-border-l1);
+  --dcui-stroke-strong: var(--dsw-alias-border-l2);
+  /* 浮层边框用最深一档。实测 l2 是 rgba(0,0,0,0.10)，在近白背景上几乎看不见，
+     浮层因此显得"没有边框、糊在页面上"。l4 是 0.16（深色 0.20），与老插件那种
+     实感浅灰边框最接近。 */
+  --dcui-stroke-bold: var(--dsw-alias-border-l4);
+  --dcui-hover: var(--dsw-alias-interactive-bg-hover);
+  --dcui-on-accent: var(--dsw-alias-label-on-color, #fff);
+
+  --dcui-state-idle: var(--dsw-alias-label-tertiary);
+  --dcui-state-busy: var(--dsw-alias-state-business-primary);
+  --dcui-state-done: var(--dsw-alias-state-success-primary);
+  --dcui-state-warn: var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warn-label));
+  --dcui-state-error: var(--dsw-alias-state-error-primary);
+
+  --dcui-shadow-1: var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12));
+  --dcui-shadow-2: 0 14px 38px rgb(0 0 0 / 0.18);
+
+  --dcui-bubble-max: 85%;
+  --dcui-bubble-radius: 24px;
+  --dcui-card-radius: 10px;
+
+  /* 5.2.0 conversation layer: composer / code block / motion tokens.
+     Defaults keep the old look; presets override them in
+     conversation/05-theme-conversation.css. */
+  --dcui-composer-radius: 14px;
+  --dcui-bubble-tail: 0px;
+  --dcui-code-radius: 10px;
+  --dcui-shimmer-dur: 2s;
+}
+
+/* 插件自身控件的尺寸固定（用户要求"悬浮窗的样式固定就行"），
+   不再由设置驱动 —— 设置项全部指向会话页面的样式。 */

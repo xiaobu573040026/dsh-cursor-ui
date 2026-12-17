@@ -1,0 +1,118 @@
+/* L2 - themes -- conversation/05-theme-conversation
+ *
+ * GENERATED FILE -- edit build/gen-themes.mjs, then run:
+ *   node build/gen-themes.mjs
+ *
+ * Conversation layer: per-preset shape and typography variables plus the six
+ * numeric free-compose dimensions. Colour tokens live in
+ * global/05-theme-global.css.
+ */
+
+/* Cursor */
+html[data-dcui-theme="cursor"] body {
+  /* shape and typography */
+  --dcui-radius-panel: 8px;
+  --dcui-radius-sm: 4px;
+  --dcui-bubble-radius: 8px;
+  --dcui-body-fs: 14px;
+  --dcui-leading-normal: 1.5;
+  --dcui-code-fs: 12px;
+  --dcui-lane-max: 860px;
+  --dcui-msg-gap: 14px;
+  --dcui-composer-radius: 20px;
+  --dcui-bubble-tail: 0px;
+  --dcui-bubble-max: min(640px, 85%);
+  --dcui-code-radius: 4px;
+  --dcui-shimmer-dur: 2s;
+  --dcui-dur-fast: 90ms;
+  --dcui-dur-normal: 140ms;
+  --dcui-dur-slow: 200ms;
+  --dcui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Codex */
+html[data-dcui-theme="codex"] body {
+  /* shape and typography */
+  --dcui-radius-panel: 8px;
+  --dcui-radius-sm: 6px;
+  --dcui-bubble-radius: 8px;
+  --dcui-body-fs: 15px;
+  --dcui-leading-normal: 1.6;
+  --dcui-code-fs: 13px;
+  --dcui-lane-max: 820px;
+  --dcui-msg-gap: 16px;
+  --dcui-composer-radius: 0px;
+  --dcui-bubble-tail: 0px;
+  --dcui-bubble-max: 85%;
+  --dcui-code-radius: 0px;
+  --dcui-shimmer-dur: 2s;
+  --dcui-dur-fast: 90ms;
+  --dcui-dur-normal: 140ms;
+  --dcui-dur-slow: 200ms;
+  --dcui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Claude */
+html[data-dcui-theme="claude"] body {
+  /* shape and typography */
+  --dcui-radius-panel: 12px;
+  --dcui-radius-sm: 8px;
+  --dcui-bubble-radius: 16px;
+  --dcui-body-fs: 16px;
+  --dcui-leading-normal: 1.7;
+  --dcui-code-fs: 14px;
+  --dcui-lane-max: 720px;
+  --dcui-msg-gap: 22px;
+  --dcui-composer-radius: 14px;
+  --dcui-bubble-tail: 0px;
+  --dcui-bubble-max: 85%;
+  --dcui-code-radius: 12px;
+  --dcui-shimmer-dur: 3s;
+  --dcui-dur-fast: 120ms;
+  --dcui-dur-normal: 200ms;
+  --dcui-dur-slow: 450ms;
+  --dcui-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Gemini */
+html[data-dcui-theme="gemini"] body {
+  /* shape and typography */
+  --dcui-radius-panel: 16px;
+  --dcui-radius-sm: 12px;
+  --dcui-bubble-radius: 20px;
+  --dcui-body-fs: 16px;
+  --dcui-leading-normal: 1.55;
+  --dcui-code-fs: 14px;
+  --dcui-lane-max: 800px;
+  --dcui-msg-gap: 20px;
+  --dcui-composer-radius: 26px;
+  --dcui-bubble-tail: 4px;
+  --dcui-bubble-max: 80%;
+  --dcui-code-radius: 12px;
+  --dcui-shimmer-dur: 1.2s;
+  --dcui-dur-fast: 100ms;
+  --dcui-dur-normal: 150ms;
+  --dcui-dur-slow: 200ms;
+  --dcui-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------------------
+ * Free-compose dimensions.
+ *
+ * Written only when the user explicitly moves that control, so an untouched
+ * dimension keeps following the active preset. "normal" tiers are intentionally
+ * absent: not writing the attribute IS the "follow preset" state.
+ * ------------------------------------------------------------------------- */
+
+html[data-dcui-body="sm"], html[data-dcui-body="sm"] body { --dcui-body-fs: 14px; }
+html[data-dcui-body="lg"], html[data-dcui-body="lg"] body { --dcui-body-fs: 18px; }
+html[data-dcui-leading="tight"], html[data-dcui-leading="tight"] body { --dcui-leading-normal: 1.45; }
+html[data-dcui-leading="loose"], html[data-dcui-leading="loose"] body { --dcui-leading-normal: 1.8; }
+html[data-dcui-code="sm"], html[data-dcui-code="sm"] body { --dcui-code-fs: 11px; }
+html[data-dcui-code="lg"], html[data-dcui-code="lg"] body { --dcui-code-fs: 15px; }
+html[data-dcui-bubble="sm"], html[data-dcui-bubble="sm"] body { --dcui-bubble-radius: 10px; }
+html[data-dcui-bubble="lg"], html[data-dcui-bubble="lg"] body { --dcui-bubble-radius: 999px; }
+html[data-dcui-lane="narrow"], html[data-dcui-lane="narrow"] body { --dcui-lane-max: 620px; }
+html[data-dcui-lane="wide"], html[data-dcui-lane="wide"] body { --dcui-lane-max: 960px; }
+html[data-dcui-msg="tight"], html[data-dcui-msg="tight"] body { --dcui-msg-gap: 10px; }
+html[data-dcui-msg="loose"], html[data-dcui-msg="loose"] body { --dcui-msg-gap: 28px; }

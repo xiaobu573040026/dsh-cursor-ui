@@ -1,0 +1,33 @@
+/* L2 · components -- 70-overlay */
+
+/*
+ * 设置按钮的容器。
+ *
+ * 它被 portal 到 document.body —— 不是随便选的，是被层叠上下文逼出来的：
+ *
+ *   按钮注册在 conversation.input.overlay 槽，槽在宿主 .card 内部。
+ *   .card 的某个祖先创建了层叠上下文，于是 z-index 再高也出不去：
+ *   实测从 2147483400 提到 2147483640（接近 32 位上限）后，
+ *   elementFromPoint 命中的仍然是侧边栏的会话行 wnFoaW_sessionRow。
+ *
+ *   按钮又要贴在"侧边栏与输入框之间"那块空白（卡片左外侧），
+ *   那块区域正被侧边栏压着 —— 所以必须跳出卡片去 body 上。
+ *
+ * 位置由 24-dock.js 从卡片 getBoundingClientRect() 算好写进 inline style：
+ * 只在挂载时算一次，并用 ResizeObserver 跟随卡片尺寸变化，没有定时器轮询
+ * （2.x 的按钮乱跳就是 1.5 秒轮询算坐标造成的）。
+ */
+.dcui-overlay {
+  position: fixed;
+  z-index: 2147483640;
+  display: flex;
+  align-items: center;
+  gap: var(--dcui-space-2, 8px);
+  width: max-content;
+  max-width: calc(100vw - var(--dcui-space-5, 24px));
+  white-space: nowrap;
+  pointer-events: auto;
+  /* 兜底：没有 portal 能力（SSR 冒烟测试）时就地渲染，贴槽左上角。 */
+  top: var(--dcui-dock-top, 32px);
+  left: var(--dcui-space-2, 8px);
+}

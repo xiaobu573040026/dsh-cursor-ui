@@ -1,0 +1,48 @@
+/* L2 · components -- 92-status
+ * 5.3.0: 基础状态色规则限定 html[data-dcui-theme]；dot / bar 档位仍对所有预设生效。
+ *
+ * 5.2.0 会话机制层：状态指示（标准 / 脉冲圆点 / 进度条）。
+ * 钩子：[data-chat-running]:not([data-holding]) 运行状态行（.running 自带 position:relative）、
+ *       [class*="_runningContent"] 状态文本行（inline-flex，::before 正好落在文字前）、
+ *       [data-state="running|error"] + [data-disclosure-row] 思考/工具行。
+ */
+
+/* 状态行：文字用次级文字色（busy 色只留给数字与图标），数字等宽 */
+html[data-dcui-theme] [data-chat-running]:not([data-holding]) {
+  color: var(--dcui-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* dot 档：状态文本前一个脉冲圆点 */
+html[data-dcui-status="dot"] [data-chat-running] [class*="_runningContent"]::before {
+  content: "";
+  width: var(--dcui-dot);
+  height: var(--dcui-dot);
+  flex: none;
+  border-radius: 50%;
+  background: var(--dcui-state-busy);
+  animation: dcui-pulse 1.2s ease-in-out infinite;
+}
+
+/* bar 档：状态行底部 2px 流光进度条（.running 已是 position:relative） */
+html[data-dcui-status="bar"] [data-chat-running]:not([data-holding])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  border-radius: var(--dcui-radius-pill);
+  background: linear-gradient(90deg, transparent, var(--dcui-state-busy), transparent);
+  animation: dcui-sweep 1.6s linear infinite;
+}
+
+/* 运行中的思考块 / 工具块：前导图标脉冲 */
+html[data-dcui-theme] [data-chat-flow] [data-state="running"] [data-disclosure-row] > [class*="_leading"] {
+  animation: dcui-pulse 1.4s ease-in-out infinite;
+}
+
+/* 错误态：折叠行文字用状态错误色（成功态不加点，避免每行都长绿点） */
+html[data-dcui-theme] [data-chat-flow] [data-state="error"] [data-disclosure-row] {
+  color: var(--dcui-state-error);
+}

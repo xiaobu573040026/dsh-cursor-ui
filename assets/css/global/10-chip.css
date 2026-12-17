@@ -1,0 +1,123 @@
+/* L2 · components -- 10-chip */
+
+.dcui-dock {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  margin-bottom: var(--dsh-composer-stack-gap, var(--dcui-space-2));
+}
+
+.dcui-dock-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dcui-space-2);
+  max-width: 100%;
+}
+
+.dcui-chip,
+.dcui-iconbtn {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dcui-space-1);
+  height: var(--dcui-control-h);
+  padding: 0 var(--dcui-space-3);
+  border: 1px solid var(--dcui-stroke);
+  border-radius: var(--dcui-radius-pill);
+  background: var(--dsw-alias-button-floating-fill, transparent);
+  color: var(--dcui-fg-muted);
+  font-size: var(--dcui-font-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--dcui-dur-fast) var(--dcui-ease),
+    color var(--dcui-dur-fast) var(--dcui-ease),
+    border-color var(--dcui-dur-fast) var(--dcui-ease);
+}
+
+.dcui-iconbtn {
+  width: var(--dcui-control-h);
+  padding: 0;
+}
+
+.dcui-chip:hover,
+.dcui-iconbtn:hover {
+  background: var(--dsw-alias-button-floating-hover, var(--dcui-hover));
+  color: var(--dcui-fg);
+}
+
+.dcui-chip:focus-visible,
+.dcui-iconbtn:focus-visible {
+  outline: 2px solid var(--dcui-accent);
+  outline-offset: 2px;
+}
+
+.dcui-chip[data-state="active"] {
+  color: var(--dcui-fg);
+  border-color: var(--dcui-stroke-strong);
+}
+
+/*
+ * 设置按钮打开浮层时的高亮。之前这条只写了 .dcui-chip，而设置按钮是 .dcui-iconbtn，
+ * 于是"点开了但看不出点开了"—— 这是用户反馈"缺少点击效果"的直接原因。
+ * 用 accent 的淡色底 + 强边框，比单纯变色更容易辨认。
+ */
+.dcui-iconbtn[data-state="active"] {
+  color: var(--dcui-accent);
+  border-color: var(--dcui-accent);
+  background: color-mix(in srgb, var(--dcui-accent) 12%, transparent);
+}
+
+/* 按下态：轻微缩小 + 底色加深，给"按到了"的即时反馈。 */
+.dcui-chip:active,
+.dcui-iconbtn:active {
+  background: var(--dcui-hover);
+  transform: scale(0.94);
+  transition-duration: 40ms;
+}
+
+/* 触屏/低端设备没有 hover，用 :active 兜底已经够了；这里再补一条键盘可达的按下观感。 */
+.dcui-chip:focus-visible:active,
+.dcui-iconbtn:focus-visible:active {
+  transform: scale(0.94);
+}
+
+.dcui-chip svg,
+.dcui-iconbtn svg {
+  width: var(--dcui-icon);
+  height: var(--dcui-icon);
+  flex: none;
+  stroke-width: 1.7;
+}
+
+.dcui-chip-label {
+  max-width: 26ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dcui-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--dcui-fg-faint);
+}
+
+.dcui-dot {
+  width: var(--dcui-dot);
+  height: var(--dcui-dot);
+  flex: none;
+  border-radius: 50%;
+  background: var(--dcui-state-idle);
+}
+.dcui-dot[data-tone="busy"]  { background: var(--dcui-state-busy); }
+.dcui-dot[data-tone="done"]  { background: var(--dcui-state-done); }
+.dcui-dot[data-tone="warn"]  { background: var(--dcui-state-warn); }
+.dcui-dot[data-tone="error"] { background: var(--dcui-state-error); }

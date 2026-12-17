@@ -1,0 +1,29 @@
+/* L2 - preset -- 96-preset-v4
+ *
+ * 「预设自定义」= 完整继承 4.x（V4.0）的会话样式设计。
+ *
+ * 它不是模板：html 上不写 data-dcui-theme，四套模板的色板 / 形状 / 签名都不生效。
+ * 5.2.0 在 v4 之上加的「会话机制层」（输入框形态 / 状态指示 / 计时 / 动效 / 宿主内容接管）
+ * 是模板设计语言的一部分，已按 html[data-dcui-theme] 限定 —— 选「预设自定义」时它们不生效，
+ * 画面回到 4.1.1：v4 的 skin.css 规则 + skin-base 的 702 条规则原样生效。
+ *
+ * 这里只补 v4 与 5.x 默认值不同的那几个基线 token。
+ * 6.0.0：选择器降为 :where(...)（特异度 0）—— 原来 html:not([data-dcui-theme]) body
+ * 的特异度 (0,1,2) 与 05-theme-conversation 的档位规则相同且加载更晚，
+ * 把「正文字号 / 行高 / 代码字号 / 气泡圆角 / 对话宽度 / 消息间距」六个档位变量全盖回默认值，
+ * 表现为「改了没反应」。降特异度后档位规则（后加载不重要，特异度更高）胜出。
+ */
+
+:where(html:not([data-dcui-theme])) body {
+  /* v4：输入框圆角 26px（4.x skin-base 的硬编码值；5.2.0 改成 token 后默认是 14px） */
+  --dcui-composer-radius: 26px;
+  /* v4：气泡 24px / 卡片 10px / 列宽 780px / 气泡最大 85% / 行高 1.6 / 正文 16px / 代码 13px */
+  --dcui-bubble-radius: 20px;
+  --dcui-card-radius: 10px;
+  --dcui-bubble-max: 85%;
+  --dcui-lane-max: 780px;
+  --dcui-leading-normal: 1.6;
+  --dcui-body-fs: 16px;
+  --dcui-code-fs: 13px;
+  --dcui-code-radius: 10px;
+}

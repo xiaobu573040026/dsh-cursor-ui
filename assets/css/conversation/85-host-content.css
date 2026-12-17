@@ -1,0 +1,250 @@
+/* L2 - components -- 85-host-content
+ * 5.3.0: 整个文件限定在 html[data-dcui-theme] 下 —— 选「预设自定义」（无 theme 属性）时
+ * 回到 4.x 的规则集，这几条接管不生效。
+ *
+ * 宿主会话内容的样式接管。
+ *
+ * 钩子全部来自 research/DOM-AUDIT.md（0.3.0-rc.2 源码级）：
+ *   [data-variant="think"]                       思考块（data-state=running|ok）
+ *   [data-chat-flow-kind="tool-call"]            工具块
+ *   [data-disclosure-row]                        折叠标题行（思考/工具共用）
+ *   .md-code-block + [data-code-block-banner]    代码块
+ *   [data-chat-history] / inherited-history      历史
+ *
+ * 不再使用 [class*="_title"] / _leading / _chevron：0.3.0-rc.2 里这些后缀
+ * 同时命中 DisclosureRow、ChatGroupSeat、ToolRow 三个模块，改一个会连带改一片。
+ * 所有规则限定在 [data-chat-flow] 内，避免误伤侧边栏与设置面板。
+ */
+
+/* 思考块 / 工具块的标题行：统一到主题的次级文字色（宿主默认是 tertiary 灰） */
+html[data-dcui-theme] [data-chat-flow] :is([data-variant="think"], [data-chat-flow-kind="tool-call"]) [data-disclosure-row] {
+  color: var(--dcui-fg-muted);
+}
+
+/* 行内图标与折叠箭头再淡一档，形成 标题 > 图标 > 正文 的层次 */
+html[data-dcui-theme] [data-chat-flow] :is([data-variant="think"], [data-chat-flow-kind="tool-call"]) [data-disclosure-row] > :first-child {
+  color: var(--dcui-fg-faint);
+}
+
+/* 折叠行 hover：整行提亮到主文字色（宿主只到 secondary） */
+html[data-dcui-theme] [data-chat-flow] [data-disclosure-row]:hover {
+  color: var(--dcui-fg);
+}
+
+/* 消息项继承主题的正文字号与行高（原 [class*="_flowItem"] 的 data-* 版本） */
+html[data-dcui-theme] [data-chat-flow] [data-chat-flow-kind] {
+  font-size: var(--dcui-body-size);
+  line-height: var(--dcui-leading);
+}
+
+/* 代码块：圆角跟模板的 --dcui-code-radius；banner 走主题的凹陷表面色。
+   --dsl-code-block-* 是 CodeBlock 自己的组件变量（源码级），覆盖它比改宿主类名稳。 */
+html[data-dcui-theme] [data-chat-flow] .md-code-block {
+  --dsl-code-block-border-radius: var(--dcui-code-radius);
+  --dsl-code-block-banner-background-color: var(--dcui-surface-sunken);
+}
+
+html[data-dcui-theme] [data-chat-flow] .md-code-block pre {
+  border-radius: var(--dcui-code-radius);
+}
+
+/* 代码块 banner 文字：宿主写死 primary，统一到次级文字色 */
+html[data-dcui-theme] [data-chat-flow] [data-code-block-banner] :is(div, button) {
+  color: var(--dcui-fg-muted);
+}
+
+/* 历史区压暗：可稳定识别的是「加载更早」控制条与继承历史分隔行 */
+html[data-dcui-theme] [data-chat-flow] [data-chat-history],
+html[data-dcui-theme] [data-chat-flow] [data-chat-flow-kind="inherited-history"] {
+  opacity: 0.72;
+}
+
+/* 7.20.0 · 思考流自动展示：开启时，正在流式的思考块标题用强调色提示「正在自动展示」 */
+html[data-dcui-think-auto="on"] [data-chat-flow] [data-variant="think"][data-state="running"] [data-disclosure-row] {
+  color: var(--dcui-accent);
+}
+
+/* 7.21.0 · 思考流自动展示：自动折叠开启时，已完成并自动收起的思考块略淡 */
+html[data-dcui-think-auto-fold="on"] [data-chat-flow] [data-variant="think"][data-state="ok"]:not([data-expanded]) [data-disclosure-row] {
+  opacity: 0.86;
+}
+
+/* 7.23.0 · 发送中/待处理状态提示：本地回显虚线半透明，待处理 steering 左侧强调条 */
+html[data-dcui-send-state="on"] [data-chat-flow] [data-submission-echo] [data-message-bubble] {
+  opacity: 0.72;
+  border-style: dashed;
+}
+html[data-dcui-send-state="on"] [data-chat-flow] [data-pending-steering] [data-message-bubble] {
+  box-shadow: inset 3px 0 0 var(--dcui-accent);
+}
+
+/* 7.24.0 · 过程组卡片：给 [data-step-process] 过程组加卡片外观（背景 + 边框 + 圆角） */
+html[data-dcui-step-style="card"] [data-chat-flow] [data-step-process] {
+  background: var(--dcui-surface-sunken);
+  border: 1px solid var(--dcui-stroke);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+/* 7.25.0 · 动作行常显：宿主 [data-actions-reveal="hover"] 时强制显示 [data-clock] 动作行 */
+html[data-dcui-actions-reveal="always"] [data-actions-reveal="hover"] [data-clock] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 7.26.0 · 过程组自动展开：开启时，过程组头的活动标题用强调色 */
+html[data-dcui-step-auto="on"] [data-chat-flow] [data-step-process] [data-process-activity] {
+  color: var(--dcui-accent);
+}
+
+/* 7.27.0 · 本轮统计：在本轮过程按钮后追加「N 工具 / M 条」统计（宿主 data-turn-process-* 属性） */
+html[data-dcui-turn-stats="on"] [data-chat-flow] button[data-turn-process]::after {
+  content: ' · ' attr(data-turn-process-tool-calls) ' 工具 / ' attr(data-turn-process-messages) ' 条';
+  font-size: 11px;
+  opacity: 0.72;
+  margin-left: 6px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* 7.28.0 · 轮次分隔线：在轮次间隔占位 [data-chat-turn-spacer] 上加虚线 */
+html[data-dcui-turn-rule="dashed"] [data-chat-flow] [data-chat-turn-spacer] {
+  border-top: 1px dashed var(--dcui-stroke);
+  margin: 4px 0;
+}
+
+/* 7.29.0 · 流式光标：流式输出（[data-streaming]）时在末尾显示一个闪烁光标 */
+html[data-dcui-stream-caret="on"] [data-chat-flow] [data-streaming]::after {
+  content: '▍';
+  color: var(--dcui-accent);
+  margin-left: 2px;
+  animation: dcui-caret 1s steps(1) infinite;
+}
+@keyframes dcui-caret {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* 7.30.0 · 附件卡片：用户消息的 [data-message-attachments] 附件区做成卡片 */
+html[data-dcui-attach-style="card"] [data-chat-flow] [data-message-attachments] {
+  border-radius: 10px;
+  border: 1px solid var(--dcui-stroke);
+  background: var(--dcui-surface-sunken);
+  padding: 4px 6px;
+}
+
+/* 7.31.0 · 工具类型着色：按 [data-variant] 给工具块左侧加一条类型色（bash 红 / read 蓝 / write 橙 / search 绿） */
+html[data-dcui-tool-tint="on"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-variant="bash"] { box-shadow: inset 2px 0 0 var(--dcui-state-error); }
+html[data-dcui-tool-tint="on"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-variant="read"] { box-shadow: inset 2px 0 0 var(--dcui-accent); }
+html[data-dcui-tool-tint="on"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-variant="write"] { box-shadow: inset 2px 0 0 var(--dcui-state-warn); }
+html[data-dcui-tool-tint="on"] [data-chat-flow] [data-chat-flow-kind="tool-call"] [data-variant="search"] { box-shadow: inset 2px 0 0 var(--dcui-state-done); }
+
+/* 7.37.0 · 过程组折叠记忆：开启时组头可点击提示 */
+html[data-dcui-group-memo="on"] [data-step-process] [data-process-activity] {
+  cursor: pointer;
+}
+
+/* 7.38.0 · 行内思考竖线：给 [data-turn-process-inline] 加左侧竖线 */
+html[data-dcui-inline-think="line"] [data-turn-process-inline] {
+  border-left: 2px solid var(--dcui-stroke);
+  padding-left: 8px;
+}
+
+/* 7.40.0 · 隐藏消息时间：隐藏 [data-clock] 里的 HH:mm 文本（保留复制/分支按钮） */
+html[data-dcui-clock-label="hide"] [data-clock="start"] > span:first-child,
+html[data-dcui-clock-label="hide"] [data-clock="end"] > span:last-child {
+  display: none;
+}
+
+/* 7.42.0 · 过程组头底色：给 [data-group-expanded-mode] 的过程组头加浅底色 */
+html[data-dcui-group-head="on"] [data-step-process] [data-process-activity] {
+  background: var(--dcui-surface-sunken);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+
+/* 7.44.0 · 过程组箭头旋转：组展开时箭头平滑旋转 180 度 */
+html[data-dcui-chevron-spin="on"] [data-step-process] [data-step-process-chevron] {
+  transition: transform var(--dcui-dur-normal) var(--dcui-ease);
+}
+html[data-dcui-chevron-spin="on"] [data-step-process][aria-expanded="true"] [data-step-process-chevron] {
+  transform: rotate(180deg);
+}
+
+/* 7.47.0 · 折叠淡出：Turn 折叠动画期间（[data-chat-motion]）内容渐隐到透明 */
+html[data-dcui-fold-fade="on"] [data-chat-flow][data-chat-motion] [data-variant]:not([data-state="running"]) {
+  transition: opacity var(--dcui-dur-normal) var(--dcui-ease);
+}
+html[data-dcui-fold-fade="on"] [data-chat-flow][data-chat-motion] [data-disclosure-body][aria-hidden="true"] {
+  opacity: 0;
+}
+
+/* 7.48.0 · 换行标记淡化：代码块开启自动换行（[data-code-wrap]）时，banner 上的换行按钮淡化 */
+html[data-dcui-code-wrap-color="muted"] [data-code-wrap] [data-code-block-banner] button[aria-label] {
+  opacity: 0.55;
+}
+
+/* 7.49.0 · 子代理高亮：本轮过程按钮带子代理计数（[data-turn-process-subagents]）时强调色提示 */
+html[data-dcui-sub-agent-mark="on"] button[data-turn-process][data-turn-process-subagents]:not([data-turn-process-subagents="0"]) {
+  color: var(--dcui-accent);
+}
+
+/* 7.50.0 · 过程组体左线：展开后的组体加左侧缩进竖线（时间线观感） */
+html[data-dcui-body-line="on"] [data-step-process] [data-step-process-body] {
+  border-left: 2px solid var(--dcui-stroke);
+  margin-left: 10px;
+  padding-left: 8px;
+}
+
+/* 7.51.0 · 组体滚动渐隐：过程组体可滚动（宿主 data-scroll-up/down 标记）时上下缘渐隐 */
+html[data-dcui-scroll-hint="on"] [data-step-process-body][data-scroll-up] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--dcui-fg, black) 24px);
+  mask-image: linear-gradient(to bottom, transparent, var(--dcui-fg, black) 24px);
+}
+html[data-dcui-scroll-hint="on"] [data-step-process-body][data-scroll-down] {
+  -webkit-mask-image: linear-gradient(to top, transparent, var(--dcui-fg, black) 24px);
+  mask-image: linear-gradient(to top, transparent, var(--dcui-fg, black) 24px);
+}
+/* 7.52.0 · 子调用省略提示：工具子调用被省略（宿主标记）时给一条虚线 + ⋯ 淡色提示 */
+html[data-dcui-subcall-hint="on"] [data-subcalls-omitted] {
+  border-top: 1px dashed var(--dcui-stroke);
+  padding-top: 4px;
+  opacity: 0.72;
+}
+html[data-dcui-subcall-hint="on"] [data-subcalls-omitted]::before {
+  content: '⋯';
+  color: var(--dcui-fg-faint);
+  margin-right: 4px;
+}
+/* 7.53.0 · 贴底跟随指示：滚动贴底（宿主 following-tail 标记）时底部一条强调色指示线 */
+html[data-dcui-follow-tint="on"] [data-chat-following-tail] {
+  box-shadow: inset 0 -3px 0 -1px var(--dcui-accent);
+}
+/* 7.53.0 · 可展开提示：可展开树节点（[data-expandable]）hover 时给背景反馈 */
+html[data-dcui-expand-hint="on"] [data-disclosure-row][data-expandable]:hover {
+  background: var(--dcui-hover);
+}
+/* 7.54.0 · 思考摘要标识：折叠态摘要（宿主 data-preview）斜体 + 次级色，区别于思考全文 */
+html[data-dcui-summary-tint="on"] [data-variant="think"] [data-preview] {
+  font-style: italic;
+  color: var(--dcui-fg-muted);
+}
+/* 7.55.0 · 插话批次标记：steering 批次行（宿主标记）左侧忙碌色竖条 + 上间距，区分运行中插话 */
+html[data-dcui-steering-mark="on"] [data-chat-flow] [data-chat-steering-batch] {
+  box-shadow: inset 3px 0 0 var(--dcui-state-busy);
+  padding-left: 6px;
+}
+/* 7.55.0 · 组头图标强调：过程组活动图标（宿主标记）用强调色，运行中的组一眼可见 */
+html[data-dcui-icon-accent="on"] [data-step-process] [data-step-process-icon] {
+  color: var(--dcui-accent);
+}
+/* 7.56.0 · 过程按钮展开态：本轮过程按钮展开（宿主 data-open）时给底色反馈 */
+html[data-dcui-process-open="on"] button[data-turn-process][data-open] {
+  background: var(--dcui-surface-sunken);
+  border-radius: 8px;
+}
+/* 7.56.0 · 子调用缩进：工具子调用容器（宿主 data-subcalls）左缩进 + 细边线，层级归属清晰 */
+html[data-dcui-subcalls-indent="on"] [data-subcalls] {
+  margin-left: 10px;
+  border-left: 1px solid var(--dcui-stroke);
+  padding-left: 8px;
+}
