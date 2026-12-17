@@ -1,5 +1,53 @@
 # CHANGELOG
 
+## 8.1.0 — 2026-12-18
+
+### Fixed
+
+- **点任何开关面板跳回顶部（用户实测 bug）**。
+  证据：jsdom 双向证伪 —— 修复前点开关后 activeElement 由 dcui-switch 变为 dcui-pop-close（焦点被抢，浏览器滚回顶部）；修复后焦点保持 dcui-switch。回归断言「改设置后焦点留在被点开关」已入 verify-popover。
+  原因：20-popover 的焦点管理 effect 依赖数组含 onClose，而 onClose 是调用方每次渲染新建的箭头函数 → 每改一个设置（父重渲染）都重跑 cleanup（归还焦点）+ first.focus()，把面板滚回顶部。
+  影响：所有 218 项设置的点击/选择不再跳顶；焦点归还与 Tab 圈闭功能保留（preventScroll 化）。
+
+### Added
+
+- 操作反馈条 dcui-flash：一键套用/保存/删除等动作的完成提示从面板底部淡色 hint 改为顶部强调色条。
+  证据：jsdom 实测「一键套用后 flash 条出现在面板顶部」PASS（flash=已应用 小布·均衡，且为首的非 tabs 子元素）。
+  原因：msg 此前渲染在面板最底部（长列表下滚出视口）且 dcui-hint 淡色，用户点「一键套用」看不出任何反馈。
+  影响：所有工作区动作（应用预设/随机/保存/恢复/删除）即时可见成功与否。
+
+### Changed
+
+- 会话页三种块统一卡片观感：思考行（宿主原生白圆角条）与工具折叠框同底同框。
+  证据：60-content.css 新增 think 浅色（rgba(47,111,235,.035)+inset 描边）与模板（token）两套规则；用户截图指出三种块并存不统一。
+  原因：思考行只有 border-radius 无底色描边，与工具折叠卡（5.6.1 折叠行带框）和正文气泡并排时像「另一种白色样式」。
+  影响：浅色与已选模板两种状态下思考行都不再是突兀白条；hover 有加深反馈。
+
+- 上下文注入块（宿主 data-context-injection-body）与正文对齐：去白色渐变硬编码，margin/圆角/底色走 token 与气泡一致。
+  证据：skin-base 2177-2203 改写；verify-popover 断言「注入块与正文统一」PASS。
+  影响：浅色/深色主题下注入块不再是一块独立白卡。
+
+### Removed / Deprecated / Security / Performance
+
+- Removed：（无）
+- Deprecated：（无）
+- Security：（无）
+- Performance：verify-perf 预算 307 → 310（新增 4 条 think 统一规则 + flash 条 + 注入块改写）。证据：verify-perf PASS [310/310]。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 01:52 | 用户报「点开关跳顶部」bug | jsdom 复现：焦点被抢到 dcui-pop-close |
+| 01:58 | 定位根因：焦点 effect 依赖 onClose（每次渲染新函数） | 拆分独立 effect + onCloseRef + preventScroll |
+| 02:02 | 双向证伪 | 修复前 after=dcui-pop-close / 修复后 after=dcui-switch |
+| 02:10 | 用户附截图：三种块样式不统一 + 一键套用无反馈 | 截图确认思考行白条 / 工具卡浅蓝框 / 正文气泡并存 |
+| 02:15 | 修 flash 不显眼 + 三块统一 + 注入块对齐 | verify-popover 264 PASS；全量 572 绿 |
+
+### 回退机制
+
+退回 8.0.0：release v8.0.0 附件 dsh-cursor-ui-8.0.0.tgz，覆盖安装后重启 DSH。回退验证三步：面板能开 → 点开关不跳顶（8.0.0 此 bug 存在，属预期）→ 设置 218 项保留。
+
 ## 8.0.0 — 2026-12-18
 
 **MAJOR 判据**：项目对外改名（GitHub 交付模板 v2 第一节「工具改名」→ 判定不清取更高位）。

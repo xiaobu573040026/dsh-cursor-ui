@@ -343,6 +343,42 @@ await new Promise(r => setTimeout(r, 30)); // 等 focus 的 setTimeout(0)
       check('Tab 在面板末位循环回首（不逃出面板）', tabEvt.defaultPrevented && document.activeElement === list[0], 'idx=' + list.indexOf(document.activeElement) + '/' + list.length);
     } else { check('Tab 在面板末位循环回首（不逃出面板）', false, '面板可聚焦不足'); }
   } else { check('Tab 在面板末位循环回首（不逃出面板）', false, 'no panel'); }
+
+// 8.0.1 回归：改设置（父重渲染）不得重跑焦点管理 effect —— 否则 first.focus() 让面板滚回顶部（点开关跳顶）
+{
+  const pn = document.querySelector('.dcui-pop');
+  const switchEl = pn ? pn.querySelector('button[role="switch"]') : null;
+  const firstCtrl = pn ? pn.querySelector('input, select, textarea, button, [tabindex]:not([tabindex="-1"])') : null;
+  if (pn && switchEl && firstCtrl) {
+    const before = switchEl.getAttribute('aria-checked');
+    switchEl.focus();
+    await act(async () => { switchEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 120)); });
+    check('改设置后焦点留在被点开关（不跳回面板首控件）', document.activeElement === switchEl && document.activeElement !== firstCtrl, 'active=' + (document.activeElement && document.activeElement.className));
+    await act(async () => { switchEl.dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 80)); });
+    check('点回后 aria-checked 恢复（测试自清理）', switchEl.getAttribute('aria-checked') === before, 'before=' + before + ' now=' + switchEl.getAttribute('aria-checked'));
+  } else {
+    check('改设置后焦点留在被点开关（不跳回面板首控件）', false, 'no switch');
+    check('点回后 aria-checked 恢复（测试自清理）', false, 'no switch');
+  }
+
+// 8.1.0 操作反馈条（flash）渲染在面板顶部 + 注入块与正文统一（源码）
+{
+  const ws = pn ? pn.querySelector('.dcui-ws') : null;
+  const btn = ws ? Array.from(ws.querySelectorAll('button')).find(b => (b.textContent || '').includes('🎲')) : null;
+  if (ws && btn) {
+    await act(async () => { btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 60)); });
+    const flash = ws.querySelector(':scope > .dcui-flash');
+    const firstNonTab = ws.querySelector(':scope > *:not(.dcui-ws-tabs)');
+    check('一键套用后 flash 条出现在面板顶部', !!flash && firstNonTab === flash, 'flash=' + (flash ? flash.textContent.slice(0, 20) : '无') + ' first=' + (firstNonTab && firstNonTab.className));
+    check('flash 条有强调色样式（CSS 已定义）', (() => { const css = readFileSync(join(PKG, 'assets', 'css', 'global', '30-controls.css'), 'utf8'); return /\.dcui-flash \{/.test(css) && css.includes('var(--dcui-accent'); })(), '30-controls 是否含 .dcui-flash 规则');
+    await act(async () => { await new Promise(r => setTimeout(r, 2200)); }); // 等 flash 自动消失，还原面板
+  } else {
+    check('一键套用后 flash 条出现在面板顶部', false, 'no ws/btn');
+    check('flash 条有强调色样式（CSS 已定义）', /\\.dcui-flash \\{/.test(client));
+  }
+  check('上下文注入块与正文统一（去白底渐变，走 token）', (() => { const css = readFileSync(join(PKG, 'assets', 'skin-base.css'), 'utf8'); return !css.includes('linear-gradient(180deg,rgba(47,111,235') && css.includes('background:var(--dcui-surface,transparent) !important'); })(), 'skin-base 注入块已 token 化');
+}
+}
 }
 
 // 7.71.0 搜索分级 Esc + 字母重入（26-search.js）
@@ -1078,7 +1114,9 @@ console.log('');
 check('关闭面板后焦点归还触发按钮（源码结构）',
   /const prevFocus = document\.activeElement/.test(client)
   && /prevFocus && typeof prevFocus\.focus === .function. && document\.contains\(prevFocus\)/.test(client)
-  && /try \{ prevFocus\.focus\(\); \} catch/.test(client), 'guard+restore');
+  && /prevFocus && typeof prevFocus\.focus === .function. && document\.contains\(prevFocus\)/.test(client)
+  && /prevFocus\.focus\(\{ preventScroll: true \}\)/.test(client)
+  && /const onCloseRef = useRef\(onClose\)/.test(client), 'guard+restore+preventScroll+onCloseRef');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');
   for (const failure of failures) console.log('  - ' + failure);

@@ -2174,18 +2174,20 @@ html:not([data-dcui-theme]) body[data-ds-dark-theme] [data-chat-flow-kind="tool-
 html:not([data-dcui-theme]) [data-dcui-hint-hidden] {
   visibility:hidden !important;pointer-events:none !important;
 }
+/* 8.1.0 · 上下文注入块与正文气泡统一：同 margin / 同圆角 / 底色走 token（去白色渐变） */
 html:not([data-dcui-theme]) [data-context-injection-body] {
   max-height:320px !important;
   width:100% !important;
-  margin:6px 0 0 !important;
-  padding:12px 14px !important;
-  border:1px solid var(--dsw-alias-border-l2,rgba(0,0,0,.11)) !important;
-  border-left:3px solid var(--dsw-alias-state-business-primary,#2F6FEB) !important;
-  border-radius:10px !important;
-  background:linear-gradient(180deg,rgba(47,111,235,.045),rgba(47,111,235,.015)) !important;
-  color:var(--dsw-alias-label-primary,#1C1C1C) !important;
+  margin:0 0 var(--dcui-space-2,8px) !important;
+  padding:var(--dcui-space-3,12px) !important;
+  border:1px solid var(--dcui-stroke,rgba(0,0,0,.11)) !important;
+  border-left:3px solid var(--dcui-accent,#2F6FEB) !important;
+  border-radius:var(--dcui-bubble-radius,12px) !important;
+  background:var(--dcui-surface,transparent) !important;
+  color:var(--dcui-fg,#1C1C1C) !important;
   font-size:12.5px !important;
   line-height:19px !important;
+  box-sizing:border-box !important;
 }
 html:not([data-dcui-theme]) [data-context-injection-body][data-context-form] {
   font-family:var(--dsh-code-font-family,ui-monospace,monospace);
@@ -2196,10 +2198,10 @@ html:not([data-dcui-theme]) [data-context-fields] {
   border-top:1px solid var(--dsw-alias-border-l2,rgba(0,0,0,.11)) !important;
 }
 html:not([data-dcui-theme]) body[data-ds-dark-theme] [data-context-injection-body] {
-  background:linear-gradient(180deg,rgba(88,166,255,.09),rgba(88,166,255,.03)) !important;
-  color:#E6EDF3 !important;
-  border-color:rgba(245,245,245,.14) !important;
-  border-left-color:#58A6FF !important;
+  background:var(--dcui-surface,rgba(88,166,255,.06)) !important;
+  color:var(--dcui-fg,#E6EDF3) !important;
+  border-color:var(--dcui-stroke,rgba(245,245,245,.14)) !important;
+  border-left-color:var(--dcui-accent,#58A6FF) !important;
 }
 
 /* ============================================================================

@@ -92,11 +92,12 @@ const longest = selectors.reduce((a, b) => (b.length > a.length ? b : a), '');
 // 7.65.0 → 298：错误轮次标记 + 系统流项淡化（:is 三条，60-content；逗号多段会被整段算选择器长度，:is 可避 160 上限）。
 // 7.66.0 → 300：折叠头反馈（60-content）+ 动画态淡化（85-window）。
 // 7.76.0 → 307：色点 .dcui-swatch（30-controls）。
+// 8.0.1 → 310：三种块统一卡片（think 浅色×2 + 模板×2）+ 操作反馈条 .dcui-flash + 注入块 token 化改写。
 // 7.73.0 → 305：节日彩蛋 ::after 装饰 ×2（94-motion）+ 前轮累计。
 // 7.67.0 → 303：会话滚动条隐藏（2 条）+ 过程组紧凑（1 条）—— 原 codePad 键与 7.2 重复撤销后换 scrollHide。
 // 这条预算的用意是防止"无脑堆规则"，不是精确性能指标 —— 新增规则仍应先考虑
 // 合并选择器；再往上加之前必须先回答"这些规则各自解决了什么用户可见的问题"。
-check('规则数量在预算内（<= 307）', selectors.length <= 307, String(selectors.length));
+check('规则数量在预算内（<= 310）', selectors.length <= 310, String(selectors.length));
 check('最长选择器 <= 160 字符', longest.length <= 160, longest.length + ': ' + longest.slice(0, 80));
 
 /*

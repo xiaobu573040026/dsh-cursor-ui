@@ -165,3 +165,21 @@ html[data-dcui-scroll-hide="on"] [data-conversation-scroll] {
 html[data-dcui-scroll-hide="on"] [data-conversation-scroll]::-webkit-scrollbar {
   display: none;
 }
+
+/* 8.0.1 · 三种块统一卡片观感：思考行（宿主原生白圆角条）与工具折叠框同底同框，消除"白色那种"不统一 */
+/* 浅色（未选模板）：与 [data-disclosure-header] 同一套 浅蓝底 + inset 描边 */
+html:not([data-dcui-theme]) [data-chat-flow] [data-variant="think"] {
+  background: rgba(47,111,235,.035);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+html:not([data-dcui-theme]) [data-chat-flow] [data-variant="think"]:hover {
+  background: rgba(47,111,235,.055);
+}
+/* 已选模板：token 化同款，深浅主题各自成立 */
+[data-dcui-theme] [data-chat-flow] [data-variant="think"] {
+  background: var(--dcui-surface-sunken, transparent);
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke, transparent);
+}
+[data-dcui-theme] [data-chat-flow] [data-variant="think"]:hover {
+  background: var(--dcui-hover, transparent);
+}

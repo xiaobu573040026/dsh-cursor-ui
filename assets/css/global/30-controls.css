@@ -90,3 +90,14 @@
   border: 1px solid var(--dcui-stroke);
   vertical-align: -1px;
 }
+
+/* 8.1.0 · 操作反馈条：一键套用/保存/删除等动作的完成提示，固定在面板顶部醒目可见 */
+.dcui-flash {
+  margin: 0 0 var(--dcui-space-2);
+  padding: 6px var(--dcui-space-3);
+  border-radius: var(--dcui-radius-sm);
+  background: color-mix(in srgb, var(--dcui-accent) 14%, transparent);
+  color: var(--dcui-fg);
+  font-size: var(--dcui-font-xs);
+  border: 1px solid color-mix(in srgb, var(--dcui-accent) 45%, transparent);
+}
