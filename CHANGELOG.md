@@ -1,5 +1,41 @@
 # CHANGELOG
 
+## 8.1.1 — 2026-12-18
+
+### Fixed
+
+- **一键套用点击选项没有背景色，不知道点没点成功（用户实测）**。
+  证据：jsdom 回归断言「一键套用·紧凑 点击后有选中态（aria-pressed）」PASS（紧凑=true 标准=false），切回标准跟随 PASS。
+  原因：25-fine.js 的手写按钮组漏了 aria-pressed，而选中态样式选择器是 .dcui-seg button[aria-pressed="true"]，永远匹配不上 → 四个档位点了没有任何高亮。
+  影响：一键套用现在按当前值反推档位高亮；手动微调后无档位匹配即无高亮（正确表示自定义态）。
+
+### Changed
+
+- **会话流块统一卡片语言（用户截图：正文白气泡 / 工具浅蓝卡 / 思考白条 三种并存不统一）**。
+  证据：60-content.css 新增 3 条 :is 规则（response / tool-call+think / hover），verify-perf PASS [309/310]、verify-design PASS。
+  原因：宿主 tool-call 大卡是浅蓝底+描边，正文气泡白底无框，思考行白条无框——三种底色并存视觉不统一；插件 5.6.1 折叠行小框再叠加显得杂乱。
+  影响：默认态与模板态共用一套 token（--dcui-surface / --dcui-bubble-radius / --dcui-stroke），所有流块同底同框同圆角；hover 仅可交互块加深。上一版给思考行单独加的浅蓝框并入统一规则（撤掉 4 条独立规则）。
+
+### Added / Removed / Security / Performance
+
+- Added：（无）
+- Removed：8.1.0 思考行独立浅蓝框规则（并入统一卡片语言）。
+- Security：（无）
+- Performance：规则数 310→309（think 独立 4 条撤除，统一 3 条新增）。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 02:56 | 用户附两截图：块样式仍不统一 + 一键套用无选中态 | 定位 25-fine 漏 aria-pressed；宿主大卡与气泡底色并存 |
+| 03:05 | 修一键套用 aria-pressed 反推档位 | jsdom 断言 PASS |
+| 03:12 | 统一流块卡片语言（3 条 :is 规则） | perf 309/310、design PASS |
+| 03:17 | 全量门禁 574 绿，发 8.1.1 | tag/release/附件 |
+
+### 回退机制
+
+退回 8.1.0：release v8.1.0 附件 dsh-cursor-ui-8.1.0.tgz，覆盖后刷新页面。回退验证：一键套用无高亮（8.1.0 原状）+ 思考行浅蓝框恢复。
+
 ## 8.1.0 — 2026-12-18
 
 ### Fixed

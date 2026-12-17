@@ -378,6 +378,23 @@ await new Promise(r => setTimeout(r, 30)); // 等 focus 的 setTimeout(0)
   }
   check('上下文注入块与正文统一（去白底渐变，走 token）', (() => { const css = readFileSync(join(PKG, 'assets', 'skin-base.css'), 'utf8'); return !css.includes('linear-gradient(180deg,rgba(47,111,235') && css.includes('background:var(--dcui-surface,transparent) !important'); })(), 'skin-base 注入块已 token 化');
 }
+
+// 8.1.1 一键套用：点击档位必须有选中态背景（aria-pressed），否则用户不知道套没套上
+{
+  const pn2 = document.querySelector('.dcui-pop');
+  const fineRow = pn2 ? Array.from(pn2.querySelectorAll('.dcui-row')).find(r => Array.from(r.querySelectorAll(':scope > span')).some(s => (s.textContent || '').trim() === '一键套用')) : null;
+  const schemeBtns = fineRow ? Array.from(fineRow.querySelectorAll('.dcui-seg button')) : [];
+  if (schemeBtns.length === 4) {
+    const byLabel = t => schemeBtns.find(b => (b.textContent || '').trim() === t);
+    await act(async () => { byLabel('紧凑').dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 80)); });
+    check('一键套用·紧凑 点击后有选中态（aria-pressed）', byLabel('紧凑').getAttribute('aria-pressed') === 'true' && byLabel('标准').getAttribute('aria-pressed') === 'false', '紧凑=' + byLabel('紧凑').getAttribute('aria-pressed') + ' 标准=' + byLabel('标准').getAttribute('aria-pressed'));
+    await act(async () => { byLabel('标准').dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await new Promise(r => setTimeout(r, 80)); });
+    check('一键套用·切回标准选中态跟随（测试自清理）', byLabel('标准').getAttribute('aria-pressed') === 'true' && byLabel('紧凑').getAttribute('aria-pressed') === 'false', '标准=' + byLabel('标准').getAttribute('aria-pressed'));
+  } else {
+    check('一键套用·紧凑 点击后有选中态（aria-pressed）', false, 'schemeBtns=' + schemeBtns.length);
+    check('一键套用·切回标准选中态跟随（测试自清理）', false, 'schemeBtns=' + schemeBtns.length);
+  }
+}
 }
 }
 
