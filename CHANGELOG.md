@@ -1,5 +1,41 @@
 # CHANGELOG
 
+## 8.1.2 — 2026-12-18
+
+### Fixed
+
+- **流块统一规则在真机不生效（用户重启后仍无框）**。
+  证据：桌面控制开 DevTools 实测——DOM 里 assistant-step|response 存在，但 8.1.1 规则选择器特异性 (0,2,0) 被宿主更高特异性压制，正文块无描边；修复后刷新页面截图确认正文块/思考行/工具卡/源代码行全部同框（research/evidence-8.1.2-unified.png）。
+  原因：① 特异性不足；② border-radius 误用 --dcui-bubble-radius（用户设 bubble=lg 时该 token=999px 胶囊，会污染块圆角）。
+  影响：统一规则加 html 前缀提特异性到 (0,3,1)，圆角改用 --dcui-radius-md；默认态与模板态各两条。
+
+### Changed
+
+- 折叠行（data-disclosure-header）去浅蓝底：统一卡片语言后行融入块底色，只留描边分隔。
+  证据：真机截图思考行由浅蓝变白底细描边，与正文/工具卡一套语言。
+  影响：5.6.1 的「带框」语义保留（描边+圆角+hover），仅去底色。
+
+### Added / Removed / Security / Performance
+
+- Added：（无）
+- Removed：（无）
+- Security：（无）
+- Performance：规则数 310→310（8.1.1 三条拆为四条）。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 03:32 | 用户重启 DSH 后正文块仍无框，授权桌面控制 | 截图确认 tool-call 已白底、正文无框 |
+| 03:38 | DevTools Console 抓真实 DOM | assistant-step|response 存在，选择器应命中 → 判为特异性被压 |
+| 03:41 | Elements 面板见 --dcui-bubble-radius:999px（bubble=lg） | 圆角 token 误用坐实 |
+| 03:44 | 重写规则：html 前缀提特异性 + --dcui-radius-md | 刷新后正文块白底描边出现 |
+| 03:47 | 折叠行去浅蓝底，刷新验证四块统一 | evidence-8.1.2-unified.png |
+
+### 回退机制
+
+退回 8.1.1：release v8.1.1 附件覆盖后刷新。回退验证：正文块描边消失（8.1.1 原状）。
+
 ## 8.1.1 — 2026-12-18
 
 ### Fixed

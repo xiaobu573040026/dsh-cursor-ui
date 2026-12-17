@@ -166,19 +166,26 @@ html[data-dcui-scroll-hide="on"] [data-conversation-scroll]::-webkit-scrollbar {
   display: none;
 }
 
-/* 8.1.1 · 会话流块统一卡片语言（用户截图：正文白气泡 / 工具浅蓝卡 / 思考白条 三种并存不统一）。
-   --dcui-* token 在无模板态也由 00-tokens 定义，故默认态与模板态共用一套规则；
-   同底色、同 inset 描边、同圆角。长选择器拆两条避免超 160 字符（perf 门禁）。 */
-[data-chat-flow] [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"] {
+/* 8.1.2 · 会话流块统一卡片语言（真机 DevTools 实测：8.1.1 规则被宿主更高特异性压制，
+   正文块无描边；且 --dcui-bubble-radius 在 bubble=lg 时是 999px 胶囊，不能拿来做块圆角）。
+   修法：html 前缀提特异性到 (0,3,1)；圆角改 --dcui-radius-md；默认态与模板态各两条。 */
+html:not([data-dcui-theme]) [data-chat-flow] :is([data-chat-flow-kind="tool-call"], [data-variant="think"]) {
   background: var(--dcui-surface, rgb(255 255 255));
-  border-radius: var(--dcui-bubble-radius, 14px);
+  border-radius: var(--dcui-radius-md, 12px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke, rgba(0,0,0,.09));
 }
-[data-chat-flow] :is([data-chat-flow-kind="tool-call"], [data-variant="think"]) {
+html:not([data-dcui-theme]) [data-chat-flow] [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"] {
   background: var(--dcui-surface, rgb(255 255 255));
-  border-radius: var(--dcui-bubble-radius, 14px);
+  border-radius: var(--dcui-radius-md, 12px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke, rgba(0,0,0,.09));
 }
-[data-chat-flow] :is([data-chat-flow-kind="tool-call"], [data-variant="think"]):hover {
-  background: var(--dcui-surface-sunken, rgba(0,0,0,.02));
+html[data-dcui-theme] [data-chat-flow] :is([data-chat-flow-kind="tool-call"], [data-variant="think"]) {
+  background: var(--dcui-surface, transparent);
+  border-radius: var(--dcui-radius-md, 12px);
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke, transparent);
+}
+html[data-dcui-theme] [data-chat-flow] [data-chat-flow-kind="assistant-step"][data-chat-group-part="response"] {
+  background: var(--dcui-surface, transparent);
+  border-radius: var(--dcui-radius-md, 12px);
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke, transparent);
 }
