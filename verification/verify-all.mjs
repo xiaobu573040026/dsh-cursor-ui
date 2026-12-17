@@ -1,4 +1,4 @@
-// verify-all -- 统一门禁入口：先查 bundle 语法，再跑 14 套断言，任一 exit!=0 即失败。
+// verify-all -- 统一门禁入口：先查 bundle 语法，再跑全部套件断言，任一 exit!=0 即失败。
 // 教训：单套门禁用 new Function 求值，bundle 语法错误时 PASS=0/FAIL=0 但 exit=1，
 // 只看 PASS/FAIL 计数会误判通过。本脚本用 exit code 兜底。
 import { execFileSync } from 'node:child_process';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = resolve(HERE, '..');
-const SUITES = ['verify-host','verify-client','verify-clock','verify-popover','verify-design',
+const SUITES = ['verify-spec','verify-host','verify-client','verify-clock','verify-popover','verify-design',
   'verify-layout','verify-perf','verify-docs','verify-runtime','verify-anchor',
   'verify-fallback','verify-share','verify-workspace','verify-jump-dom','verify-recent-dom','verify-structure','verify-settings','verify-themes'];
 

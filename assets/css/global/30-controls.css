@@ -13,7 +13,7 @@
   height: 22px;
   padding: 0 var(--dcui-space-2);
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--dcui-radius-sm);
   background: transparent;
   color: var(--dcui-fg-muted);
   font-size: var(--dcui-font-xs);

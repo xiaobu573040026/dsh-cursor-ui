@@ -1,5 +1,52 @@
 # CHANGELOG
 
+## 8.1.3 — 2026-12-18
+
+### Fixed
+
+- **极光背景左右不匀称（用户截图：左多右少）**。
+  证据：真机刷新截图 research/evidence-8.1.3-spec.png，左右淡蓝带对称。
+  原因：旧实现双光晕浓度不同（12% vs 9%）+ 水平平移动画（background-position 0%→100%）导致左右强弱随相位交替。
+  影响：改为左右镜像四光晕（12%/88%）+ 只垂直平移（水平 50% 固定）→ 任意时刻左右匀称。
+
+- **正文消息卡描边几乎不可见（用户：应该把正文消息卡也加装卡片）**。
+  证据：真机对比截图——描边从不可见到清晰可见。
+  原因：流块统一规则误用 --dcui-stroke（l1 最浅档，00-tokens 注释早已记录「近白背景几乎看不见」）。
+  影响：卡片描边升 --dcui-stroke-bold（l4 实感档），与过程组卡片视觉强度对齐。
+
+### Changed
+
+- **全部开关样式规范化（用户：所有开关对应样式效果都需要规范 不能随意）**。
+  证据：新门禁 verify-spec 6 条断言全绿；审计脚本 _audit-style-spec/_audit-switch-rules 违规清零。
+  内容：① 圆角细分开关档位统一（img/code/table/quote/input-radius 的 sm/lg 从 4/5/10/16/28px 混用 → 全走 radius-sm/md/lg/pill token，同类档位值一致）；② scroll-fade/scroll-glow 去通配符（*::-webkit-scrollbar 限定到实际滚动容器）；③ error-tint 裸 hex #ff6b6b → --dcui-state-error token；④ bubble-float/img-hover/fold-smooth 过渡时长 → --dcui-dur-slow + --dcui-ease；⑤ 折叠行去浅蓝底（统一卡片语言后只留描边）。
+  影响：组件层零硬编码圆角；继承层开关规则零通配符、圆角全 token、过渡时长走 token（rainbow 渐变 5 色为设计色白名单）。
+
+### Added
+
+- 门禁套件 verify-spec（6 条）：组件层圆角/颜色/描边档位 + 继承层开关规则通配符/圆角/时长纪律。
+  证据：TOTAL=580 SUITES=19 BAD=0。
+  影响：样式规范从「人工审查」升级为「硬门禁」，同类问题无法回归（A3 固化）。
+
+### Removed / Security / Performance
+
+- Removed：（无）
+- Security：（无）
+- Performance：scroll-fade/scroll-glow 通配符消除（每元素滚动条样式计算 → 仅 3 个滚动容器）。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 04:06 | 用户截图：白色框=过程组卡片可开关；正文卡要加装卡片；极光左多右少 | 要求全面规范所有开关样式 |
+| 04:10 | aurora 对称化（四光晕镜像+垂直动画） | 真机左右匀称 |
+| 04:12 | 流块描边 stroke→stroke-bold（l1 不可见教训在 token 注释里） | 正文卡描边清晰 |
+| 04:15 | 样式规范审计：圆角 7 处/通配符 3 处/裸 hex 2 处/时长 3 处 全修 | 审计脚本清零 |
+| 04:22 | 固化 verify-spec 6 条门禁 | 580/19 套全绿 |
+
+### 回退机制
+
+退回 8.1.2：release v8.1.2 附件覆盖后刷新。回退验证：极光恢复左右不对称、正文卡描边变淡、圆角档位恢复硬编码。
+
 ## 8.1.2 — 2026-12-18
 
 ### Fixed
