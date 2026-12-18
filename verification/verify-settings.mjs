@@ -47,6 +47,12 @@ check('每个设置键都有中文标签（KEY_LABELS）', !!keyLabelsBlock && m
 // 无 data-pane 的 .dcui-panel-tabs / .dcui-nav 必须在 26-search 的 applyPanelView 里显式 show。
 const searchFnStart = client.indexOf('function applyPanelView(panel, q)');
 const searchFn = searchFnStart >= 0 ? client.slice(searchFnStart, searchFnStart + 4000) : '';
+
+// 9.8.1：层次一键方案三个 chip 的 patch 必须同时覆盖 4 个卡片层次键（否则点完旧档位残留）
+const quickIdx = client.indexOf('层次一键方案');
+const quickSeg = quickIdx >= 0 ? client.slice(quickIdx, quickIdx + 1500) : '';
+check('层次一键方案覆盖 4 个卡片层次键',
+  ['cardGap', 'cardTint', 'cardRadius', 'cardStroke'].every(k => quickSeg.includes(k)));
 check('搜索态保留 panel-tabs/nav（无 data-pane 元素显式 show）',
   searchFn.includes("classList.contains('dcui-panel-tabs')") && searchFn.includes("classList.contains('dcui-nav')"));
 

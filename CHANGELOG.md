@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.8.1 — 2026-12-19
+
+### Fixed · 层次一键方案漏了第 4 个键 cardStroke
+
+9.7.0 的「层次一键方案」三个 chip 只更新 `cardGap/cardTint/cardRadius` 三键；9.8.0 新增 `cardStroke` 后，点「清爽」不会改描边强度、旧档位残留。
+
+- 三个 chip 的 patch 补 `cardStroke`：标准=normal、清爽=soft、浓郁=strong。
+- `verify-settings.mjs` 新增断言「层次一键方案覆盖 4 个卡片层次键」：截 client.js 中「层次一键方案」后 1500 字符，要求四个键名都在。断言 587→588。
+- 门禁：verify-all 588/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.8.0`。
 ## 9.8.0 — 2026-12-19
 
 ### Added · 卡片描边强度（cardStroke）
