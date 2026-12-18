@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 9.7.2 — 2026-12-19
+
+### Test · 9.7.1 搜索 tabs 修复的回归门禁
+
+- `verify-settings.mjs` 新增断言「搜索态保留 panel-tabs/nav（无 data-pane 元素显式 show）」：从打包产物截 `applyPanelView` 函数体，要求 `.dcui-panel-tabs` 与 `.dcui-nav` 在显式 show 分支里。以后改 26-search 把这两个类删掉 → 门禁直接挂。
+- 无运行时改动；门禁 586→587 条。
+
+### 回滚
+
+`git checkout v9.7.1`。
 ## 9.7.1 — 2026-12-19
 
 ### Fixed · 设置搜索后顶部 tab 栏永久消失

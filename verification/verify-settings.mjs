@@ -43,6 +43,13 @@ const keyLabels = keyLabelsBlock ? new Set([...keyLabelsBlock[1].matchAll(/"([\w
 const missingKeyLabels = defaultKeys.filter(k => !keyLabels.has(k));
 check('每个设置键都有中文标签（KEY_LABELS）', !!keyLabelsBlock && missingKeyLabels.length === 0, missingKeyLabels.join(','));
 
+// 9.7.2：搜索态 hide 的元素退出搜索后必须能被 48-panel-tabs 的 apply 恢复。
+// 无 data-pane 的 .dcui-panel-tabs / .dcui-nav 必须在 26-search 的 applyPanelView 里显式 show。
+const searchFnStart = client.indexOf('function applyPanelView(panel, q)');
+const searchFn = searchFnStart >= 0 ? client.slice(searchFnStart, searchFnStart + 4000) : '';
+check('搜索态保留 panel-tabs/nav（无 data-pane 元素显式 show）',
+  searchFn.includes("classList.contains('dcui-panel-tabs')") && searchFn.includes("classList.contains('dcui-nav')"));
+
 const projectBlock = client.match(/function project\(value\) \{([\s\S]*?)\n    \}/);
 const projectSrc = projectBlock ? projectBlock[1] : '';
 check('解析出 project 函数', projectSrc.length > 0);
