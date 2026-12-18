@@ -106,9 +106,6 @@ check('快速跳转 chip 列出分组', !!popNode && popNode.querySelectorAll('.
 check('设置面板有「发送中状态提示」开关', !!popNode && (popNode.textContent || '').includes('发送中状态提示'));
 check('sendState 投影为 on', document.documentElement.getAttribute('data-dcui-send-state') === 'on', 'attr=' + document.documentElement.getAttribute('data-dcui-send-state'));
 
-// 7.24.0 过程组卡片（[data-step-process] 样式维度）
-check('设置面板有「过程组卡片」开关', !!popNode && (popNode.textContent || '').includes('过程组卡片'));
-check('stepStyle 投影为 normal', document.documentElement.getAttribute('data-dcui-step-style') === 'normal', 'attr=' + document.documentElement.getAttribute('data-dcui-step-style'));
 
 // 7.25.0 动作行常显（[data-actions-reveal] 覆盖）
 check('设置面板有「动作行常显」开关', !!popNode && (popNode.textContent || '').includes('动作行常显'));

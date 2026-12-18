@@ -78,13 +78,7 @@ html[data-dcui-send-state="on"] [data-chat-flow] [data-pending-steering] [data-m
   box-shadow: inset 3px 0 0 var(--dcui-accent);
 }
 
-/* 7.24.0 · 过程组卡片：给 [data-step-process] 过程组加卡片外观（背景 + 边框 + 圆角） */
-html[data-dcui-step-style="card"] [data-chat-flow] [data-step-process] {
-  background: var(--dcui-surface-sunken);
-  border: 1px solid var(--dcui-stroke);
-  border-radius: var(--dcui-radius-md);
-  padding: 4px 8px;
-}
+
 
 /* 7.25.0 · 动作行常显：宿主 [data-actions-reveal="hover"] 时强制显示 [data-clock] 动作行 */
 html[data-dcui-actions-reveal="always"] [data-actions-reveal="hover"] [data-clock] {

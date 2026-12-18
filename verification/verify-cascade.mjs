@@ -23,7 +23,7 @@ const cssFiles = walk(join(PKG, 'assets')).filter(f => f.endsWith('.css')).sort(
 const css = cssFiles.map(f => readFileSync(f, 'utf8')).join('\n');
 
 const html = [
-  '<!doctype html><html data-dcui-aurora-bg="1"><head><meta charset="utf-8"><style>',
+  '<!doctype html><html><head><meta charset="utf-8"><style>',
   css,
   '</style></head><body>',
   '<div data-chat-flow id="flow">',
@@ -36,9 +36,6 @@ const html = [
   'document.body.setAttribute("data-probe", JSON.stringify({',
   '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor,',
   '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
-  '  aurora: getComputedStyle(document.getElementById("flow"), "::before").backgroundImage.slice(0, 60),',
-  '  auroraAfter: getComputedStyle(document.getElementById("flow"), "::after").backgroundImage.slice(0, 60),',
-  '  auroraZ: getComputedStyle(document.getElementById("flow"), "::after").zIndex,',
   '}));',
   '</script></body></html>',
 ].join('\n');
@@ -82,10 +79,3 @@ if (isBorder(probe.think)) console.log('PASS  think box-shadow 生效: ' + probe
 else { console.log('FAIL  think box-shadow = ' + probe.think); process.exitCode = 1; }
 if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正文块底色: ' + probe.respBg);
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
-if (typeof probe.aurora === 'string' && probe.aurora.includes('radial-gradient')) console.log('PASS  极光 ::before 渐变生效: ' + probe.aurora);
-else { console.log('FAIL  极光 ::before background-image = ' + probe.aurora); process.exitCode = 1; }
-// 8.3.0 · 极光 v3：::after 是横向流光带（linear-gradient），且必须在内容下方（z-index=-1），不覆盖文字。
-if (typeof probe.auroraAfter === 'string' && probe.auroraAfter.includes('linear-gradient')) console.log('PASS  极光 ::after 横向流光生效: ' + probe.auroraAfter);
-else { console.log('FAIL  极光 ::after background-image = ' + probe.auroraAfter); process.exitCode = 1; }
-if (probe.auroraZ === '-1') console.log('PASS  极光 ::after 在内容下方 (z-index=-1，不覆盖文字)');
-else { console.log('FAIL  极光 ::after z-index = ' + probe.auroraZ + '（应为 -1，不覆盖内容）'); process.exitCode = 1; }

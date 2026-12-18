@@ -2631,39 +2631,6 @@ html[data-dcui-hr-soft="1"] [data-chat-flow] hr { opacity: 0.55; }
 /* 5.40.0 · 好玩设定：标题渐变 / 极光背景 / 气泡上浮 / 代码高光 / 状态呼吸 */
 html[data-dcui-heading-gradient="accent"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6) { background: linear-gradient(90deg, var(--dcui-accent), var(--dcui-fg)); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 html[data-dcui-heading-gradient="rainbow"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6) { background: linear-gradient(90deg,#ff4d6d,#f9a826,#37d67a,#4d9fff,#a56bff); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
-/* 8.1.4 · 极光真对称：8.1.3 用 background-size:100% 160% 把径向渐变参照拉伸，光晕畸变仍不对称。
-   改固定像素椭圆（560px 380px）+ 6%/94% 镜像位 + 四层各自垂直 ±40px 交错（水平恒 0）→ 数学上左右镜像 */
-/* 8.3.0 · 极光 v3（横向流光）：覆盖整个会话区、左右溢出卡片、光带横向扫过（不再上下跑）。
-   两层都在内容下方（z-index:-1），不覆盖思考流/正文的文字。
-   ::before = 静态柔光底（左右镜像径向光晕，铺满并溢出）；
-   ::after  = 一道斜向光带横向扫过（transform translate3d，合成层，不重绘不卡）。
-   左右溢出 inset:0 -160px 让流光比卡片宽；对称由镜像光斑 + 匀速横扫保证。 */
-@keyframes dcui-aurora-sweep { 0% { transform: translate3d(-120%, 0, 0); } 100% { transform: translate3d(340%, 0, 0); } }
-html[data-dcui-aurora-bg="1"] [data-chat-flow] { position: relative; isolation: isolate; }
-html[data-dcui-aurora-bg="1"] [data-chat-flow]::before,
-html[data-dcui-aurora-bg="1"] [data-chat-flow]::after {
-  content: '';
-  position: absolute;
-  inset: 0 -160px;          /* 左右溢出卡片，流光比会话卡宽 */
-  z-index: -1;              /* 始终在内容下方，不覆盖文字 */
-  pointer-events: none;
-}
-html[data-dcui-aurora-bg="1"] [data-chat-flow]::before {
-  /* 静态柔光底：左右镜像光晕，不动画，避免上下跑和重绘 */
-  background-image: radial-gradient(920px 640px at 8% 22%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 64%), radial-gradient(920px 640px at 92% 22%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 64%), radial-gradient(920px 640px at 8% 82%, color-mix(in srgb, var(--dcui-accent) 15%, transparent), transparent 64%), radial-gradient(920px 640px at 92% 82%, color-mix(in srgb, var(--dcui-accent) 15%, transparent), transparent 64%);
-  background-repeat: no-repeat;
-}
-html[data-dcui-aurora-bg="1"] [data-chat-flow]::after {
-  /* 横向流光痕迹：一道斜向柔光带从左扫到右，transform 合成层动画（不重绘） */
-  top: 0; bottom: 0; left: 0; right: auto;
-  width: 42%;
-  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--dcui-accent) 8%, transparent) 38%, color-mix(in srgb, var(--dcui-accent) 22%, transparent) 50%, color-mix(in srgb, var(--dcui-accent) 8%, transparent) 62%, transparent 100%);
-  animation: dcui-aurora-sweep 15s linear infinite;
-  will-change: transform;
-}
-/* 动效总开关：motion=off 与省流模式都停掉流光 */
-html[data-dcui-motion="off"] [data-chat-flow]::before,
-html[data-dcui-motion="off"] [data-chat-flow]::after { animation: none !important; }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble] { transition: transform var(--dcui-dur-slow, 200ms) var(--dcui-ease), box-shadow var(--dcui-dur-slow, 200ms) var(--dcui-ease); }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble]:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12) !important; }
 html[data-dcui-code-shine="1"] [data-chat-flow] pre { position: relative; overflow: hidden; }
@@ -2772,10 +2739,7 @@ html[data-dcui-high-contrast="on"] [data-chat-flow] :is(a, button) { text-decora
   }
 }
 @media (prefers-reduced-data: reduce) {
-  /* 8.2.0 · 极光 v2 在 ::before/::after 上，省流模式必须同时清这两个伪元素 */
-  html[data-dcui-aurora-bg="1"] [data-chat-flow],
-  html[data-dcui-aurora-bg="1"] [data-chat-flow]::before,
-  html[data-dcui-aurora-bg="1"] [data-chat-flow]::after,
+
   html[data-dcui-code-shine="1"] [data-chat-flow] pre::after,
   html[data-dcui-status-pulse="1"] [data-dcui-tool-status] { animation: none !important; background-image: none !important; }
 }

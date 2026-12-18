@@ -183,8 +183,7 @@ const tiers = {
   'data-dcui-hr-soft': ['1'],
   'data-dcui-heading-upper': ['1'],
   'data-dcui-heading-gradient': ['accent', 'rainbow'], // 5.40.0
-  'data-dcui-aurora-bg': ['1'],
-  'data-dcui-bubble-float': ['1'],
+    'data-dcui-bubble-float': ['1'],
   'data-dcui-code-shine': ['1'],
   'data-dcui-status-pulse': ['1'],
   'data-dcui-caret-beat': ['1'], // 5.41.0

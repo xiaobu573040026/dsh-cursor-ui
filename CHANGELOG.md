@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 9.0.0 — 2026-12-18
+
+### Removed · 按用户要求移除两个机制及开关
+
+- **极光流动背景**：删除 CSS（skin-base 的 ::before/::after 光带块、省流模式极光行）+ JS（auroraBg 默认值、投影、设置面板开关、专注场景预设、工作区方案预设、diag 极光诊断）。verify-cascade 的极光断言同步移除。
+- **过程组卡片**：删除 CSS（85-host-content 的 step-style=card 规则）+ JS（stepStyle 默认值、投影、设置面板开关）+ verify 断言。
+
+### Changed · 正文双层框
+
+正文卡从单层改为**白色外框 + 内嵌内容框**：外层 [data-chat-group-part=response] 纯白底 + 1px 描边 + 12px padding（像上面的小白框）；内层直接子元素淡底 + 内描边 + 圆角 + 12px padding，专门承载正文。三种卡统一 box-sizing:border-box + width:100% 严格对齐。headless 预览 evidence-9.0.0-dual-card.png 确认三卡左缘对齐（x≈125）、双层框清晰、内容不贴边。
+
+### 验证
+
+- 极光/过程组卡片 CSS/JS 引用均归零；门禁 `TOTAL=584 SUITES=20 BAD=0`。
+
+### 回滚
+
+`git checkout v8.3.1`（含极光与过程组卡片的上一版）。
 ## 8.3.1 — 2026-12-18
 
 ### Fixed · 正文卡与上方小白框对齐（用户截图实测）
