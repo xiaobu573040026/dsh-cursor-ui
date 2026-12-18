@@ -1,5 +1,49 @@
 # CHANGELOG
 
+## 8.1.5 — 2026-12-18
+
+### Fixed
+
+- **正文消息卡始终没有描边框（用户连续三轮指出「你总是说你解决了」，真机 DevTools 定位到根因）**。
+  证据：真机 Console 实测 response 元素计算样式 boxShadow=none 而 backgroundColor=rgb(249,249,249)（background 生效、box-shadow 失效）；SKIN2>true|60|60 证明规则已注入且 60 个元素全部命中选择器。修复后刷新，像素量化「块内亮度 174 / 描边对比度 136.6 → BORDER_VISIBLE」，截图 research/evidence-8.1.5-card.png。
+  原因：**CSS 变量嵌套 fallback 陷阱**——00-tokens.css 里 --dcui-stroke-bold: var(--dsw-alias-border-l4) 没有 fallback。一旦 l4 在某继承链未定义，--dcui-stroke-bold 计算为无效值；此时使用它的声明（box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16))）在 computed-value time 失效，整条回退为 none——**外层 var() 的 fallback 救不了，因为 stroke-bold 本身是「已定义」**。此前误判为「宿主特异性压制」，方向全错。
+  影响：11 个无 fallback 的 token 全部补齐（fg/fg-muted/fg-faint/stroke/stroke-strong/stroke-bold/hover/state-idle/busy/done/error）；正文卡、思考行、工具卡的描边从此由插件规则真实接管（此前工具卡的框其实是宿主自己的）。
+
+- **极光流动背景被淡化（用户：「没有以前好看了呀 你为什么要淡化」）**。
+  证据：8.1.4 为做对称把浓度压到 10%/8%、椭圆 560px；8.1.5 恢复 17%/13% + 720px 520px 大椭圆 + 4%/96% 贴边，真机截图左右两侧蓝带重新明显可见。
+  原因：修对称时过度牺牲强度，且未先与用户确认「要对称还是要原强度」。
+  影响：对称结构（固定像素椭圆 + 左右同向动画）保留，强度回到接近 8.1.3 前的观感。
+
+### Changed
+
+- response 选择器放宽：从 [kind=assistant-step][group-part=response] 双属性 AND 改为仅 [group-part=response]（真机数据 60|60 证明当前宿主两者等价，但双属性 AND 是宿主版本升级时的高危漏命中点）。
+
+### Added
+
+- verify-spec 新增断言「token 嵌套 var 全部带 fallback」（第 7 条）：扫描 00-tokens.css，任何 --dcui-*: var(--x); 无 fallback 即 FAIL。同类问题无法回归。
+  证据：verify-spec 7 条全绿；TOTAL=581 SUITES=19 BAD=0。
+
+### Removed / Security / Performance
+
+- Removed：（无）
+- Security：（无）
+- Performance：（无）
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 09:52 | 用户三连问：极光删了？正文卡没搞定？为什么淡化？ | 承认 8.1.4 未解决正文卡 |
+| 10:08 | response 选择器放宽（保险） | perf 310 卡线 PASS |
+| 10:12 | 子代理真机抓计算样式：boxShadow=none / bg=249 | 规则注入+60 命中，排除选择器问题 |
+| 10:17 | asar 验证 l4 存在 → 排除变量缺失，锁定嵌套 fallback 陷阱 | 根因：内层 var 失效级联 |
+| 10:21 | 11 个 token 补 fallback + 门禁第 7 条 | 刷新后正文框出现，量化对比度 136 |
+| 10:26 | 极光强度恢复 17%/13%+720px | 真机两侧蓝带可见 |
+
+### 回退机制
+
+退回 8.1.4：release v8.1.4 附件覆盖后刷新。回退验证：正文卡描边消失（box-shadow 回到失效态）、极光变淡。
+
 ## 8.1.4 — 2026-12-18
 
 ### Fixed

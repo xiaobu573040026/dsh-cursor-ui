@@ -1,6 +1,6 @@
-# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 8.1.4
+# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 8.1.5
 
-![版本](https://img.shields.io/badge/version-8.1.4-blue) ![asserts](https://img.shields.io/badge/asserts-574-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-18-orange)
+![版本](https://img.shields.io/badge/version-8.1.5-blue) ![asserts](https://img.shields.io/badge/asserts-574-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-18-orange)
 
 > 🎯 把 DSH 的会话界面改成你看得惯的样子 —— 四套平台设计语言 + **218 项**可调设定，改完立刻生效，不用重启。
 > 📦 纯注入插件：Host 侧分层合成 CSS 注入首帧，client 侧走宿主自己的槽位与锚点，零坐标计算、零运行时依赖。
@@ -14,7 +14,7 @@
 |---|---|---|
 | DeepSeekRuntime | 0.3.0-rc.3 | 装载成功 / 18 套离线门禁 **574** 断言全绿 / jsdom 真跑浮层四条路径 |
 | Windows 11 | 22631 | 本地开发与门禁全量实测 |
-| DSH 桌面实例 8.1.4 | — | ⚠️ **未实测**：本轮受「不重启 DSH」约束，8.1.4 代码只经门禁验证，未在当前实例上装载跑过 |
+| DSH 桌面实例 8.1.5 | — | ⚠️ **未实测**：本轮受「不重启 DSH」约束，8.1.5 代码只经门禁验证，未在当前实例上装载跑过 |
 | macOS / Linux | — | ❌ 未实测（CSS 走标准属性与宿主 token，理论可用） |
 
 `package.json` 的 `engines` 是允许范围，不是实测范围；两者分开看。
@@ -76,8 +76,8 @@ DSH 官方界面是「一套通用深色」。这个插件把它改造成四种�
 
 ```bash
 # 1) 从 release 附件装（推荐，不依赖 npm 发布）
-#    下载 dsh-cursor-ui-8.1.4.tgz（npm pack 产物），解压后指向 package 目录：
-tar -xzf dsh-cursor-ui-8.1.4.tgz
+#    下载 dsh-cursor-ui-8.1.5.tgz（npm pack 产物），解压后指向 package 目录：
+tar -xzf dsh-cursor-ui-8.1.5.tgz
 dsh plugin --profile desktop add ./package
 
 # 2) 源码装（开发态）
@@ -296,7 +296,7 @@ node scripts/release.mjs          # 幂等发版：门禁 -> 附件 -> tag -> re
 
 | 🕳 缺口 | 程度 | 说明 |
 |---|---|---|
-| 8.1.4 未在真实 DSH 实例装载验证 | ❌ 未做 | 本轮受「不重启 DSH」约束，只跑离线门禁；重启后需人工确认四模板观感与 218 项逐项生效 |
+| 8.1.5 未在真实 DSH 实例装载验证 | ❌ 未做 | 本轮受「不重启 DSH」约束，只跑离线门禁；重启后需人工确认四模板观感与 218 项逐项生效 |
 | UI 截图缺失 | ❌ 未做 | 模板要求 `docs/screenshots/` 三处引用；需在装载状态下裁剪截图（会话列表 / 正文 / 输入框内容属隐私） |
 | macOS / Linux 未实测 | ⚠️ 部分 | 只用标准属性与宿主 token，理论可用，但没跑过 |
 | 值域交叉审计未进门禁 | ⚠️ 部分 | CSS 里 `[data-dcui-x="v"]` 的 v 是否投影真能产生的值——解析不全误报 319 条，方案已放弃 |

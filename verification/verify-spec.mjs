@@ -52,5 +52,14 @@ base.split('\n').forEach((line, i) => {
 check('继承层开关规则零通配符（*::-webkit 性能隐患）', bStar.length === 0, bStar.slice(0, 4).join(' | '));
 check('继承层开关规则圆角全 token（档位值必须一致）', bRadius.length === 0, bRadius.slice(0, 5).join(' | '));
 check('继承层开关规则过渡时长走 dur token', bDur.length === 0, bDur.slice(0, 5).join(' | '));
+// ── 8.1.5 · token 嵌套 var 必须带 fallback（真机根因：--dcui-stroke-bold: var(--dsw-alias-border-l4) 无 fallback，
+//    l4 在部分继承链未定义 → 变量级联失效 → 用它的所有 box-shadow 整条 invalid 回退 none，外层 fallback 救不了）──
+const tokens = readFileSync(join(PKG, 'assets', 'css', '00-tokens.css'), 'utf8');
+const noFallback = [];
+tokens.split('\n').forEach((line, i) => {
+  const m = line.match(/(--dcui-[a-z0-9-]+):\s*var\((--[a-z0-9-]+)\)\s*;/);
+  if (m) noFallback.push('L' + (i + 1) + ' ' + m[1]);
+});
+check('token 嵌套 var 全部带 fallback（防级联失效吞掉整条声明）', noFallback.length === 0, noFallback.slice(0, 6).join(' | '));
 if (failures.length) { console.log('RESULT: FAIL (' + failures.length + ')'); for (const failure of failures) console.log('  - ' + failure); process.exit(1); }
 console.log('RESULT: PASS — 样式规范：圆角全 token、颜色白名单、描边档位正确');

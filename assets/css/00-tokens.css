@@ -70,9 +70,9 @@
   --dcui-body-size: 15px;
   --dcui-leading: 1.6;
 
-  --dcui-fg: var(--dsw-alias-label-primary);
-  --dcui-fg-muted: var(--dsw-alias-label-secondary);
-  --dcui-fg-faint: var(--dsw-alias-label-tertiary);
+  --dcui-fg: var(--dsw-alias-label-primary, rgb(28 28 28));
+  --dcui-fg-muted: var(--dsw-alias-label-secondary, rgb(90 96 104));
+  --dcui-fg-faint: var(--dsw-alias-label-tertiary, rgb(130 136 144));
   /*
    * 强调色。原来写的是 var(--dsw-alias-link) —— 宿主里根本没有这个变量
    * （只有 --dsw-static-blue-*），于是整条声明失效、--dcui-accent 变成未定义：
@@ -86,20 +86,20 @@
   --dcui-surface: var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-base));
   --dcui-surface-sunken: var(--dsw-alias-bg-layer-1, transparent);
   --dcui-surface-raised: var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2));
-  --dcui-stroke: var(--dsw-alias-border-l1);
-  --dcui-stroke-strong: var(--dsw-alias-border-l2);
+  --dcui-stroke: var(--dsw-alias-border-l1, rgb(0 0 0 / 4%));
+  --dcui-stroke-strong: var(--dsw-alias-border-l2, rgb(0 0 0 / 10%));
   /* 浮层边框用最深一档。实测 l2 是 rgba(0,0,0,0.10)，在近白背景上几乎看不见，
      浮层因此显得"没有边框、糊在页面上"。l4 是 0.16（深色 0.20），与老插件那种
      实感浅灰边框最接近。 */
-  --dcui-stroke-bold: var(--dsw-alias-border-l4);
-  --dcui-hover: var(--dsw-alias-interactive-bg-hover);
+  --dcui-stroke-bold: var(--dsw-alias-border-l4, rgb(0 0 0 / 16%));
+  --dcui-hover: var(--dsw-alias-interactive-bg-hover, rgb(0 0 0 / 5%));
   --dcui-on-accent: var(--dsw-alias-label-on-color, #fff);
 
-  --dcui-state-idle: var(--dsw-alias-label-tertiary);
-  --dcui-state-busy: var(--dsw-alias-state-business-primary);
-  --dcui-state-done: var(--dsw-alias-state-success-primary);
+  --dcui-state-idle: var(--dsw-alias-label-tertiary, rgb(130 136 144));
+  --dcui-state-busy: var(--dsw-alias-state-business-primary, rgb(47 111 235));
+  --dcui-state-done: var(--dsw-alias-state-success-primary, rgb(46 160 67));
   --dcui-state-warn: var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warn-label));
-  --dcui-state-error: var(--dsw-alias-state-error-primary);
+  --dcui-state-error: var(--dsw-alias-state-error-primary, rgb(248 81 73));
 
   --dcui-shadow-1: var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12));
   --dcui-shadow-2: 0 14px 38px rgb(0 0 0 / 0.18);
