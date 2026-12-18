@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 8.1.7 — 2026-12-18
+
+### Fixed
+
+- **极光背景 / 正文卡 / 所有开关无效的统一根因：皮肤样式首帧缺失后永不补拉**。
+  真机 diag（.state/diag.json，12:10）：`watch: [1220, 0, -1, "1797562713847"]` —— `ticks=1220`（skin-watch 已跑 10 分钟）、`applied=0`、`sheetRules=-1`（`style[data-dcui-skin]` 节点不存在）。`40-skin-watch.js` 首个 tick 写 `if (rev === null) { rev = next; return; }` 只记版本号不拉样式；宿主 SSR 的首帧 `<style data-dcui-skin>` 一旦没注入，rev 不再变就永远不拉 `/api/skin` —— 于是 CSS 全没进页面，表现为「极光没了 / 正文框没有 / 开关全都没反应」。
+  修：`40-skin-watch.js` 增加「style 缺失就自愈」—— `styleMissing` 时即使 rev 没变也每 5 秒重试拉取（节流，避免 220KB 每 500ms 空转）；rev 变化照旧替换。真机 12:37 复测 `watch: [2022, 1, 1036, …]`（applied=1，sheetRules=1036）→ 样式已恢复注入。
+- **极光动画从 background-position 改为合成层 transform（滚动/流式输出卡顿）**。
+  原规则在 `[data-chat-flow]` 上画 4 层 720×520 radial-gradient 并动画 `background-position` —— 非合成属性，每帧重绘整个聊天流（流式输出时每 token 触发 repaint）。改到 `[data-chat-flow]::before`（`inset:0; z-index:-1; pointer-events:none`）+ `transform: translate3d(0,30px,0)` 动画 + `will-change:transform` + `isolation:isolate`；颜色/尺寸完全保留（17%/13%、720×520、4%/96%）。`prefers-reduced-data` 的关闭规则同步加 `::before`。
+
+### Added
+
+- **`verify-cascade` 增加极光断言**：真实 Chromium 下 `getComputedStyle(document.getElementById('flow'),'::before').backgroundImage` 必须含 `radial-gradient`（PASS: `radial-gradient(720px 520px at 4% 16%, color(srgb 0.231373 0…`）。
+- **`41-geometry.js`（诊断通道）新增三个真机字段** —— 不用开 DevTools 就能从 `.state/diag.json` 读：`skin`（style 长度+规则数）、`aurora`（属性+flow backgroundImage 前 80 字符）、`resp`（response 的 box-shadow/background/class）。下次排查直接读 JSON。
+
+### Changed
+
+- 开关映射审计（一次性）：199 个 `data-dcui-*` 属性中 52 个布尔 + 118 个枚举写入都有对应 CSS 规则；唯一没有 CSS 的 `data-dcui-custom-css` / `data-dcui-scroll-memo` 由 JS 消费（`47-scroll-memo.js` 等），非缺陷。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 12:10 | diag watch=[1220,0,-1,…] | 根因：首帧 style 缺失后不补拉 |
+| 12:16 | 40-skin-watch 自愈 + 41-geometry 诊断字段 + 极光合成层 | bundle 重建；门禁 586/20 |
+| 12:37 | 真机 diag watch=[2022,1,1036] | CSS 已恢复注入 |
+| 12:47 | verify-cascade 加极光断言 | ALL PASS |
+
 ## 8.1.6 — 2026-12-18
 
 ### Fixed

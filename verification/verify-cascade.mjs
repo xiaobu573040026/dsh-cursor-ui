@@ -23,10 +23,10 @@ const cssFiles = walk(join(PKG, 'assets')).filter(f => f.endsWith('.css')).sort(
 const css = cssFiles.map(f => readFileSync(f, 'utf8')).join('\n');
 
 const html = [
-  '<!doctype html><html><head><meta charset="utf-8"><style>',
+  '<!doctype html><html data-dcui-aurora-bg="1"><head><meta charset="utf-8"><style>',
   css,
   '</style></head><body>',
-  '<div data-chat-flow>',
+  '<div data-chat-flow id="flow">',
   '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp">x</div>',
   '  <div data-chat-flow-kind="tool-call" id="tool">t</div>',
   '  <div data-variant="think" id="think">k</div>',
@@ -35,7 +35,8 @@ const html = [
   'const g = id => getComputedStyle(document.getElementById(id));',
   'document.body.setAttribute("data-probe", JSON.stringify({',
   '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor,',
-  '  tool: g("tool").boxShadow, think: g("think").boxShadow',
+  '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
+  '  aurora: getComputedStyle(document.getElementById("flow"), "::before").backgroundImage.slice(0, 60),',
   '}));',
   '</script></body></html>',
 ].join('\n');
@@ -79,3 +80,5 @@ if (isBorder(probe.think)) console.log('PASS  think box-shadow 生效: ' + probe
 else { console.log('FAIL  think box-shadow = ' + probe.think); process.exitCode = 1; }
 if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正文块底色: ' + probe.respBg);
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
+if (typeof probe.aurora === 'string' && probe.aurora.includes('radial-gradient')) console.log('PASS  极光 ::before 渐变生效: ' + probe.aurora);
+else { console.log('FAIL  极光 ::before background-image = ' + probe.aurora); process.exitCode = 1; }
