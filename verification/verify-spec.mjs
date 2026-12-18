@@ -61,5 +61,16 @@ tokens.split('\n').forEach((line, i) => {
   if (m) noFallback.push('L' + (i + 1) + ' ' + m[1]);
 });
 check('token 嵌套 var 全部带 fallback（防级联失效吞掉整条声明）', noFallback.length === 0, noFallback.slice(0, 6).join(' | '));
+// 9.9.6：死 token 审计 —— --dcui-* 定义必须被 var() 引用或被 JS 读写（防「定义了没人用」）
+{
+  let allCss = '';
+  for (const f of files) allCss += readFileSync(f.path, 'utf8');
+  allCss += readFileSync(join(PKG, 'assets', 'skin-base.css'), 'utf8');
+  let allJs = '';
+  try { allJs = readFileSync(join(PKG, 'lib', 'client.js'), 'utf8'); } catch (error) {}
+  const defs = [...new Set([...allCss.matchAll(/(--dcui-[a-z0-9-]+)\s*:/g)].map(m => m[1]))];
+  const dead = defs.filter(v => !allCss.includes('var(' + v) && !allJs.includes(v));
+  check('无未引用的 --dcui token（死 token）', dead.length === 0, dead.slice(0, 8).join(', '));
+}
 if (failures.length) { console.log('RESULT: FAIL (' + failures.length + ')'); for (const failure of failures) console.log('  - ' + failure); process.exit(1); }
 console.log('RESULT: PASS — 样式规范：圆角全 token、颜色白名单、描边档位正确');

@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.9.6 — 2026-12-19
+
+### Fixed · 清理 5 个死 token（定义后从未被引用）
+
+全 CSS `--dcui-*` 扫描（69 个唯一 token）：`--dcui-space-0` / `--dcui-font-lg` / `--dcui-leading-tight` / `--dcui-shadow-2` / `--dcui-density` 从未被 `var()` 引用，也不在 JS 中读写。其中 `--dcui-density` 的 `data-dcui-density` 属性规则（compact/loose）仍在生效，但变量本身没有消费者。
+
+- 删掉 5 个 token 在 `00-tokens.css` / `skin-base.css` 中的 10 行定义（00-tokens 4 行、skin-base 6 行）。
+- 重跑 `node verification/assemble-design.cjs`，`DESIGN-SYSTEM.md` 的 token 表同步重生成。
+- 新增门禁：verify-spec「无未引用的 --dcui token（死 token）」（全 CSS 定义集合 vs `var(--x` + JS 引用）；TOTAL 595→596，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.5`。
 ## 9.9.5 — 2026-12-19
 
 ### Fixed · 字体族 的「无衬线」档是死档位（与标准同视）

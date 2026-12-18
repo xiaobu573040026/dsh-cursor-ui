@@ -3,7 +3,6 @@
   --dcui-fs:16px;
   --dcui-code-fs:13px;
   --dcui-radius:8px;
-  --dcui-density:1;
 }
 /*
  * 5.2.0: 删除 --dsw-alias-label-* / --dsw-alias-border-l* 的硬编码覆盖。
@@ -502,7 +501,6 @@ html:not([data-dcui-theme]) {
   --dcui-fs:16px;
   --dcui-code-fs:13px;
   --dcui-radius:8px;
-  --dcui-density:1;
 }
 html:not([data-dcui-theme]) body {
   --dsw-alias-label-primary:#0D0D0D;
@@ -1270,7 +1268,6 @@ html:not([data-dcui-theme])[data-dcui-density="compact"] :is([data-chat-flow], [
 
 /* ── css/00-tokens.css ── */
 html:not([data-dcui-theme]) {
-  --dcui-space-0: 0;
   --dcui-space-1: 4px;
   --dcui-space-2: 8px;
   --dcui-space-3: 12px;
@@ -1287,9 +1284,7 @@ html:not([data-dcui-theme]) {
   --dcui-font-xs: 11px;
   --dcui-font-sm: 12px;
   --dcui-font-md: 13px;
-  --dcui-font-lg: 16px;
   
-  --dcui-leading-tight: 1.35;
   --dcui-leading-normal: 1.6;
   
   --dcui-body-fs: 16px;
@@ -1333,7 +1328,6 @@ html:not([data-dcui-theme]) {
   --dcui-state-error: var(--dsw-alias-state-error-primary);
   
   --dcui-shadow-1: var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12));
-  --dcui-shadow-2: 0 14px 38px rgb(0 0 0 / 0.18);
   
   --dcui-bubble-max: 85%;
   --dcui-bubble-radius: 24px;

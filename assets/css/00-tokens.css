@@ -21,7 +21,6 @@
  * 两个选择器都写：:root 保留给非派生的常量，body 让派生 token 能解析到 body 上的 --dsw-*。
  */
 :root, body {
-  --dcui-space-0: 0;
   --dcui-space-1: 4px;
   --dcui-space-2: 8px;
   --dcui-space-3: 12px;
@@ -44,9 +43,7 @@
   --dcui-font-xs: 11px;
   --dcui-font-sm: 12px;
   --dcui-font-md: 13px;
-  --dcui-font-lg: 16px;
 
-  --dcui-leading-tight: 1.35;
   --dcui-leading-normal: 1.6;
   /* 会话正文的字号与行高。这两个才是用户真正会感知的"界面样式" ——
      插件自己的控件尺寸固定即可，不需要做成设置项。 */
@@ -108,7 +105,6 @@
   --dcui-state-error: var(--dsw-alias-state-error-primary, rgb(248 81 73));
 
   --dcui-shadow-1: var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12));
-  --dcui-shadow-2: 0 14px 38px rgb(0 0 0 / 0.18);
 
   --dcui-bubble-max: 85%;
   --dcui-bubble-radius: 24px;
