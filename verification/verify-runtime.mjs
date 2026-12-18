@@ -39,6 +39,7 @@ const { document } = window;
 const calls = [];
 let revValue = 1000;
 let skinPayload = '/*NEW-1*/';
+let skinFails = 0;
 window.fetch = (url, init) => {
   const target = String(url);
   calls.push({ url: target, method: (init && init.method) || 'GET', body: init && init.body });
@@ -46,6 +47,7 @@ window.fetch = (url, init) => {
     return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, rev: revValue }) });
   }
   if (target.includes('/api/skin')) {
+    if (skinFails > 0) { skinFails -= 1; return Promise.reject(new Error('simulated network failure')); }
     return Promise.resolve({ ok: true, text: () => Promise.resolve(skinPayload) });
   }
   if (target.includes('/api/state')) {
@@ -106,6 +108,13 @@ const before = postBodies().filter(b => b.includes('sidebar')).length;
 await wait(1800);
 const after = postBodies().filter(b => b.includes('sidebar')).length;
 check('宽度未变时不重复上报', after === before, before + ' -> ' + after);
+
+// ── 5. 9.9.7：skin 拉取失败后，下一次 tick 必须重试（rev 不得提前推进）─────
+revValue = 3000;
+skinPayload = '/*NEW-3*/';
+skinFails = 2;
+await wait(2500);
+check('skin 拉取失败后下一 tick 重试并最终替换', styleNode().textContent === '/*NEW-3*/', styleNode().textContent);
 
 for (const cleanup of cleanups) { try { cleanup(); } catch { /* 已停 */ } }
 window.close();

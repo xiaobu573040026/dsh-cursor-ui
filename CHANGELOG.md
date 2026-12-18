@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.9.7 — 2026-12-19
+
+### Fixed · 热替换在 /api/skin 拉取失败一次之后永久停摆（rev 提前推进）
+
+**根因**：`40-skin-watch.js` 的 tick 里 `if (revChanged) rev = next;` 写在 fetch('/api/skin') 之前。一旦这次拉取失败（网络抖动 / 宿主重启中），rev 已被推到新值 → 之后每 tick 的 `revChanged` 都是 false，不再重试 —— 样式热替换静默停摆，直到下一次 rev 变化。并且 rejects 计数 `fails` 只在 catch 里累加，不重试就不再涨，`fails>=4` 的 <link> 兜底也永远不会触发。
+
+**修复**：把 `rev = next` 挪到 `applyCss(css)` 成功之后（`.then(css => { if (applyCss(css)) { watchState.applied += 1; rev = next; } })`）。
+
+**断言（verify-runtime 真 jsdom）**：假 fetch 的 /api/skin 支持 `skinFails` 预置失败次数；新用例：rev=3000 → skin 连续失败 2 次 → 第 3 tick 成功并替换成 `/*NEW-3*/`。TOTAL 596→597，README/DELIVERY 同步。
+
+**反证**：把 `rev = next` 提前改回去 → verify-runtime 报 `FAIL skin 拉取失败后下一 tick 重试并最终替换: /*NEW-2*/`。
+
+### 回滚
+
+`git checkout v9.9.6`。
 ## 9.9.6 — 2026-12-19
 
 ### Fixed · 清理 5 个死 token（定义后从未被引用）
