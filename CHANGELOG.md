@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.9.5 — 2026-12-19
+
+### Fixed · 字体族 的「无衬线」档是死档位（与标准同视）
+
+**现象**：`字体族` seg 4 档（无衬线 / 标准 / 衬线 / 等宽），但 CSS 只有 `[data-dcui-font="serif"]` 与 `[data-dcui-font="mono"]` 两条规则 —— `sans` 没有任何规则，选「无衬线」后与「标准」完全一样。
+
+**处理**：删 `sans` 选项（余 3 档：标准 / 衬线 / 等宽）；默认 `font: 'normal'` 不变；旧值 'sans' 残留仍是默认外观。
+
+**断言**：verify-settings 新增「font 无死档位 sans」；TOTAL 594→595，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.4`。
 ## 9.9.4 — 2026-12-19
 
 ### Fixed · bubbleStyle / codeStyle 的「填充」档是死档位（与 standard 视觉相同）
