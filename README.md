@@ -1,4 +1,4 @@
-# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.6.0
+# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.6.1
 ![版本](https://img.shields.io/badge/version-8.1.5-blue) ![asserts](https://img.shields.io/badge/asserts-574-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-18-orange)
 
 > 🎯 把 DSH 的会话界面改成你看得惯的样子 —— 四套平台设计语言 + **218 项**可调设定，改完立刻生效，不用重启。

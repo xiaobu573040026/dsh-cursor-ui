@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.6.1 — 2026-12-19
+
+### Fixed · 9.6.0 新增的 cardRadius 未进 KEY_LABELS
+
+9.6.0 新增 `cardRadius` 键后忘了同步 `KEY_LABELS` —— 已调整项 / 最近使用清单会把这个键显示成英文 `cardRadius`（其他键都是中文）。
+
+- `05-key-labels.js` 补 `"cardRadius": "卡片圆角缩放"`。
+- **防回归**：`verify-settings.mjs` 新增断言「每个设置键都有中文标签（KEY_LABELS）」—— 从 DEFAULTS 键集合与 KEY_LABELS 键集合做差集，缺一个就 FAIL。以后加设置键忘了补标签会被门禁直接拦下（断言总数 585→586）。
+- diag 探针补 `html.cardRadius` 与 `computed.cardRadius`（读 `--dcui-card-radius-scale`），真机改档位后可直接从 diag 读。
+- 门禁：verify-all 586/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.6.0`。
 ## 9.6.0 — 2026-12-19
 
 ### Added · 卡片圆角缩放（cardRadius）

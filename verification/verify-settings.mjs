@@ -37,6 +37,12 @@ const defaultKeys = defaultsBlock
   : [];
 check('解析出 DEFAULTS 键', defaultKeys.length > 0, defaultKeys.join(','));
 
+// 9.6.1：新增设置键时必须同步 KEY_LABELS（否则已调整项/最近使用清单显示英文 key）
+const keyLabelsBlock = client.match(/const KEY_LABELS = \{([\s\S]*?)\};/);
+const keyLabels = keyLabelsBlock ? new Set([...keyLabelsBlock[1].matchAll(/"([\w-]+)":/g)].map(m => m[1])) : new Set();
+const missingKeyLabels = defaultKeys.filter(k => !keyLabels.has(k));
+check('每个设置键都有中文标签（KEY_LABELS）', !!keyLabelsBlock && missingKeyLabels.length === 0, missingKeyLabels.join(','));
+
 const projectBlock = client.match(/function project\(value\) \{([\s\S]*?)\n    \}/);
 const projectSrc = projectBlock ? projectBlock[1] : '';
 check('解析出 project 函数', projectSrc.length > 0);
