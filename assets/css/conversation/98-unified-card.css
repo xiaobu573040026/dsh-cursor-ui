@@ -9,7 +9,7 @@
 /* 正文内层：内容小白框（直接套在原 markdown 内容外面，不改文字样式） */
 [data-chat-flow] [data-chat-group-part="response"] > [data-slot="conversation.chat.node"] > div {
   box-sizing: border-box;
-  background: color-mix(in srgb, var(--dcui-fg, rgb(28 28 28)) 5%, var(--dcui-surface, rgb(255 255 255)));
+  background: color-mix(in srgb, var(--dcui-fg, rgb(28 28 28)) var(--dcui-card-tint, 5%), var(--dcui-surface, rgb(255 255 255)));
   border-radius: var(--dcui-radius-sm, 6px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
   padding: var(--dcui-space-3, 12px);
@@ -22,11 +22,12 @@ html:not([data-dcui-theme]) [data-chat-flow] [data-chat-flow-kind="context"] {
   background: var(--dcui-surface, rgb(255 255 255));
   border-radius: var(--dcui-radius-md, 10px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
-  padding: var(--dcui-space-2, 8px);
+  padding: var(--dcui-card-gap, var(--dcui-space-2, 8px));
 }
 
-/* 深色主题：描边跟随 token */
-[data-ds-dark-theme] [data-chat-flow] [data-chat-group-part="response"] { box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22)); }
-[data-ds-dark-theme] [data-chat-flow] [data-chat-flow-kind="tool-call"] { box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22)); }
-[data-ds-dark-theme] [data-chat-flow] [data-variant="think"] { box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22)); }
-[data-ds-dark-theme] [data-chat-flow] [data-chat-flow-kind="context"] { box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22)); }
+
+/* 9.2.0 · 卡片层次自定义档位：阴影/间距变量由 :root 引用的 var() 回落 */
+html[data-dcui-card-gap="tight"] { --dcui-card-gap: 4px; }
+html[data-dcui-card-gap="loose"] { --dcui-card-gap: 16px; }
+html[data-dcui-card-tint="soft"] { --dcui-card-tint: 2%; }
+html[data-dcui-card-tint="strong"] { --dcui-card-tint: 13%; }

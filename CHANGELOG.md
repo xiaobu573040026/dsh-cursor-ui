@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.2.0 — 2026-12-19
+
+### Added · 卡片层次自定义（cardGap / cardTint）
+
+9.1.0 的卡片层次写死在 CSS 里；本轮把两个维度做成可调设置：
+
+- **卡片内间距** `cardGap`（紧凑 4px / 标准 8px / 宽松 16px）—— 外层白框与内层小白框之间的白色间距。作用于 response / think / tool-call / context 四类外层 padding（skin-base、60-content、98 共 4 处改成 `var(--dcui-card-gap, var(--dcui-space-2, 8px))`）。
+- **卡片层次对比** `cardTint`（柔和 2% / 标准 5% / 强 13%）—— 内层小白框的淡灰底（color-mix 前景色混合比例），作用于正文内层 `AssistantMarkdown.root` 与 `[data-disclosure-header]`（思考/工具/上下文 header）。
+- 实现：`00-constants` DEFAULTS 加 2 键 → `02-storage` project 写 `data-dcui-card-gap` / `data-dcui-card-tint` → `lib/host/state.js` STATE_KEYS 白名单 → `98-unified-card.css` 4 条档位变量规则（340→340 预算内：删了 4 条冗余 dark box-shadow 规则，stroke-bold 由 token 自动切暗色）→ `00-tokens.css` 定义两个默认 token + DESIGN-SYSTEM.md 表（149 tokens）→ 22-advanced.js 设置面板两个 Seg 控件。
+- 门禁：verify-settings tiers 登记这两个属性的档位；verify-all 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.1.0`。
 ## 9.1.0 — 2026-12-19
 
 ### Changed · 上卡（思考/工具/上下文）也有白色间距 + 内层对比底色

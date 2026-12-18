@@ -221,6 +221,8 @@ const tiers = {
   'data-dcui-high-contrast': ['on', 'system'], // 5.58.0
   'data-dcui-placeholder-tone': ['accent', 'soft'], // 5.60.0
   'data-dcui-history-tone': ['faint'],
+  'data-dcui-card-gap': ['tight', 'loose'], // 9.2.0 卡片层次
+  'data-dcui-card-tint': ['soft', 'strong'],
 };
 const missingTiers = [];
 for (const [attr, values] of Object.entries(tiers)) {

@@ -28,6 +28,10 @@
   --dcui-space-4: 16px;
   --dcui-space-5: 24px;
 
+  /* 9.2.0 card layers (user: outer white frame + inner light frame must differ) */
+  --dcui-card-gap: 8px;
+  --dcui-card-tint: 5%;
+
   --dcui-radius-sm: 6px;
   --dcui-radius-md: 10px;
   --dcui-radius-lg: 14px;
