@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.4.0 — 2026-12-19
+
+### Changed · 卡片内层留白跟随「卡片内间距」联动 + 分组说明
+
+9.1.0 起正文内层小白框的 padding 写死 12px（`var(--dcui-space-3)`），外层 cardGap 选「紧凑 4px / 宽松 16px」时内外不协调。
+
+- 98-unified-card.css：内层 padding 改为 `calc(var(--dcui-card-gap, var(--dcui-space-2, 8px)) + 4px)` —— 标准 8px→12px（与原来一致）、紧凑 4px→8px、宽松 16px→20px。无新规则（verify-perf 规则数仍 340）。
+- 22-advanced.js「卡片层次」组加一行说明文字，写清两个设置的作用与联动。
+- 门禁：verify-all 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.3.1`。
 ## 9.3.1 — 2026-12-19
 
 ### Fixed · 9.3.0 KEY_LABELS 标签误匹配
