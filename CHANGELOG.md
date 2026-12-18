@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.3.1 — 2026-12-19
+
+### Fixed · 9.3.0 KEY_LABELS 标签误匹配
+
+9.3.0 的提取脚本用 `value.<key>` 子串匹配，把 `value.leadingLine` 当成 `leading` 的行、`value.bodyWeight` 当成 `body`、`value.codeInline` 当成 `code` —— 出现「行高→前导座边线」「正文字号→正文字重」这类错标签。
+
+- 改用词边界 `value\.key(?!\w)` 重新提取：181 个键从 UI 行 `h('span', null, '标签')` 获得。
+- 其余 37 个从 `00-constants.js` DEFAULTS 注释兜底（去掉括号选项/版本号）：body=正文字号、leading=行高、code=代码字号、thead=表头样式、codeMax=代码块最大高度、customCss=自定义 CSS 等。
+- 布尔键 `offscreen`（默认 false，此前被字符串解析跳过）补 `省渲染`。
+- 结果：218/218 键全覆盖，抽查 `body=正文字号`、`leading=行高`、`code=代码字号`。门禁 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.3.0`。
 ## 9.3.0 — 2026-12-19
 
 ### Added · 设置键的中文标签（已调整项 / 最近使用清单不再显示英文 key）
