@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = resolve(HERE, '..');
 const SUITES = ['verify-spec','verify-host','verify-client','verify-clock','verify-popover','verify-design',
   'verify-layout','verify-perf','verify-docs','verify-runtime','verify-anchor',
-  'verify-fallback','verify-share','verify-workspace','verify-jump-dom','verify-recent-dom','verify-structure','verify-settings','verify-themes'];
+  'verify-fallback','verify-share','verify-workspace','verify-jump-dom','verify-recent-dom','verify-structure','verify-settings','verify-themes','verify-cascade'];
 
 let total = 0;
 let bad = [];

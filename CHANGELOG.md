@@ -14,6 +14,12 @@
 - **8.1.5 的「已修复」判定作废**。8.1.5 记的「像素量化 块内 174 / 描边对比度 136.6 → BORDER_VISIBLE」+ `research/evidence-8.1.5-card.png` **量的是过程组卡片（turn-process）的边框，不是 response 正文块**。8.1.5 的 token fallback 修复本身是有效改进（11 个 token 补齐 + verify-spec 第 7 条门禁保留），但**它没修好正文框**——真根因是 !important 压制，见上。
 - 8.1.5 的「诊断链」结论「排除宿主特异性压制」是错的：不是特异性，是 !important。
 
+### Added
+
+- `verification/verify-cascade.mjs`（第 20 个套件）：把 assets 下 21 个 CSS 全灌进一个合成 DOM 探针（`[data-chat-flow] > [data-chat-flow-kind=assistant-step][data-chat-group-part=response]`），用**真实 Chromium 引擎**（headless Chrome `--dump-dom`）算 computed value，断言 response/tool-call/think 的 box-shadow 都是 inset 描边、正文块底色非透明。本机无 Chrome 时打 PASS 跳过。
+  为什么：8.1.5 的误判（截图像素量化量到过程组卡片边框）证明「静态断言 + 截图目测」看不出级联被 !important 压掉。此门禁首跑即 PASS：`rgba(0, 0, 0, 0.21) 0px 0px 0px 1px inset`。
+  证据：verify-all TOTAL=586 SUITES=20 BAD=0。
+
 ### 诊断四步（写给下一次）
 
 注入? → 命中? → 值有效? → 被覆盖? 四步必须逐项留真机证据，跳步必错。本次前三步全部通过（SKIN4 / SKIN2 / TOK2），最后一步 `grep "box-shadow:\s*none\s*!important"` 一搜即中 4 条。
