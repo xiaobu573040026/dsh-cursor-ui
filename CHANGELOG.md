@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.1.0 — 2026-12-19
+
+### Changed · 上卡（思考/工具/上下文）也有白色间距 + 内层对比底色
+
+用户指出：正文小白框已加载成功，但「上面那几个」（思考卡、工具卡、上下文注入卡）内层看不出层次 —— 内框紧贴外框、内外同为白底。
+
+- **白色间距**：`60-content` 8.1.2 给 `tool-call` / `think` 外层加 `padding: var(--dcui-space-2, 8px)`（原本 0，内框贴外框）。真机 diag 01:59:53：`think` paddingLeft/Right 从 0px → 8px，与 `resp` 一致。
+- **内层对比**：`[data-disclosure-header]`（思考/工具/上下文的内层框）底色从透明改为 `color-mix(in srgb, var(--dcui-fg) 5%, var(--dcui-surface))`（淡灰），描边由 border-l1（0.08）换成 `--dcui-stroke-bold`（0.16+）；正文内层 `AssistantMarkdown.root` 底色同改淡灰。
+- 真机 diag：`think=[569,1363,794,padding 8px]`、`resp=[569,1363,794,padding 8px]`、`respInner=[577,1355,778,padding 12px]` —— 三层对齐，8px 白色间距。
+
+### 回滚
+
+`git checkout v9.0.4`。
 ## 9.0.4 — 2026-12-19
 
 ### Fixed · 正文内层白框真正显示（跳过宿主 slot 包装）

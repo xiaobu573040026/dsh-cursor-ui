@@ -9,7 +9,7 @@
 /* 正文内层：内容小白框（直接套在原 markdown 内容外面，不改文字样式） */
 [data-chat-flow] [data-chat-group-part="response"] > [data-slot="conversation.chat.node"] > div {
   box-sizing: border-box;
-  background: var(--dcui-surface, rgb(255 255 255));
+  background: color-mix(in srgb, var(--dcui-fg, rgb(28 28 28)) 5%, var(--dcui-surface, rgb(255 255 255)));
   border-radius: var(--dcui-radius-sm, 6px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
   padding: var(--dcui-space-3, 12px);
