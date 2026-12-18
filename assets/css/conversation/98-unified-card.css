@@ -1,10 +1,9 @@
-/* 9.0.0 · 正文双层卡：白色外框 + 内嵌内容框（用户要求：像上面小白框那样，白底框里再嵌一个内容框）
- * 8.3.x 的正文卡是单层（白底 + 描边 + padding），现在改成两层：
- *   外层 = [data-chat-group-part=response] 本身：纯白底 + 描边 + 圆角 + 外 padding（像上面的小白框）；
- *   内层 = 它的直接子元素：淡底 + 内描边 + 圆角 + 内 padding，专门承载正文内容。
- * 三种卡（正文/工具/思考）宽度严格对齐（box-sizing:border-box + width:100%）。 */
+/* 9.0.2 · 正文双层框（真机可靠的最终方案）：多层 inset box-shadow 直接画双层，
+ * 不依赖宿主 DOM、不被 background 盖住（9.0.1 的 ::before z-index:-1 被 skin-base 的
+ * 宿主硬编码背景盖住，真机不可见）。
+ * 从外到内：外框描边(1px) → 留白(白,到10px) → 内框描边(10px) → 内框淡底(到20px) → 内容。 */
 
-/* 1) 三种卡统一盒模型：宽度严格对齐，不再外撑 */
+/* 三种卡统一盒模型：宽度严格对齐 */
 [data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]),
 [data-context-injection-body] {
   box-sizing: border-box;
@@ -13,23 +12,25 @@
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
 }
 
-/* 2) 正文外层：纯白底 + 留白（像上面的小白框） */
+/* 正文：多层 inset 画外白框 + 内淡框，内容 padding 20px 从内框内开始 */
 [data-chat-flow] [data-chat-group-part="response"] {
   background: var(--dcui-surface, rgb(255 255 255));
-  padding: var(--dcui-space-3, 12px);
+  padding: var(--dcui-space-5, 20px);
+  box-shadow:
+    inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16)),
+    inset 0 0 0 10px var(--dcui-surface, rgb(255 255 255)),
+    inset 0 0 0 11px var(--dcui-stroke, rgba(0,0,0,.08)),
+    inset 0 0 0 20px var(--dcui-surface-sunken, rgba(127 140 160 / 6%));
 }
 
-/* 3) 正文内层：直接子元素做内容框（淡底 + 内描边 + 内 padding）
-   用 > * 命中宿主正文容器，不改文字颜色，不覆盖内容。 */
-[data-chat-flow] [data-chat-group-part="response"] > :first-child {
-  box-sizing: border-box;
-  background: var(--dcui-surface-sunken, rgba(127 140 160 / 6%));
-  border-radius: var(--dcui-radius-sm, 6px);
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke, rgba(0,0,0,.08));
-  padding: var(--dcui-space-3, 12px);
-}
-
-/* 4) 深色主题：描边跟随 token */
+/* 深色主题：外框描边跟随 token（内框留白/淡底走 surface token 已自动切换） */
 [data-ds-dark-theme] [data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]) {
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22));
+}
+[data-ds-dark-theme] [data-chat-flow] [data-chat-group-part="response"] {
+  box-shadow:
+    inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22)),
+    inset 0 0 0 10px var(--dcui-surface, rgb(24 24 24)),
+    inset 0 0 0 11px var(--dcui-stroke, rgba(255,255,255,.10)),
+    inset 0 0 0 20px var(--dcui-surface-sunken, rgba(255,255,255 / 4%));
 }

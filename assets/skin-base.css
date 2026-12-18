@@ -1974,10 +1974,16 @@ html:not([data-dcui-theme])[data-dcui-motion="off"] [class^="dcui-"]::after {
 /* 输出内容框：5.1.0 的框来自宿主哈希类 wtg9ga_root（新版宿主已无），用稳定钩子重画同一个框。 */
 /* 8.1.6 · 输出内容框：5.1.0 的框来自宿主哈希类 wtg9ga_root（新版宿主已无），用稳定钩子重画同一个框。
    8.1.5 之前这里是 box-shadow:none !important —— 把正文块的描边压没了。改为 inset 描边（token 档位 bold）。 */
+/* 9.0.2 · 正文双层框：多层 inset 直接画外白框 + 淡底内框（真机唯一生效点，带 !important）。 */
 html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
-  background:#F9F9F9 !important;
+  background:var(--dcui-surface, #FFFFFF) !important;
   border-radius:var(--dcui-radius-md, 10px);
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16)) !important;
+  padding:var(--dcui-space-5, 20px) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16)),
+    inset 0 0 0 10px var(--dcui-surface, #FFFFFF),
+    inset 0 0 0 11px var(--dcui-stroke, rgba(0,0,0,.08)),
+    inset 0 0 0 20px var(--dcui-surface-sunken, rgba(127,140,160,.06)) !important;
 }
 html:not([data-dcui-theme]) body[data-ds-dark-theme] :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
   background:#171717 !important;

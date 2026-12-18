@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 9.0.2 — 2026-12-18
+
+### Fixed · 正文双层框真机生效（用户指出 9.0.0/9.0.1 都不是要的效果）
+
+用户连续指出：正文仍是单层白框直接包文字，不是「白底框里嵌内容框」。9.0.0 的 `> :first-child` 内层框在真机 `V4vHZW_flowItem` 上没命中内容容器；9.0.1 的 `::before z-index:-1` 被 skin-base 对 assistant-step 的 `background:#F9F9F9 !important` 盖住。
+
+**根因**：真机正文框由 skin-base L1977 的 `!important` 规则控制，组件层无 !important 的样式被压住。
+
+**修复**：直接在 skin-base 的真规则上用**多层 inset box-shadow** 画双层框（外框描边1px → 白留白到10px → 内框描边11px → 内框淡底到20px）+ padding 20px，内容从内框里开始。不依赖 DOM 结构、不被背景盖住。
+
+**真机证据**（diag.json 23:51:45）：`resp.boxShadow = rgba(0,0,0,.21) 0 0 0 1px inset, rgb(255,255,255) 0 0 0 10px inset, rgba(0,0,0,.08) 0 0 0 11px inset, rgb(255,255,255) 0 0 0 20px inset`，背景 `rgb(255,255,255)` —— 4 层全部生效。
+
+预览：`research/evidence-9.0.2-dual-card-real.png`。门禁 `TOTAL=584 SUITES=20 BAD=0`。
+
+### 回滚
+
+`git checkout v9.0.0`（回到单层白框）。
 ## 9.0.0 — 2026-12-18
 
 ### Removed · 按用户要求移除两个机制及开关
