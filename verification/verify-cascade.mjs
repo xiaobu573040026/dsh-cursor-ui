@@ -27,14 +27,14 @@ const html = [
   css,
   '</style></head><body>',
   '<div data-chat-flow id="flow">',
-  '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp">x</div>',
+  '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp"><div id="respInner">x</div></div>',
   '  <div data-chat-flow-kind="tool-call" id="tool">t</div>',
   '  <div data-variant="think" id="think">k</div>',
   '</div>',
   '<script>',
   'const g = id => getComputedStyle(document.getElementById(id));',
   'document.body.setAttribute("data-probe", JSON.stringify({',
-  '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor,',
+  '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor, respInner: g("respInner").boxShadow,',
   '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
   '}));',
   '</script></body></html>',
@@ -73,6 +73,8 @@ const isBorder = v => typeof v === 'string' && v !== 'none' && v.includes('inset
 console.log('PASS  CSS 源 ' + cssFiles.length + ' 个文件');
 if (isBorder(probe.resp)) console.log('PASS  正文块 response box-shadow 生效: ' + probe.resp);
 else { console.log('FAIL  正文块 response box-shadow = ' + probe.resp); process.exitCode = 1; }
+if (isBorder(probe.respInner)) console.log('PASS  response 内层白框 box-shadow 生效: ' + probe.respInner);
+else { console.log('FAIL  response 内层白框 box-shadow = ' + probe.respInner); process.exitCode = 1; }
 if (isBorder(probe.tool)) console.log('PASS  tool-call box-shadow 生效: ' + probe.tool);
 else { console.log('FAIL  tool-call box-shadow = ' + probe.tool); process.exitCode = 1; }
 if (isBorder(probe.think)) console.log('PASS  think box-shadow 生效: ' + probe.think);
