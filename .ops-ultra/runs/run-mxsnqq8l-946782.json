@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnqq8l-946782",
+  "pid": 199924,
+  "shell": "cmd",
+  "command": "node verification/verify-design.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:19:18.363Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnqq8l-946782.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:19:18.582Z",
+  "durationMs": 208,
+  "stdoutBytes": 804,
+  "stderrBytes": 0,
+  "spillFile": null
+}

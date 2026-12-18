@@ -73,6 +73,7 @@ const EXPECTED_CSS = [
   'conversation/80-theme-decor.css', 'conversation/85-host-content.css', 'conversation/90-compose.css',
   'conversation/91-composer.css', 'conversation/92-status.css',
   'conversation/93-timer.css', 'conversation/94-motion.css', 'conversation/96-preset-v4.css',
+  'conversation/97-rich-content.css', 'conversation/98-unified-card.css',
 ];
 check('组件层拆成 >= 8 个文件', cssFiles.length >= 8, cssFiles.length + ' files');
 const cssDelta = cssFiles.filter(f => !EXPECTED_CSS.includes(f)).concat(EXPECTED_CSS.filter(f => !cssFiles.includes(f)));

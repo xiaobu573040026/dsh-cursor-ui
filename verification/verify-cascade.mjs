@@ -84,7 +84,8 @@ if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正�
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
 if (typeof probe.aurora === 'string' && probe.aurora.includes('radial-gradient')) console.log('PASS  极光 ::before 渐变生效: ' + probe.aurora);
 else { console.log('FAIL  极光 ::before background-image = ' + probe.aurora); process.exitCode = 1; }
-if (typeof probe.auroraAfter === 'string' && probe.auroraAfter.includes('radial-gradient')) console.log('PASS  极光 ::after 光雾生效: ' + probe.auroraAfter);
+// 8.3.0 · 极光 v3：::after 是横向流光带（linear-gradient），且必须在内容下方（z-index=-1），不覆盖文字。
+if (typeof probe.auroraAfter === 'string' && probe.auroraAfter.includes('linear-gradient')) console.log('PASS  极光 ::after 横向流光生效: ' + probe.auroraAfter);
 else { console.log('FAIL  极光 ::after background-image = ' + probe.auroraAfter); process.exitCode = 1; }
-if (probe.auroraZ === '1') console.log('PASS  极光 ::after 在顶层 (z-index=1)');
-else { console.log('FAIL  极光 ::after z-index = ' + probe.auroraZ); process.exitCode = 1; }
+if (probe.auroraZ === '-1') console.log('PASS  极光 ::after 在内容下方 (z-index=-1，不覆盖文字)');
+else { console.log('FAIL  极光 ::after z-index = ' + probe.auroraZ + '（应为 -1，不覆盖内容）'); process.exitCode = 1; }

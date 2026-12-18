@@ -1,0 +1,14 @@
+FAIL  规则数量在预算内（<= 310）  [352]
+FAIL  最长选择器 <= 160 字符  [357: html:not([data-dcui-theme]) [data-chat-flow] [data-chat-group-part="response"],
+]
+PASS  不使用通配符选择器（允许相邻兄弟 * + *）
+PASS  不使用 :has()
+FAIL  !important 数量在预算内（<= 10，用于覆盖继承层硬编码）  [44]
+PASS  过渡不包含布局属性
+PASS  关键帧只改合成友好属性
+
+RESULT: FAIL (3)
+  - 规则数量在预算内（<= 310）: 352
+  - 最长选择器 <= 160 字符: 357: html:not([data-dcui-theme]) [data-chat-flow] [data-chat-group-part="response"],
+
+  - !important 数量在预算内（<= 10，用于覆盖继承层硬编码）: 44

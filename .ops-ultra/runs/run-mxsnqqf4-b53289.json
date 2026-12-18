@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnqqf4-b53289",
+  "pid": 202004,
+  "shell": "cmd",
+  "command": "node verification/verify-perf.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:19:18.599Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnqqf4-b53289.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:19:18.832Z",
+  "durationMs": 220,
+  "stdoutBytes": 689,
+  "stderrBytes": 0,
+  "spillFile": null
+}

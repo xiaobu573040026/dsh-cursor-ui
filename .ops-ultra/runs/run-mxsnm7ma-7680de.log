@@ -1,0 +1,8 @@
+PASS  CSS 源 22 个文件
+PASS  正文块 response box-shadow 生效: rgba(0, 0, 0, 0.21) 0px 0px 0px 1px inset
+PASS  tool-call box-shadow 生效: rgba(0, 0, 0, 0.21) 0px 0px 0px 1px inset
+PASS  think box-shadow 生效: rgba(0, 0, 0, 0.21) 0px 0px 0px 1px inset
+PASS  正文块底色: rgb(249, 249, 249)
+PASS  极光 ::before 渐变生效: radial-gradient(920px 640px at 8% 22%, color(srgb 0.231373 0
+FAIL  极光 ::after background-image = linear-gradient(100deg, rgba(0, 0, 0, 0) 0%, color(srgb 0.23
+FAIL  极光 ::after z-index = -1

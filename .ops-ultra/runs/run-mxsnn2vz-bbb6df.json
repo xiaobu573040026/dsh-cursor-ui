@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnn2vz-bbb6df",
+  "pid": 206188,
+  "shell": "cmd",
+  "command": "node work/tmp/probe-attribution.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:16:28.135Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnn2vz-bbb6df.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 0,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:16:44.102Z",
+  "durationMs": 15950,
+  "stdoutBytes": 201,
+  "stderrBytes": 0,
+  "spillFile": null
+}

@@ -1,0 +1,18 @@
+PASS  host 入口存在
+PASS  host 入口 <= 40 行（只做组装）  [36 lines]
+PASS  host 拆成 >= 6 个模块  [6 files]
+PASS  每个 host 模块 <= 150 行
+PASS  client 拆成 >= 12 个模块  [39 files]
+PASS  每个 client 模块 <= 250 行
+PASS  lib/client.js 标记为构建产物
+PASS  产物注明重建命令
+PASS  组件层拆成 >= 8 个文件  [22 files]
+FAIL  CSS 文件清单符合分层约定  [conversation/97-rich-content.css, conversation/98-unified-card.css]
+PASS  旧平铺主题文件已移除
+PASS  每个手写 CSS 文件 <= 250 行
+PASS  client 产物与源码一致（bundle --check）  [client bundle is up to date (39 modules)]
+PASS  死开关审计（投影属性有 CSS 引用 / attr / JS getAttribute / 哨兵豁免）
+PASS  预设引用键全部存在于 DEFAULTS
+
+RESULT: FAIL (1)
+  - CSS 文件清单符合分层约定: conversation/97-rich-content.css, conversation/98-unified-card.css

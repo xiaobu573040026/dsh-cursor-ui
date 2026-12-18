@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnm7ma-7680de",
+  "pid": 198512,
+  "shell": "cmd",
+  "command": "node verification/verify-cascade.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:15:47.610Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnm7ma-7680de.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:15:52.846Z",
+  "durationMs": 5225,
+  "stdoutBytes": 537,
+  "stderrBytes": 0,
+  "spillFile": null
+}

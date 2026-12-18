@@ -1,0 +1,90 @@
+/* 97-rich-content.css — 会话富文本统一层（默认生效，97 排最后覆盖）
+ * 覆盖：pre 代码块 / 行内码 / 表格 / 公式 / 图片 / Mermaid·SVG / 引用·列表·hr。
+ * 只作用于 [data-chat-flow] 内的富文本后代，不碰卡片自身背景与 box-shadow。
+ * 97 排最后靠层序生效，一律不带 html 主题前缀（两套主题通吃）、不用 !important、无 animation。
+ * 颜色/圆角/间距全走 var(--dcui-*, fallback)。 */
+
+/* 0) pre 代码块与语言标签、行号 */
+[data-chat-flow] :is(pre,.md-code-block) {
+  background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%));
+  color: var(--dcui-fg, inherit);
+  border: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%));
+  border-radius: var(--dcui-code-radius, var(--dcui-radius-md, 10px));
+  padding: var(--dcui-space-3, 12px) var(--dcui-space-4, 16px);
+  margin: var(--dcui-space-3, 12px) 0;
+  font-size: var(--dcui-code-fs, 13px);
+  line-height: var(--dcui-leading-normal, 1.6);
+  max-width: 100%;
+  overflow: auto;
+}
+[data-chat-flow] :is(pre,.md-code-block):hover { border-color: var(--dcui-stroke-bold, rgba(0 0 0 / 16%)); transition: border-color var(--dcui-dur-fast, 90ms) var(--dcui-ease, ease); }
+[data-chat-flow] pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
+[data-chat-flow] :is(pre,.md-code-block)::-webkit-scrollbar { height: var(--dcui-space-2, 8px); width: var(--dcui-space-2, 8px); }
+[data-chat-flow] :is(pre,.md-code-block)::-webkit-scrollbar-thumb { background: var(--dcui-stroke-strong, rgba(0 0 0 / 18%)); border-radius: var(--dcui-radius-pill, 999px); }
+[data-chat-flow] .md-code-block[data-dsl-lang] { position: relative; }
+[data-chat-flow] .md-code-block[data-dsl-lang]::after {
+  content: attr(data-dsl-lang); position: absolute; top: var(--dcui-space-1, 4px); right: var(--dcui-space-2, 8px);
+  padding: 0 var(--dcui-space-2, 8px); border-radius: var(--dcui-radius-sm, 6px);
+  background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%)); color: var(--dcui-fg-faint, rgb(130 136 144));
+  font-size: var(--dcui-font-2xs, 10px); pointer-events: none;
+}
+[data-chat-flow] :is(.line-number,[data-line-number]) { color: var(--dcui-fg-faint, rgb(130 136 144)); user-select: none; }
+
+/* 1) 行内 code：与 pre 区分的小胶囊 */
+[data-chat-flow] :not(pre) > code {
+  background: var(--dcui-surface-raised, rgba(127 140 160 / 12%));
+  color: var(--dcui-fg, inherit);
+  border: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%));
+  border-radius: var(--dcui-radius-sm, 6px);
+  padding: 1px var(--dcui-space-1, 4px);
+  font-size: 0.92em;
+  white-space: break-spaces; overflow-wrap: anywhere;
+}
+
+/* 2) 表格：表头底色 / 斑马纹 / padding / 圆角外框 / hover 行 */
+[data-chat-flow] table {
+  display: block; width: max-content; max-width: 100%; margin: var(--dcui-space-3, 12px) 0;
+  border: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%)); border-radius: var(--dcui-radius-md, 10px);
+  border-collapse: separate; border-spacing: 0; overflow: auto;
+  font-size: var(--dcui-body-fs, 16px); line-height: var(--dcui-leading-normal, 1.6);
+}
+[data-chat-flow] :is(th,td) { padding: var(--dcui-space-2, 8px) var(--dcui-space-3, 12px); border-bottom: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%)); vertical-align: top; }
+[data-chat-flow] thead th { background: var(--dcui-surface-sunken, rgb(246 248 251)); color: var(--dcui-fg-muted, rgb(90 96 104)); font-weight: 600; }
+[data-chat-flow] tbody tr:nth-child(even) { background: var(--dcui-hover, rgba(0 0 0 / 4%)); }
+[data-chat-flow] tbody tr:hover { background: var(--dcui-hover, rgba(0 0 0 / 6%)); transition: background-color var(--dcui-dur-normal, 140ms) var(--dcui-ease, ease); }
+[data-chat-flow] tr:last-child :is(th,td) { border-bottom: 0; }
+
+/* 3) 公式：柔和底色 + 横滚保护 */
+[data-chat-flow] :is(.katex-display,.katex,mjx-container) {
+  max-width: 100%; padding: var(--dcui-space-1, 4px) var(--dcui-space-2, 8px);
+  border-radius: var(--dcui-radius-sm, 6px); background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%));
+  color: var(--dcui-fg, inherit); overflow-x: auto; overflow-y: hidden;
+}
+[data-chat-flow] mjx-container svg { max-width: 100%; height: auto; }
+
+/* 4) 图片与 Mermaid/SVG：圆角 / 描边 / 最大宽度 / 加载态 */
+[data-chat-flow] img {
+  display: block; max-width: 100%; height: auto;
+  border-radius: var(--dcui-radius-md, 10px); border: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%));
+  background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%));
+  box-shadow: var(--dcui-shadow-1, 0 8px 24px rgba(0 0 0 / 0.12));
+  transition: box-shadow var(--dcui-dur-normal, 140ms) var(--dcui-ease, ease);
+}
+[data-chat-flow] :is(img[data-loading],img.loading) { opacity: 0.72; }
+[data-chat-flow] :is(.mermaid,[data-mermaid],svg[role=img]) {
+  display: block; max-width: 100%; height: auto; margin: var(--dcui-space-3, 12px) auto;
+  padding: var(--dcui-space-3, 12px); border-radius: var(--dcui-radius-md, 10px);
+  background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%)); border: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%)); overflow-x: auto;
+}
+
+/* 5) blockquote / 列表 / hr：统一到卡片语言 */
+[data-chat-flow] blockquote {
+  margin: var(--dcui-space-3, 12px) 0; padding: var(--dcui-space-2, 8px) var(--dcui-space-3, 12px);
+  border-left: 3px solid var(--dcui-accent, rgb(59 130 246));
+  border-radius: 0 var(--dcui-radius-sm, 6px) var(--dcui-radius-sm, 6px) 0;
+  background: var(--dcui-surface-sunken, rgba(127 140 160 / 8%)); color: var(--dcui-fg-muted, rgb(90 96 104));
+}
+[data-chat-flow] :is(ul,ol) { margin: var(--dcui-space-3, 12px) 0; padding-left: var(--dcui-space-5, 24px); }
+[data-chat-flow] li { margin: var(--dcui-space-1, 4px) 0; }
+[data-chat-flow] li > p { margin: 0; }
+[data-chat-flow] hr { margin: var(--dcui-space-4, 16px) 0; border: 0; border-top: 1px solid var(--dcui-stroke, rgba(0 0 0 / 8%)); }

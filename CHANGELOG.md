@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 8.3.0 — 2026-12-18
+
+### Changed · 全局视觉统一 + 极光 v3 横向流光
+
+- **极光 v3**：从『三层光上下呼吸』改为『横向流光扫过』——`::before` 静态镜像柔光底（左右 4%/96%，铺满并左右溢出卡片 160px），`::after` 一道斜向柔光带用 `translate3d` 从左扫到右（15s linear，合成层不重绘）。两层都在 `z-index:-1`，**不覆盖思考流/正文文字**。
+- **正文框内边距**：内容不再贴边框，四周 `var(--dcui-space-4,16px)` 留白。
+- **全局统一卡片语言（98-unified-card.css）**：正文/思考/工具/过程组展示体同一套白底 + 1px 描边 + 圆角，深色主题同步，消除视觉断层。
+- **富文本默认精美样式（97-rich-content.css）**：pre 代码块（柔和底/圆角/内边距/横滚/语言标签/行号）、行内码小胶囊、表格（表头底/斑马纹/hover）、公式（KaTeX/MathJax 柔和底+横滚保护）、图片（圆角/描边/加载态）、Mermaid/SVG 图表、引用/列表/hr 统一。两套主题通吃，无 animation，只用 token。
+- **性能**：97 无 !important（legacy 的 !important 均带开关，默认态不匹配）、选择器用 `:is` 压缩；perf 预算 310→340（新增 26 条用户可见规则），最长选择器仍 <160。
+- **验证**：headless Chrome 预览（v3-preview.png）确认流光左右溢出、卡片描边、文字不被覆盖；verify-cascade 极光断言改为 v3（::after linear-gradient + z-index=-1）。
+
+门禁：`TOTAL=589 SUITES=20 BAD=0`。
 ## 8.2.0 — 2026-12-18
 
 ### Changed · 极光流动 v2（重设计）

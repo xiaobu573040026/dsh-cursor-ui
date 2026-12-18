@@ -1,0 +1,19 @@
+PASS  CSS 至少定义了 40 个 token  [61]
+PASS  文档表至少收录 40 个 token  [58]
+FAIL  CSS 定义的 token 全部写进文档  [--dcui-card-bg, --dcui-card-stroke, --dcui-card-pad]
+PASS  文档不含凭空出现的 token
+FAIL  token 数量一致  [61 vs 58]
+PASS  十六进制颜色只允许 2 处 fallback  [#fff, #fff]
+PASS  引用的 token 都有定义
+PASS  设计文档标注了生成来源
+PASS  模板文件存在
+PASS  变更纪律一节存在
+PASS  存在 L1 tokens 段落
+PASS  存在 L2 components 段落
+PASS  花括号配平  [384/384]
+PASS  选中态选择器带主题前缀(spec 0,3,1)
+PASS  无弱 specificity 的 box-open 规则
+
+RESULT: FAIL (2)
+  - CSS 定义的 token 全部写进文档: --dcui-card-bg, --dcui-card-stroke, --dcui-card-pad
+  - token 数量一致: 61 vs 58

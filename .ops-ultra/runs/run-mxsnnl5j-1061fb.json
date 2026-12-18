@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnnl5j-1061fb",
+  "pid": 192948,
+  "shell": "cmd",
+  "command": "node verification/verify-all.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:16:51.806Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnnl5j-1061fb.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:18:07.438Z",
+  "durationMs": 75617,
+  "stdoutBytes": 1521,
+  "stderrBytes": 52351,
+  "spillFile": null
+}

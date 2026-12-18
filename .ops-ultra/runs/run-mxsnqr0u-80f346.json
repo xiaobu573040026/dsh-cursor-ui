@@ -1,0 +1,18 @@
+{
+  "id": "run-mxsnqr0u-80f346",
+  "pid": 205888,
+  "shell": "cmd",
+  "command": "node verification/verify-cascade.mjs",
+  "scriptPath": null,
+  "startedAt": "2026-12-18T07:19:19.380Z",
+  "logFile": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng\\.ops-ultra\\runs\\run-mxsnqr0u-80f346.log",
+  "cwd": "C:\\Users\\SGY666\\Desktop\\Note11Tpro\\work\\dsh-cursor-ng",
+  "background": false,
+  "exitCode": 1,
+  "timedOut": false,
+  "finishedAt": "2026-12-18T07:19:23.561Z",
+  "durationMs": 4169,
+  "stdoutBytes": 537,
+  "stderrBytes": 0,
+  "spillFile": null
+}

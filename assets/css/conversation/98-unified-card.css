@@ -1,0 +1,19 @@
+/* 8.3.0 · 全局统一卡片语言（正文 / 思考 / 工具 / 过程组）
+ * 整个会话界面同一套卡片：白底 + 1px 描边 + 圆角 + 内边距，无断层。
+ * 极光在内容下方（z-index:-1），本文件不设 z-index，不覆盖思考流/正文文字。
+ * 选择器用 :is 压缩到 <=160 字符，两套主题通吃，走 token。 */
+
+/* 1) 正文框内边距：内容不再贴边框 */
+[data-chat-flow] [data-chat-group-part="response"] { padding: var(--dcui-space-4, 16px); }
+
+/* 2) 所有内容框同一张白卡：正文 / 思考 / 工具 / 过程组展示体 */
+[data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]) {
+  background: var(--dcui-surface, rgb(255 255 255));
+  border-radius: var(--dcui-radius-md, 10px);
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
+}
+
+/* 3) 深色主题：同样描边，底色跟随 token（--dcui-surface 在深色下已切换） */
+[data-ds-dark-theme] [data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]) {
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22));
+}
