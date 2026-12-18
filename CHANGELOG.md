@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## 8.2.0 — 2026-12-18
+
+### Changed · 极光流动 v2（重设计）
+
+旧版（8.1.9）= 单层 `::before` 四个光斑上下平移。新版拆成三层、两层伪元素各自呼吸：
+
+| 层 | 位置 | 构成 | 动画 |
+|---|---|---|---|
+| 底层主光 `::before` | z-index:-1（内容之下） | 880×620 光斑 @ 4%/96% × 14%（accent 26%）+ 顶部柔带 1200×360 @ 50% 0%（accent 10%） | `dcui-aurora-a` 18s：translate3d(0,22px) + opacity .9→1 |
+| 顶层光雾 `::after` | z-index:1（内容之上，pointer-events:none） | 4 个 900×640 光斑 @ 4%/96% × 18%/86%（accent 7%/9%），上下 mask 渐隐 | `dcui-aurora-b` 26s：translate3d(0,-20px) + opacity .75→1 |
+
+- **为什么加顶层光雾**：卡片底色不透明（`#F9F9F9`），底层极光只在卡片缝隙里可见 —— 预览里几乎看不出「流动」。顶层用极淡的 accent（7%/9%）叠在卡片表面，不动文字对比度，让极光在正文上也能看到。
+- **对称**：4%/96% 镜像 + 同向 `translate3d`（水平恒 0）。预览像素采样：左 (237,242,249) / 右 (238,243,249)，Δ≤1。
+- **性能**：只动 `transform` / `opacity`（合成层，不触发布局/重绘），渐变只 paint 一次。
+- **动效总开关补齐**：`html[data-dcui-motion="off"] [data-chat-flow]::before/::after { animation:none !important }` —— 此前 motion=off 只覆盖 `[class^="dcui-"]` 与 94-motion 的几处，极光不受控。
+- **省流模式**：`prefers-reduced-data` 现在同时清 `::before`/`::after` 的 `background-image`。
+
+### Added
+
+- `verify-cascade` 增两条断言：`::after` 的 `radial-gradient` 与 `z-index=1`（6→8 条，TOTAL 587→589，SUITES=20，BAD=0）。
+
+### 视觉预览
+
+`work/tmp/aurora-preview4.png`（headless Chrome 1280×900，780px 聊天列 + 8 段正文卡片）：卡片表面有淡蓝光雾、缝隙有更明显的光带，左右一致。
 ## 8.1.9 — 2026-12-18
 
 ### Fixed

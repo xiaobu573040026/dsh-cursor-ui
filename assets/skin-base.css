@@ -2633,23 +2633,39 @@ html[data-dcui-heading-gradient="accent"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6
 html[data-dcui-heading-gradient="rainbow"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6) { background: linear-gradient(90deg,#ff4d6d,#f9a826,#37d67a,#4d9fff,#a56bff); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 /* 8.1.4 · 极光真对称：8.1.3 用 background-size:100% 160% 把径向渐变参照拉伸，光晕畸变仍不对称。
    改固定像素椭圆（560px 380px）+ 6%/94% 镜像位 + 四层各自垂直 ±40px 交错（水平恒 0）→ 数学上左右镜像 */
-@keyframes dcui-aurora { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,30px,0); } }
-/* 8.1.7 · 性能：极光原来把 4 层 radial-gradient 直接画在 [data-chat-flow] 的 background 上并用
-   background-position 动画 —— background-position 不是合成属性，每帧都要 repaint 整个聊天流
-   （720x520 × 4 层渐变），流式输出时尤其卡。改到 ::before 伪元素 + transform 动画（合成层，只
-   GPU 平移不重绘）；底色与尺寸完全不变。 */
+/* 8.2.0 · 极光 v2（重设计）：上层主光 + 顶部柔带 + 下层辅光，三层光。
+   两个伪元素分别呼吸（::before 18s、::after 26s），只动 transform/opacity（合成层，不重绘）；
+   左右镜像（4%/96%）+ 同向漂移 → 保持对称；底部 mask 渐隐收边，不在流末尾硬切。
+   三层渐变各只 paint 一次，动画走 GPU 合成，比 8.1.9 的单层上下平移更有层次。 */
+@keyframes dcui-aurora-a { 0%,100% { transform: translate3d(0,0,0); opacity: .9; } 50% { transform: translate3d(0,22px,0); opacity: 1; } }
+@keyframes dcui-aurora-b { 0%,100% { transform: translate3d(0,0,0); opacity: .75; } 50% { transform: translate3d(0,-20px,0); opacity: 1; } }
 html[data-dcui-aurora-bg="1"] [data-chat-flow] { position: relative; isolation: isolate; }
-html[data-dcui-aurora-bg="1"] [data-chat-flow]::before {
+html[data-dcui-aurora-bg="1"] [data-chat-flow]::before,
+html[data-dcui-aurora-bg="1"] [data-chat-flow]::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(820px 600px at 4% 16%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 62%), radial-gradient(820px 600px at 96% 16%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 62%), radial-gradient(820px 600px at 4% 84%, color-mix(in srgb, var(--dcui-accent) 16%, transparent), transparent 62%), radial-gradient(820px 600px at 96% 84%, color-mix(in srgb, var(--dcui-accent) 16%, transparent), transparent 62%);
   background-repeat: no-repeat;
-  animation: dcui-aurora 14s ease-in-out infinite;
-  will-change: transform;
+  will-change: transform, opacity;
 }
+html[data-dcui-aurora-bg="1"] [data-chat-flow]::before {
+  background-image: radial-gradient(880px 620px at 4% 14%, color-mix(in srgb, var(--dcui-accent) 26%, transparent), transparent 64%), radial-gradient(880px 620px at 96% 14%, color-mix(in srgb, var(--dcui-accent) 26%, transparent), transparent 64%), radial-gradient(1200px 360px at 50% 0%, color-mix(in srgb, var(--dcui-accent) 10%, transparent), transparent 70%);
+  animation: dcui-aurora-a 18s ease-in-out infinite;
+}
+html[data-dcui-aurora-bg="1"] [data-chat-flow]::after {
+  /* 8.2.0 · 顶层光雾：卡片是不透明的，底层极光只在缝隙里露；这层用 soft-light 混在
+     卡片表面（不动文字），让「流动」在正文上也可见。颜色很淡（10%），不改对比度。 */
+  z-index: 1;
+  background-image: radial-gradient(900px 640px at 4% 86%, color-mix(in srgb, var(--dcui-accent) 9%, transparent), transparent 66%), radial-gradient(900px 640px at 96% 86%, color-mix(in srgb, var(--dcui-accent) 9%, transparent), transparent 66%), radial-gradient(900px 640px at 4% 18%, color-mix(in srgb, var(--dcui-accent) 7%, transparent), transparent 66%), radial-gradient(900px 640px at 96% 18%, color-mix(in srgb, var(--dcui-accent) 7%, transparent), transparent 66%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  animation: dcui-aurora-b 26s ease-in-out infinite;
+}
+/* 动效总开关（data-dcui-motion=off）必须也停极光：此前只覆盖 [class^="dcui-"] 与 94-motion 的几处。 */
+html[data-dcui-motion="off"] [data-chat-flow]::before,
+html[data-dcui-motion="off"] [data-chat-flow]::after { animation: none !important; }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble] { transition: transform var(--dcui-dur-slow, 200ms) var(--dcui-ease), box-shadow var(--dcui-dur-slow, 200ms) var(--dcui-ease); }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble]:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12) !important; }
 html[data-dcui-code-shine="1"] [data-chat-flow] pre { position: relative; overflow: hidden; }
@@ -2758,7 +2774,10 @@ html[data-dcui-high-contrast="on"] [data-chat-flow] :is(a, button) { text-decora
   }
 }
 @media (prefers-reduced-data: reduce) {
+  /* 8.2.0 · 极光 v2 在 ::before/::after 上，省流模式必须同时清这两个伪元素 */
   html[data-dcui-aurora-bg="1"] [data-chat-flow],
+  html[data-dcui-aurora-bg="1"] [data-chat-flow]::before,
+  html[data-dcui-aurora-bg="1"] [data-chat-flow]::after,
   html[data-dcui-code-shine="1"] [data-chat-flow] pre::after,
   html[data-dcui-status-pulse="1"] [data-dcui-tool-status] { animation: none !important; background-image: none !important; }
 }

@@ -37,6 +37,8 @@ const html = [
   '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor,',
   '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
   '  aurora: getComputedStyle(document.getElementById("flow"), "::before").backgroundImage.slice(0, 60),',
+  '  auroraAfter: getComputedStyle(document.getElementById("flow"), "::after").backgroundImage.slice(0, 60),',
+  '  auroraZ: getComputedStyle(document.getElementById("flow"), "::after").zIndex,',
   '}));',
   '</script></body></html>',
 ].join('\n');
@@ -82,3 +84,7 @@ if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正�
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
 if (typeof probe.aurora === 'string' && probe.aurora.includes('radial-gradient')) console.log('PASS  极光 ::before 渐变生效: ' + probe.aurora);
 else { console.log('FAIL  极光 ::before background-image = ' + probe.aurora); process.exitCode = 1; }
+if (typeof probe.auroraAfter === 'string' && probe.auroraAfter.includes('radial-gradient')) console.log('PASS  极光 ::after 光雾生效: ' + probe.auroraAfter);
+else { console.log('FAIL  极光 ::after background-image = ' + probe.auroraAfter); process.exitCode = 1; }
+if (probe.auroraZ === '1') console.log('PASS  极光 ::after 在顶层 (z-index=1)');
+else { console.log('FAIL  极光 ::after z-index = ' + probe.auroraZ); process.exitCode = 1; }
