@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.0.3 — 2026-12-19
+
+### Fixed · 上下对齐 + 真正的双层小白框
+
+用户指出 9.0.2 效果不对：正文内没有小白框、各卡片上下不对齐。
+
+**对齐根因**（真机 diag 00:24:38）：`think` left=593 vs `resp` left=569，差 24px。9.0.2 的 `[data-chat-flow-kind="assistant-step"]` 规则没限定分组，**reasoning 分组的 flowItem 也被加了 padding:24px**，把思考卡整体推右。修：限定 `[data-chat-group-part="response"]`，padding 改 8px。真机 diag 00:45:09 确认：`think` [569,1363,794] = `resp` [569,1363,794]，对齐。
+
+**内层小白框**：正文改为 `response > :first-child`（AssistantMarkdown.root）套 1px 描边 + 12px padding + 6px 圆角的小白框，外层只留白 8px；思考/工具的内层框原本由 `[data-disclosure-header]` 提供。上下文注入卡补外层白框（`[data-chat-flow-kind="context"]`）。
+
+**验证**：`TOTAL=584 SUITES=20 BAD=0`；diag resp box-shadow 回到单层 1px、padding 8px。新增 diag 探针 `respInner` / `ctxFlow`（需重启 DSH 生效）。
+
+### 回滚
+
+`git checkout v9.0.2`。
 ## 9.0.2 — 2026-12-18
 
 ### Fixed · 正文双层框真机生效（用户指出 9.0.0/9.0.1 都不是要的效果）
