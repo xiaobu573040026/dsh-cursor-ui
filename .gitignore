@@ -6,3 +6,4 @@ node_modules/
 .state/
 package-lock.json
 .commit-msg*.txt
+work/tmp/
