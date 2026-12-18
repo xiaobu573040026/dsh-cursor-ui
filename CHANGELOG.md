@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 9.9.3 — 2026-12-19
+
+### Fixed · 卡片层次 4 个设置（cardGap/cardTint/cardRadius/cardStroke）的档位在真机全部无效
+
+**根因**（真级联）：`00-tokens.css` 把 `--dcui-card-gap: 8px` / `--dcui-card-tint: 5%` / `--dcui-card-radius-scale: 1` / `--dcui-card-stroke` 写在 `:root, body { }` 里 —— **body 自己也声明了默认值**。而 9.2.0–9.8.0 的 8 条档位规则写成 `html[data-dcui-card-gap="tight"] { --dcui-card-gap: 4px; }`（只设到 html 上）→ 得靠继承流到 body，但 body 自己的声明把继承值盖掉 → getComputedStyle(body) 永远读到默认 8px / 5% / 1 / 原色。用户在面板里切档位没有任何视觉变化。
+
+**修复**：8 条档位规则选择器加 ` body` 后缀 → `html[data-dcui-card-gap="tight"] body { --dcui-card-gap: 4px; }`（specificity 0,1,2 压过 `:root, body` 的 0,0,1）。
+
+**证据（verify-cascade，真 Chromium）**：
+- 修前探针（html 设四个 data-* → 读 body computed）：`8px -> 8px` / `5% -> 5%` / `1 -> 1` / 色值不变 —— 4 条 FAIL
+- 修后：`8px -> 4px` / `5% -> 13%` / `1 -> 1.5` / `rgba(0,0,0,.21) -> color-mix(srgb depth 30%)` —— 4 条 PASS
+- verify-cascade 新增这 4 条断言（测完先 removeAttribute 再测 box-shadow，否则 strong 的 color(srgb) 会让原 isBorder 正则误报）；TOTAL 589→593，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.2`。
 ## 9.9.2 — 2026-12-19
 
 ### Test · verify-all 的 SUITES 清单与磁盘 verify-*.mjs 双向比对

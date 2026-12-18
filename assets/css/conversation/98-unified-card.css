@@ -27,13 +27,13 @@ html:not([data-dcui-theme]) [data-chat-flow] [data-chat-flow-kind="context"] {
 
 
 /* 9.2.0 · 卡片层次自定义档位：阴影/间距变量由 :root 引用的 var() 回落 */
-html[data-dcui-card-gap="tight"] { --dcui-card-gap: 4px; }
-html[data-dcui-card-gap="loose"] { --dcui-card-gap: 16px; }
-html[data-dcui-card-tint="soft"] { --dcui-card-tint: 2%; }
-html[data-dcui-card-tint="strong"] { --dcui-card-tint: 13%; }
+html[data-dcui-card-gap="tight"] body { --dcui-card-gap: 4px; }
+html[data-dcui-card-gap="loose"] body { --dcui-card-gap: 16px; }
+html[data-dcui-card-tint="soft"] body { --dcui-card-tint: 2%; }
+html[data-dcui-card-tint="strong"] body { --dcui-card-tint: 13%; }
 
-html[data-dcui-card-radius="sm"] { --dcui-card-radius-scale: 0.5; }
-html[data-dcui-card-radius="lg"] { --dcui-card-radius-scale: 1.5; }
+html[data-dcui-card-radius="sm"] body { --dcui-card-radius-scale: 0.5; }
+html[data-dcui-card-radius="lg"] body { --dcui-card-radius-scale: 1.5; }
 
-html[data-dcui-card-stroke="soft"] { --dcui-card-stroke: var(--dcui-stroke); }
-html[data-dcui-card-stroke="strong"] { --dcui-card-stroke: color-mix(in srgb, var(--dcui-fg, rgb(28 28 28)) 30%, transparent); }
+html[data-dcui-card-stroke="soft"] body { --dcui-card-stroke: var(--dcui-stroke); }
+html[data-dcui-card-stroke="strong"] body { --dcui-card-stroke: color-mix(in srgb, var(--dcui-fg, rgb(28 28 28)) 30%, transparent); }

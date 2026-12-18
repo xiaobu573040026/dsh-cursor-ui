@@ -33,9 +33,21 @@ const html = [
   '</div>',
   '<script>',
   'const g = id => getComputedStyle(document.getElementById(id));',
+  'const cv = () => { const cs = getComputedStyle(document.body); return { gap: cs.getPropertyValue("--dcui-card-gap").trim(), tint: cs.getPropertyValue("--dcui-card-tint").trim(), scale: cs.getPropertyValue("--dcui-card-radius-scale").trim(), stroke: cs.getPropertyValue("--dcui-card-stroke").trim() }; };',
+  'const before = cv();',
+  'document.documentElement.setAttribute("data-dcui-card-gap","tight");',
+  'document.documentElement.setAttribute("data-dcui-card-tint","strong");',
+  'document.documentElement.setAttribute("data-dcui-card-radius","lg");',
+  'document.documentElement.setAttribute("data-dcui-card-stroke","strong");',
+  'const after = cv();',
+  'document.documentElement.removeAttribute("data-dcui-card-gap");',
+  'document.documentElement.removeAttribute("data-dcui-card-tint");',
+  'document.documentElement.removeAttribute("data-dcui-card-radius");',
+  'document.documentElement.removeAttribute("data-dcui-card-stroke");',
   'document.body.setAttribute("data-probe", JSON.stringify({',
   '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor, respInner: g("respInner").boxShadow,',
   '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
+  '  varsBefore: before, varsAfter: after,',
   '}));',
   '</script></body></html>',
 ].join('\n');
@@ -81,3 +93,17 @@ if (isBorder(probe.think)) console.log('PASS  think box-shadow 生效: ' + probe
 else { console.log('FAIL  think box-shadow = ' + probe.think); process.exitCode = 1; }
 if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正文块底色: ' + probe.respBg);
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
+
+// 9.9.3：卡片层次 4 个档位变量必须真的在 body 上生效（:root,body 的默认值会压住 html 上的覆盖）
+{
+  const b = probe.varsBefore || {}; const a = probe.varsAfter || {};
+  const okGap = b.gap === '8px' && a.gap === '4px';
+  const okTint = b.tint === '5%' && a.tint === '13%';
+  const okScale = b.scale === '1' && a.scale === '1.5';
+  const okStroke = !!a.stroke && a.stroke !== b.stroke;
+  console.log((okGap ? 'PASS' : 'FAIL') + '  cardGap 档位生效（tight 4px）: ' + b.gap + ' -> ' + a.gap);
+  console.log((okTint ? 'PASS' : 'FAIL') + '  cardTint 档位生效（strong 13%）: ' + b.tint + ' -> ' + a.tint);
+  console.log((okScale ? 'PASS' : 'FAIL') + '  cardRadius 档位生效（lg 1.5）: ' + b.scale + ' -> ' + a.scale);
+  console.log((okStroke ? 'PASS' : 'FAIL') + '  cardStroke 档位生效（strong）: ' + b.stroke + ' -> ' + a.stroke);
+  if (!(okGap && okTint && okScale && okStroke)) process.exitCode = 1;
+}

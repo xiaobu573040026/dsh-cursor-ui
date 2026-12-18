@@ -1,6 +1,6 @@
 {
   "name": "dsh-cursor-ui",
-  "version": "9.9.2",
+  "version": "9.9.3",
   "private": true,
   "type": "module",
   "description": "DSH会话样式美化小布定制：全局皮肤 + 会话样式双层体系，Cursor/Codex/Claude/Gemini 四模板 + 216 项设定 + 节日彩蛋；纯注入零运行时依赖。实测 DSH 0.3.0-rc.3 / Windows 11。",
