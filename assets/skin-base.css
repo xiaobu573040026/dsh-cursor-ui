@@ -2645,7 +2645,7 @@ html[data-dcui-aurora-bg="1"] [data-chat-flow]::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(720px 520px at 4% 16%, color-mix(in srgb, var(--dcui-accent) 17%, transparent), transparent 62%), radial-gradient(720px 520px at 96% 16%, color-mix(in srgb, var(--dcui-accent) 17%, transparent), transparent 62%), radial-gradient(720px 520px at 4% 84%, color-mix(in srgb, var(--dcui-accent) 13%, transparent), transparent 62%), radial-gradient(720px 520px at 96% 84%, color-mix(in srgb, var(--dcui-accent) 13%, transparent), transparent 62%);
+  background-image: radial-gradient(820px 600px at 4% 16%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 62%), radial-gradient(820px 600px at 96% 16%, color-mix(in srgb, var(--dcui-accent) 22%, transparent), transparent 62%), radial-gradient(820px 600px at 4% 84%, color-mix(in srgb, var(--dcui-accent) 16%, transparent), transparent 62%), radial-gradient(820px 600px at 96% 84%, color-mix(in srgb, var(--dcui-accent) 16%, transparent), transparent 62%);
   background-repeat: no-repeat;
   animation: dcui-aurora 14s ease-in-out infinite;
   will-change: transform;

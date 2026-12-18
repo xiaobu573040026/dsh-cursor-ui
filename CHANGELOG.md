@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 8.1.9 — 2026-12-18
+
+### Fixed
+
+- **真机确认 8.1.6 的正文卡描边已生效**：重启 DSH 后读 `.state/diag.json`（14:26:59）—— `resp: ["rgba(0, 0, 0, 0.21) 0px 0px 0px 1px inset", "rgb(249, 249, 249)", "V4vHZW_flowItem"]`，`skin: [221188, 1036]`（style 节点存在、1036 条规则）。前面的「没有框」是旧页面没刷新，不是规则没生效。
+- **极光从 8.1.7 起画在 `[data-chat-flow]::before`，但 `41-geometry` 的诊断字段读的是 flow 自身的 `backgroundImage`（= none）→ diag 误报 aurora=none**。改为读 pseudo 元素 `getComputedStyle(flow,'::before').backgroundImage` 并加 `NO-PSEUDO/OK` 标记。
+- **极光亮度**：8.1.4/8.1.5 把强度压到 17%/13% 在浅色背景上太淡（用户报「怎么没有了」）。本轮提到 **22%/16%，椭圆 720×520→820×600**（位置 4%/96% 与对称不动）。不改颜色、不改对称。
+
+### Changed
+
+- `verification/verify-cascade.mjs`：极光断言（`::before` 的 `radial-gradient`）+ response/tool/think 描边断言，仍 6 条 PASS、TOTAL=587 SUITES=20 BAD=0。
+
+### 实测记录（真机 diag.json，非目测）
+
+| 字段 | 值 | 含义 |
+|---|---|---|
+| `skin` | `[221188, 1036]` | SSR 注入的 style 节点存在，1036 条 CSS 规则 |
+| `resp` | `["rgba(0,0,0,0.21) 0px 0px 0px 1px inset", "rgb(249,249,249)", "V4vHZW_flowItem"]` | 正文块描边 + 底色已生效 |
+| `aurora` | `["1", "none", …]` | 属性=1；flow 自身 none 是正常的（画在 ::before） |
+| `watch` | `[420, 0, -1, …]` | applied=0 只因 SSR 已注入、无需 applyCss |
 ## 8.1.8 — 2026-12-18
 
 ### Changed（性能：运行时/浏览卡顿）
