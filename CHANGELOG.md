@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 9.7.1 — 2026-12-19
+
+### Fixed · 设置搜索后顶部 tab 栏永久消失
+
+**bug 链**：
+1. `26-search.js` 的 `applyPanelView(panel, q)` 在搜索态（q 非空）遍历 panel 直属子节点：只把 `.dcui-search` / `.dcui-pop-head` / `.dcui-changed` / 命中的 `.dcui-row` 设为显示，其余一律 `display:none` —— `.dcui-panel-tabs`（顶部 tab 栏，含「搜索」按钮）与 `.dcui-nav` 落入最后的 `if (q) { hide(el); continue; }`。
+2. `48-panel-tabs.js` 的 `tag()` 故意不给 `.dcui-panel-tabs` / `.dcui-nav` 打 `data-pane`（continue 跳过）；退出搜索时它的 `apply()` 只遍历 `[data-pane]` 重置 display → 这两个元素没人恢复。
+3. 结果：搜索一次再清空（Esc 或切 tab 或清空输入框）后，顶部 tab 栏与导航保持 `display:none` 直到重开面板。
+
+**修复**：`applyPanelView` 把 `.dcui-panel-tabs` 和 `.dcui-nav` 与 `.dcui-pop-head` 一起始终 `show(el)`（搜索态也能点「搜索」按钮取消搜索）。
+
+- 门禁：verify-all 586/20 BAD=0；26-search.js 仍 250 行（未超行数预算）。
+
+### 回滚
+
+`git checkout v9.7.0`。
 ## 9.7.0 — 2026-12-19
 
 ### Added · 卡片层次一键方案
