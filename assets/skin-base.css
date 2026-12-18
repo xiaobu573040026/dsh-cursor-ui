@@ -2176,9 +2176,6 @@ html:not([data-dcui-theme]) body[data-ds-dark-theme] [data-chat-flow-kind="tool-
   border-color:rgba(245,245,245,.13);
   border-left-color:#58A6FF;
 }
-html:not([data-dcui-theme]) [data-dcui-hint-hidden] {
-  visibility:hidden !important;pointer-events:none !important;
-}
 /* 8.1.0 · 上下文注入块与正文气泡统一：同 margin / 同圆角 / 底色走 token（去白色渐变） */
 html:not([data-dcui-theme]) [data-context-injection-body] {
   max-height:320px !important;

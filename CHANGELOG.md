@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 9.2.1 — 2026-12-19
+
+### Changed · 9.2.0 卡片层次设置的归位与可验证性
+
+- **独立分组**：cardGap/cardTint 控件从「排版补充 2」组挪到新组「卡片层次」，归入设置面板「样式」页签（`48-panel-tabs.js` PANE_MATCH 与 `40-workspace.js` TAB_CATEGORIES 同步登记，verify-workspace 全部分组可归类 PASS）。
+- **真机可验证**：diag 增加 `html.cardGap/cardTint` 属性与 `computed.cardGap/cardTint`（`--dcui-card-gap` / `--dcui-card-tint` 计算值），改档位后可直接从 `.state/diag.json` 读。
+- **死规则清理**：删除 `skin-base.css` 的 `[data-dcui-hint-hidden]` 规则（全仓库无 JS 写入该属性，verify-perf 规则数 340→339）。
+- 门禁：verify-all 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.2.0`。
 ## 9.2.0 — 2026-12-19
 
 ### Added · 卡片层次自定义（cardGap / cardTint）
