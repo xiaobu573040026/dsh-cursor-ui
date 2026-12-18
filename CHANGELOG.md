@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.7.3 — 2026-12-19
+
+### Removed · 死符号清理（全仓符号引用扫描）
+
+扫描 lib/client 全部 `const/let/var/function` 声明，找只出现 1 次（只有定义、无引用）的符号，得 3 个：
+
+- `10-icons.js`：`ICON_CHECKLIST`、`ICON_GOAL` 两个从未被引用的图标 path 数组（23→21 行）。
+- `41-workspace-ui.js`：`searchingRef = useRef(false)` 声明后从未被读取（231→230 行）。
+
+无行为变化；门禁 587/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.7.2`。
 ## 9.7.2 — 2026-12-19
 
 ### Test · 9.7.1 搜索 tabs 修复的回归门禁
