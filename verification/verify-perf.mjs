@@ -99,7 +99,8 @@ const longest = selectors.reduce((a, b) => (b.length > a.length ? b : a), '');
 // 合并选择器；再往上加之前必须先回答"这些规则各自解决了什么用户可见的问题"。
 // 8.3.0 → 340：新增 97-rich-content（富文本默认精美样式 22 条）+ 98-unified-card（全局统一卡片 4 条）
 // + 极光 v3 横向流光拆 ::before/::after（2 条）。均为用户本轮明确要求、界面可见，非无脑堆砌。
-check('规则数量在预算内（<= 340）', selectors.length <= 340, String(selectors.length));
+// 9.6.0 → 342：卡片圆角缩放 cardRadius 两档（sm/lg）2 条。
+check('规则数量在预算内（<= 342）', selectors.length <= 342, String(selectors.length));
 check('最长选择器 <= 160 字符', longest.length <= 160, longest.length + ': ' + longest.slice(0, 80));
 
 /*

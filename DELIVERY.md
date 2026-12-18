@@ -1,4 +1,4 @@
-# 交付清单 · DSH会话样式美化小布定制 9.5.0
+# 交付清单 · DSH会话样式美化小布定制 9.6.0
 > 对象：work/dsh-cursor-ng（项目名「DSH会话样式美化小布定制」；包名/路由/localStorage 前缀仍为 dsh-cursor-ui，改动会使已装配置失效，故保留）
 > 安装位置：~/.dsh/profiles/desktop，dsh.profile.bundles 末位
 > 判定标准：截图能验收 + 离线断言全绿 + 每一项都有"做/不做"的结论

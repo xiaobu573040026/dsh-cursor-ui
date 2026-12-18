@@ -31,6 +31,7 @@
   /* 9.2.0 card layers (user: outer white frame + inner light frame must differ) */
   --dcui-card-gap: 8px;
   --dcui-card-tint: 5%;
+  --dcui-card-radius-scale: 1;
 
   --dcui-radius-sm: 6px;
   --dcui-radius-md: 10px;

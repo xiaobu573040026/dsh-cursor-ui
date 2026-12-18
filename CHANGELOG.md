@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 9.6.0 — 2026-12-19
+
+### Added · 卡片圆角缩放（cardRadius）
+
+「卡片层次」组新增第三个设置：与 cardGap（间距）、cardTint（底色对比）配套的圆角缩放。
+
+- 新键 `cardRadius`（normal / sm / lg），投影 `data-dcui-card-radius`，档位规则写 `--dcui-card-radius-scale`（sm=0.5 / lg=1.5，normal 不写属性回落 1）。
+- **不动已有 `--dcui-card-radius` token**（那是全局 radius 设置控制的绝对值 10px，被 60-content/skin-base 引用）——新设置用独立的乘数系数 `--dcui-card-radius-scale`，避免与既有圆角体系冲突。
+- 引用点乘系数（normal 时值为 1，视觉不变）：60-content 8.1.2 的 think/tool/response 4 条外层、skin-base 9.0.3 的 response、98 的 context 外层与正文内层、skin-base 的 `[data-disclosure-header]` 内层（8px）。
+- 00-tokens.css 定义默认 `--dcui-card-radius-scale: 1`；DESIGN-SYSTEM.md 重新生成（150 tokens）；22-advanced.js 加控件（标准/小/大）。
+- verify-perf 规则预算 340→342（+2 条档位规则，按项目惯例在断言注释记录）。verify-settings tiers 登记 `data-dcui-card-radius: ['sm','lg']`。
+- 门禁：verify-all 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.5.0`。
 ## 9.5.0 — 2026-12-19
 
 ### Added · 设置值也显示中文（已调整项 / 最近使用）
