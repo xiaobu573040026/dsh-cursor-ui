@@ -1,7 +1,7 @@
-# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.9.0
-![版本](https://img.shields.io/badge/version-8.1.5-blue) ![asserts](https://img.shields.io/badge/asserts-574-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-18-orange)
+# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.9.1
+![版本](https://img.shields.io/badge/version-9.9.1-blue) ![asserts](https://img.shields.io/badge/asserts-588-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-20-orange)
 
-> 🎯 把 DSH 的会话界面改成你看得惯的样子 —— 四套平台设计语言 + **218 项**可调设定，改完立刻生效，不用重启。
+> 🎯 把 DSH 的会话界面改成你看得惯的样子 —— 四套平台设计语言 + **220 项**可调设定，改完立刻生效，不用重启。
 > 📦 纯注入插件：Host 侧分层合成 CSS 注入首帧，client 侧走宿主自己的槽位与锚点，零坐标计算、零运行时依赖。
 > 🔗 装好后会话页出现齿轮入口；内部技术标识仍是 `dsh-cursor-ui`（包名 / 路由 / localStorage 前缀），改名不影响你已保存的设置。
 
@@ -11,9 +11,9 @@
 
 | 🧪 环境 | 📏 版本 | ✅ 实测程度 |
 |---|---|---|
-| DeepSeekRuntime | 0.3.0-rc.3 | 装载成功 / 18 套离线门禁 **574** 断言全绿 / jsdom 真跑浮层四条路径 |
+| DeepSeekRuntime | 0.3.0-rc.3 | 装载成功 / 20 套离线门禁 **588** 断言全绿 / jsdom 真跑浮层四条路径 |
 | Windows 11 | 22631 | 本地开发与门禁全量实测 |
-| DSH 桌面实例 8.1.5 | — | ⚠️ **未实测**：本轮受「不重启 DSH」约束，8.1.5 代码只经门禁验证，未在当前实例上装载跑过 |
+| DSH 桌面实例 9.9.0 | — | ⚠️ **未实测**：本轮受「不重启 DSH」约束，9.9.1 代码只经门禁验证，未在当前实例上装载跑过 |
 | macOS / Linux | — | ❌ 未实测（CSS 走标准属性与宿主 token，理论可用） |
 
 `package.json` 的 `engines` 是允许范围，不是实测范围；两者分开看。
@@ -37,18 +37,18 @@ DSH 官方界面是「一套通用深色」。这个插件把它改造成四种�
 2. 顶部「小布样式方案」一键切四套模板，或选「自定义」逐项微调；
 3. 面板顶部的搜索框支持中英同义词（输入 `accent` 能找到「强调色」），**1-5 键**直接切方案；
 4. 改完 1.5–3 秒内自动生效，不闪、不丢滚动位置；
-5. 改乱了就点面板里的「恢复默认」，或看「已调整 N / 218 项」逐项退回。
+5. 改乱了就点面板里的「恢复默认」，或看「已调整 N / 220 项」逐项退回。
 
 ## 🧰 能力面
 
 | 🧩 能力块 | 📏 规模 | 说明 |
 |---|---|---|
-| 设置项 | **218** 键 | 分「全局皮肤 / 会话样式 / 会话机制 / 性能 / 高级 / 好玩与方案」六组 |
+| 设置项 | **220** 键 | 分「全局皮肤 / 会话样式 / 会话机制 / 性能 / 高级 / 好玩与方案」六组 |
 | 模板 | 4 套 + 自定义 | Cursor / Codex / Claude / Gemini，加 5 个一键方案（BUI 预设） |
 | 样式模块 | 18 个文件 | 根 1（tokens）+ global 8 + conversation 9，按文件名前缀分层加载 |
 | 独立机制 | 9 项 | 计时持久化 / 分组折叠记忆 / 主题轮播 / 时段切主题 / 思考流自动展开 / 过程组自动展开 / 工具状态 / 面板滚动记忆 / 节日彩蛋 |
 | 数据可携带 | 3 通道 | 面板导出导入 JSON、方案文件带版本戳与未知键明细、剪贴板分享 |
-| 门禁 | 18 套 / **574** 断言 | 结构、性能、设计、文档、主题、宿主契约全覆盖，任一红不发版 |
+| 门禁 | 20 套 / **588** 断言 | 结构、性能、设计、文档、主题、宿主契约全覆盖，任一红不发版 |
 | localStorage 键 | 8 个前缀 | 全部 `dsh-cursor-ui:` 开头，可一键清 |
 
 ## 🛡 风险与可观测性
@@ -75,8 +75,8 @@ DSH 官方界面是「一套通用深色」。这个插件把它改造成四种�
 
 ```bash
 # 1) 从 release 附件装（推荐，不依赖 npm 发布）
-#    下载 dsh-cursor-ui-8.1.5.tgz（npm pack 产物），解压后指向 package 目录：
-tar -xzf dsh-cursor-ui-8.1.5.tgz
+#    下载 dsh-cursor-ui-9.9.0.tgz（npm pack 产物），解压后指向 package 目录：
+tar -xzf dsh-cursor-ui-9.9.0.tgz
 dsh plugin --profile desktop add ./package
 
 # 2) 源码装（开发态）
@@ -96,7 +96,7 @@ dsh plugin --profile desktop add .
 
 | 📄 位置 | 内容 | 说明 |
 |---|---|---|
-| `<插件目录>/.state/skin.json` | 218 项设置 | 权威值；面板打开时读它覆盖本地 |
+| `<插件目录>/.state/skin.json` | 220 项设置 | 权威值；面板打开时读它覆盖本地 |
 | `localStorage` 8 个 `dsh-cursor-ui:*` 键 | 宽度 / 计时 / 折叠记忆 / 轮播 / 时段主题 / 滚动位置 / 节日 / 已调整历史 | 按 origin 隔离，重启后由注入脚本从 skin.json 回灌宽度类键 |
 
 设置字段**只增不减**：旧文件缺字段由 merge 补齐，因此升级不需要迁移脚本。
@@ -262,7 +262,7 @@ DSH 每次重启端口都变，localStorage 按 origin 隔离，原生「记住�
 ```bash
 node build/bundle-client.mjs      # 改完 lib/client/*.js 必须重建，否则产物与源码不一致（门禁会拦）
 node build/gen-themes.mjs         # 重新生成四套模板的 token 块
-node verification/verify-all.mjs  # 18 套门禁
+node verification/verify-all.mjs  # 20 套门禁
 node scripts/release.mjs          # 幂等发版：门禁 -> 附件 -> tag -> release
 ```
 
@@ -285,17 +285,17 @@ node scripts/release.mjs          # 幂等发版：门禁 -> 附件 -> tag -> re
 | verify-design | 15 | 文档 token 表 ↔ CSS 双向相等、章节完整 |
 | verify-layout | 13 | 入口只依赖宿主锚点，无自算坐标 |
 | 其余 7 套 | 106 | host 27 / runtime 9 / jump-dom 11 / recent-dom 9 / anchor 6 / perf 7 / share 5 / fallback 4 |
-| **合计** | **574** | 全绿才允许发版 |
+| **合计** | **588** | 全绿才允许发版 |
 
-共 **574 条断言**（`node verification/verify-all.mjs` 一次跑完，任一红不许发布）。
+共 **588 条断言**（`node verification/verify-all.mjs` 一次跑完，任一红不许发布）。
 
-门禁自身可证伪：新增的「文档键数一致」断言在注入错值时立刻变红（`claims=999,218 actual=218`），还原后变绿。
+门禁自身可证伪：新增的「文档键数一致」断言在注入错值时立刻变红（`claims=999,220 actual=220`），还原后变绿。
 
 ## ⚠️ 诚实缺口
 
 | 🕳 缺口 | 程度 | 说明 |
 |---|---|---|
-| 8.1.5 未在真实 DSH 实例装载验证 | ❌ 未做 | 本轮受「不重启 DSH」约束，只跑离线门禁；重启后需人工确认四模板观感与 218 项逐项生效 |
+| 9.9.0 未在真实 DSH 实例装载验证 | ❌ 未做 | 本轮受「不重启 DSH」约束，只跑离线门禁；重启后需人工确认四模板观感与 220 项逐项生效 |
 | UI 截图缺失 | ❌ 未做 | 模板要求 `docs/screenshots/` 三处引用；需在装载状态下裁剪截图（会话列表 / 正文 / 输入框内容属隐私） |
 | macOS / Linux 未实测 | ⚠️ 部分 | 只用标准属性与宿主 token，理论可用，但没跑过 |
 | 值域交叉审计未进门禁 | ⚠️ 部分 | CSS 里 `[data-dcui-x="v"]` 的 v 是否投影真能产生的值——解析不全误报 319 条，方案已放弃 |

@@ -41,8 +41,9 @@ const deliveryTitle = (/#\s*交付清单[^0-9]*([0-9][^\s]*)/.exec(delivery) || 
   const start = changelog.indexOf('\n## ');
   const next = changelog.indexOf('\n## ', start + 1);
   const head = changelog.slice(start, next < 0 ? changelog.length : next);
-  const claims = [...head.matchAll(/(\d+) 项(?:设定|设置)/g)].map(m => Number(m[1]));
-  check('文档键数与 DEFAULTS 一致', claims.length === 0 || claims.every(n => n === keyCount), 'claims=' + claims.join(',') + ' actual=' + keyCount);
+  // 9.9.1：changelog 当前节 + README 都统计；原正则不认 markdown **220 项**可调设定，且 claims 为空时直接放行 → 形同虚设。
+  const claims = [...(readme + '\n' + head).matchAll(/(?:\*\*)?(\d+)\s*项(?:\*\*)?(?:可调设定|设定|设置)/g)].map(m => Number(m[1]));
+  check('文档键数与 DEFAULTS 一致', claims.length > 0 && claims.every(n => n === keyCount), 'claims=' + claims.join(',') + ' actual=' + keyCount);
 }
 check('README 标题带项目名「DSH会话样式美化小布定制」', readme.startsWith('# 🎨 DSH会话样式美化小布定制'), readme.split('\n')[0].slice(0, 40));
 check('README 标题版本 == package.json', readmeTitle === version, readmeTitle + ' vs ' + version);

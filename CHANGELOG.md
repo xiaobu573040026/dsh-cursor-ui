@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.9.1 — 2026-12-19
+
+### Fixed · README/DELIVERY 数字陈旧 + verify-docs 键数断言形同虚设
+
+审计发现 README/DELIVERY 里 8.1.5 时代的数字仍在：
+- 旧文案里的键数 218（7 处）→ 实际 DEFAULTS 220（9.2.0 +2、9.6.0 +1、9.8.0 +1）
+- 「574 断言」×5 → 588；「18 套门禁」×3 → 20 套；badge `version-8.1.5` / `asserts-574` / `gates-18`；「8.1.5」×6 → 9.9.1；DELIVERY「574」「十八份」→ 588 / 二十份
+
+**根因**：`verify-docs` 的「文档键数与 DEFAULTS 一致」断言从不报错 —— 它只在 CHANGELOG 当前节里找 `(\d+) 项(设定|设置)`（当前节不写这种措辞 → claims 为空），且条件写成 `claims.length === 0 || every(...)`，空集合永远放行；正则也不认 README 的 markdown 粗体写法。
+- 修：claims 同时扫 README + CHANGELOG 当前节；正则允许 `**` 包裹；`claims.length === 0` 改为 FAIL。现在输出 `claims=220,220 actual=220` PASS。
+- 门禁：verify-all 588/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.9.0`。
 ## 9.9.0 — 2026-12-19
 
 ### Added · 层次一键方案的当前态高亮
