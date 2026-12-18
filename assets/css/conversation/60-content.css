@@ -174,24 +174,24 @@ html:not([data-dcui-theme]) [data-chat-flow] :is([data-chat-flow-kind="tool-call
   padding: var(--dcui-card-gap, var(--dcui-space-2, 8px));
   background: var(--dcui-surface, rgb(255 255 255));
   border-radius: calc(var(--dcui-radius-md, 12px) * var(--dcui-card-radius-scale, 1));
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
+  box-shadow: inset 0 0 0 1px var(--dcui-card-stroke, var(--dcui-stroke-bold, rgba(0,0,0,.16)));
 }
 html:not([data-dcui-theme]) [data-chat-flow] [data-chat-group-part="response"] {
   box-sizing: border-box; width: 100%;
   background: var(--dcui-surface, rgb(255 255 255));
   border-radius: calc(var(--dcui-radius-md, 12px) * var(--dcui-card-radius-scale, 1));
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
+  box-shadow: inset 0 0 0 1px var(--dcui-card-stroke, var(--dcui-stroke-bold, rgba(0,0,0,.16)));
 }
 html[data-dcui-theme] [data-chat-flow] :is([data-chat-flow-kind="tool-call"], [data-variant="think"]) {
   box-sizing: border-box; width: 100%;
   padding: var(--dcui-card-gap, var(--dcui-space-2, 8px));
   background: var(--dcui-surface, transparent);
   border-radius: calc(var(--dcui-radius-md, 12px) * var(--dcui-card-radius-scale, 1));
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, transparent);
+  box-shadow: inset 0 0 0 1px var(--dcui-card-stroke, var(--dcui-stroke-bold, transparent));
 }
 html[data-dcui-theme] [data-chat-flow] [data-chat-group-part="response"] {
   box-sizing: border-box; width: 100%;
   background: var(--dcui-surface, transparent);
   border-radius: calc(var(--dcui-radius-md, 12px) * var(--dcui-card-radius-scale, 1));
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, transparent);
+  box-shadow: inset 0 0 0 1px var(--dcui-card-stroke, var(--dcui-stroke-bold, transparent));
 }

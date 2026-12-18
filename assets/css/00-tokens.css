@@ -32,6 +32,7 @@
   --dcui-card-gap: 8px;
   --dcui-card-tint: 5%;
   --dcui-card-radius-scale: 1;
+  --dcui-card-stroke: var(--dcui-stroke-bold, rgb(0 0 0 / 16%));
 
   --dcui-radius-sm: 6px;
   --dcui-radius-md: 10px;

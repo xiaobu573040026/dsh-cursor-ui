@@ -237,6 +237,7 @@ const tiers = {
   'data-dcui-card-gap': ['tight', 'loose'], // 9.2.0 卡片层次
   'data-dcui-card-tint': ['soft', 'strong'],
   'data-dcui-card-radius': ['sm', 'lg'],
+  'data-dcui-card-stroke': ['soft', 'strong'],
 };
 const missingTiers = [];
 for (const [attr, values] of Object.entries(tiers)) {

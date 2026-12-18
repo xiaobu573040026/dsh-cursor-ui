@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 9.8.0 — 2026-12-19
+
+### Added · 卡片描边强度（cardStroke）
+
+「卡片层次」第四项：卡片内外框的描边浓淡。
+
+- 新键 `cardStroke`（normal / soft / strong）→ 属性 `data-dcui-card-stroke`；档位规则 `--dcui-card-stroke`：soft=`--dcui-stroke`（border-l1），strong=`color-mix(fg 30%, transparent)`，normal 不写属性回落默认 `--dcui-stroke-bold`（与原来一致）。
+- 引用点（8 处 `box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, …)`）：60-content 8.1.2 四条外层、skin-base response、skin-base `[data-disclosure-header]` 内层、98 正文内层 + context 外层 → 改为 `var(--dcui-card-stroke, var(--dcui-stroke-bold, …))`。
+- 00-tokens 定义 `--dcui-card-stroke: var(--dcui-stroke-bold, rgb(0 0 0 / 16%))`（带 fallback，过 verify-spec 的「嵌套 var 必须带 fallback」）；DESIGN-SYSTEM.md 重生成（151 tokens）。
+- 00-constants 合并 merge 的两行语句、02-storage 合并 writeLocal 三行为一行，腾出 250 行预算后再加新键；22-advanced 用单行 compact Seg 加控件（247 行）。
+- verify-perf 预算 342→344（+2 档位规则）；verify-settings tiers 加 `data-dcui-card-stroke: ['soft','strong']`；KEY_LABELS 加「卡片描边强度」。
+- 门禁：verify-all 587/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.7.3`。
 ## 9.7.3 — 2026-12-19
 
 ### Removed · 死符号清理（全仓符号引用扫描）

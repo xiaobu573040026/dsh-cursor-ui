@@ -153,7 +153,7 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 
 ## 附录 A · token 全量表（由 assets/css 分层解析生成）
 
-> 本表由脚本直接读取 CSS 生成，不是手抄。共 150 个 token。
+> 本表由脚本直接读取 CSS 生成，不是手抄。共 151 个 token。
 
 ### 间距 (space)（6）
 
@@ -170,195 +170,196 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-radius-sm | 6px | 36 |
-| --dcui-radius-md | 10px | 37 |
-| --dcui-radius-lg | 14px | 38 |
-| --dcui-radius-panel | 12px | 39 |
-| --dcui-radius-pill | 999px | 40 |
-| --dcui-radius-panel | 8px | 1282 |
-| --dcui-radius-sm | 4px | 1283 |
-| --dcui-radius-panel | 8px | 1304 |
-| --dcui-radius-sm | 6px | 1305 |
-| --dcui-radius-panel | 12px | 1326 |
-| --dcui-radius-sm | 8px | 1327 |
-| --dcui-radius-panel | 16px | 1348 |
-| --dcui-radius-sm | 12px | 1349 |
+| --dcui-radius-sm | 6px | 37 |
+| --dcui-radius-md | 10px | 38 |
+| --dcui-radius-lg | 14px | 39 |
+| --dcui-radius-panel | 12px | 40 |
+| --dcui-radius-pill | 999px | 41 |
+| --dcui-radius-panel | 8px | 1283 |
+| --dcui-radius-sm | 4px | 1284 |
+| --dcui-radius-panel | 8px | 1305 |
+| --dcui-radius-sm | 6px | 1306 |
+| --dcui-radius-panel | 12px | 1327 |
+| --dcui-radius-sm | 8px | 1328 |
+| --dcui-radius-panel | 16px | 1349 |
+| --dcui-radius-sm | 12px | 1350 |
 
 ### 字号 (font)（5）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-font-2xs | 10px | 42 |
-| --dcui-font-xs | 11px | 43 |
-| --dcui-font-sm | 12px | 44 |
-| --dcui-font-md | 13px | 45 |
-| --dcui-font-lg | 16px | 46 |
+| --dcui-font-2xs | 10px | 43 |
+| --dcui-font-xs | 11px | 44 |
+| --dcui-font-sm | 12px | 45 |
+| --dcui-font-md | 13px | 46 |
+| --dcui-font-lg | 16px | 47 |
 
 ### 行高 (leading)（7）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-leading-tight | 1.35 | 48 |
-| --dcui-leading-normal | 1.6 | 49 |
-| --dcui-leading-normal | 1.5 | 1286 |
-| --dcui-leading-normal | 1.6 | 1308 |
-| --dcui-leading-normal | 1.7 | 1330 |
-| --dcui-leading-normal | 1.55 | 1352 |
-| --dcui-leading-normal | 1.6 | 2466 |
+| --dcui-leading-tight | 1.35 | 49 |
+| --dcui-leading-normal | 1.6 | 50 |
+| --dcui-leading-normal | 1.5 | 1287 |
+| --dcui-leading-normal | 1.6 | 1309 |
+| --dcui-leading-normal | 1.7 | 1331 |
+| --dcui-leading-normal | 1.55 | 1353 |
+| --dcui-leading-normal | 1.6 | 2467 |
 
 ### 动效 (motion)（20）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-dur-fast | 90ms | 54 |
-| --dcui-dur-normal | 140ms | 55 |
-| --dcui-dur-slow | 200ms | 56 |
-| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 57 |
-| --dcui-dur-fast | 90ms | 1295 |
-| --dcui-dur-normal | 140ms | 1296 |
-| --dcui-dur-slow | 200ms | 1297 |
-| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 1298 |
-| --dcui-dur-fast | 90ms | 1317 |
-| --dcui-dur-normal | 140ms | 1318 |
-| --dcui-dur-slow | 200ms | 1319 |
-| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 1320 |
-| --dcui-dur-fast | 120ms | 1339 |
-| --dcui-dur-normal | 200ms | 1340 |
-| --dcui-dur-slow | 450ms | 1341 |
-| --dcui-ease | cubic-bezier(0.165, 0.84, 0.44, 1) | 1342 |
-| --dcui-dur-fast | 100ms | 1361 |
-| --dcui-dur-normal | 150ms | 1362 |
-| --dcui-dur-slow | 200ms | 1363 |
-| --dcui-ease | cubic-bezier(0.4, 0, 0.2, 1) | 1364 |
+| --dcui-dur-fast | 90ms | 55 |
+| --dcui-dur-normal | 140ms | 56 |
+| --dcui-dur-slow | 200ms | 57 |
+| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 58 |
+| --dcui-dur-fast | 90ms | 1296 |
+| --dcui-dur-normal | 140ms | 1297 |
+| --dcui-dur-slow | 200ms | 1298 |
+| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 1299 |
+| --dcui-dur-fast | 90ms | 1318 |
+| --dcui-dur-normal | 140ms | 1319 |
+| --dcui-dur-slow | 200ms | 1320 |
+| --dcui-ease | cubic-bezier(0.2, 0.8, 0.2, 1) | 1321 |
+| --dcui-dur-fast | 120ms | 1340 |
+| --dcui-dur-normal | 200ms | 1341 |
+| --dcui-dur-slow | 450ms | 1342 |
+| --dcui-ease | cubic-bezier(0.165, 0.84, 0.44, 1) | 1343 |
+| --dcui-dur-fast | 100ms | 1362 |
+| --dcui-dur-normal | 150ms | 1363 |
+| --dcui-dur-slow | 200ms | 1364 |
+| --dcui-ease | cubic-bezier(0.4, 0, 0.2, 1) | 1365 |
 
 ### 尺寸 (metric)（9）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-control-h | 28px | 59 |
-| --dcui-icon | 16px | 64 |
-| --dcui-dot | 6px | 65 |
-| --dcui-lane-max | 780px | 66 |
-| --dcui-lane-max | 860px | 1288 |
-| --dcui-lane-max | 820px | 1310 |
-| --dcui-lane-max | 720px | 1332 |
-| --dcui-lane-max | 800px | 1354 |
-| --dcui-lane-max | 780px | 2465 |
+| --dcui-control-h | 28px | 60 |
+| --dcui-icon | 16px | 65 |
+| --dcui-dot | 6px | 66 |
+| --dcui-lane-max | 780px | 67 |
+| --dcui-lane-max | 860px | 1289 |
+| --dcui-lane-max | 820px | 1311 |
+| --dcui-lane-max | 720px | 1333 |
+| --dcui-lane-max | 800px | 1355 |
+| --dcui-lane-max | 780px | 2466 |
 
 ### 色彩 (color)（25）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-fg | var(--dsw-alias-label-primary, rgb(28 28 28)) | 78 |
-| --dcui-fg-muted | var(--dsw-alias-label-secondary, rgb(90 96 104)) | 79 |
-| --dcui-fg-faint | var(--dsw-alias-label-tertiary, rgb(130 136 144)) | 80 |
-| --dcui-accent | var(--dsw-alias-link, var(--dsw-static-blue-500, rgb(59, 130, 246))) | 90 |
-| --dcui-surface | var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-base)) | 91 |
-| --dcui-surface-sunken | var(--dsw-alias-bg-layer-1, transparent) | 92 |
-| --dcui-surface-raised | var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2)) | 93 |
-| --dcui-stroke | var(--dsw-alias-border-l1, rgb(0 0 0 / 4%)) | 94 |
-| --dcui-stroke-strong | var(--dsw-alias-border-l2, rgb(0 0 0 / 10%)) | 95 |
-| --dcui-stroke-bold | var(--dsw-alias-border-l4, rgb(0 0 0 / 16%)) | 99 |
-| --dcui-hover | var(--dsw-alias-interactive-bg-hover, rgb(0 0 0 / 5%)) | 100 |
-| --dcui-on-accent | var(--dsw-alias-label-on-color, #fff) | 101 |
-| --dcui-accent | rgb(55, 148, 255) | 210 |
-| --dcui-accent | rgb(16, 163, 127) | 279 |
-| --dcui-accent | rgb(217, 119, 87) | 348 |
-| --dcui-accent | rgb(66, 133, 244) | 417 |
-| --dcui-fg | var(--dsw-static-neutral-800, var(--dsw-alias-label-primary)) | 434 |
-| --dcui-fg-muted | var(--dsw-static-neutral-600, var(--dsw-alias-label-secondary)) | 435 |
-| --dcui-fg-faint | var(--dsw-static-neutral-500, var(--dsw-alias-label-tertiary)) | 436 |
-| --dcui-fg | var(--dsw-static-neutral-200, var(--dsw-alias-label-primary)) | 442 |
-| --dcui-fg-muted | var(--dsw-static-neutral-300, var(--dsw-alias-label-secondary)) | 443 |
-| --dcui-fg-faint | var(--dsw-static-neutral-400, var(--dsw-alias-label-tertiary)) | 444 |
-| --dcui-fg | rgb(10, 12, 16) | 2102 |
-| --dcui-fg-muted | rgb(52, 58, 66) | 2103 |
-| --dcui-fg-faint | rgb(96, 102, 110) | 2104 |
+| --dcui-fg | var(--dsw-alias-label-primary, rgb(28 28 28)) | 79 |
+| --dcui-fg-muted | var(--dsw-alias-label-secondary, rgb(90 96 104)) | 80 |
+| --dcui-fg-faint | var(--dsw-alias-label-tertiary, rgb(130 136 144)) | 81 |
+| --dcui-accent | var(--dsw-alias-link, var(--dsw-static-blue-500, rgb(59, 130, 246))) | 91 |
+| --dcui-surface | var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-base)) | 92 |
+| --dcui-surface-sunken | var(--dsw-alias-bg-layer-1, transparent) | 93 |
+| --dcui-surface-raised | var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2)) | 94 |
+| --dcui-stroke | var(--dsw-alias-border-l1, rgb(0 0 0 / 4%)) | 95 |
+| --dcui-stroke-strong | var(--dsw-alias-border-l2, rgb(0 0 0 / 10%)) | 96 |
+| --dcui-stroke-bold | var(--dsw-alias-border-l4, rgb(0 0 0 / 16%)) | 100 |
+| --dcui-hover | var(--dsw-alias-interactive-bg-hover, rgb(0 0 0 / 5%)) | 101 |
+| --dcui-on-accent | var(--dsw-alias-label-on-color, #fff) | 102 |
+| --dcui-accent | rgb(55, 148, 255) | 211 |
+| --dcui-accent | rgb(16, 163, 127) | 280 |
+| --dcui-accent | rgb(217, 119, 87) | 349 |
+| --dcui-accent | rgb(66, 133, 244) | 418 |
+| --dcui-fg | var(--dsw-static-neutral-800, var(--dsw-alias-label-primary)) | 435 |
+| --dcui-fg-muted | var(--dsw-static-neutral-600, var(--dsw-alias-label-secondary)) | 436 |
+| --dcui-fg-faint | var(--dsw-static-neutral-500, var(--dsw-alias-label-tertiary)) | 437 |
+| --dcui-fg | var(--dsw-static-neutral-200, var(--dsw-alias-label-primary)) | 443 |
+| --dcui-fg-muted | var(--dsw-static-neutral-300, var(--dsw-alias-label-secondary)) | 444 |
+| --dcui-fg-faint | var(--dsw-static-neutral-400, var(--dsw-alias-label-tertiary)) | 445 |
+| --dcui-fg | rgb(10, 12, 16) | 2103 |
+| --dcui-fg-muted | rgb(52, 58, 66) | 2104 |
+| --dcui-fg-faint | rgb(96, 102, 110) | 2105 |
 
 ### 状态 (state)（5）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-state-idle | var(--dsw-alias-label-tertiary, rgb(130 136 144)) | 103 |
-| --dcui-state-busy | var(--dsw-alias-state-business-primary, rgb(47 111 235)) | 104 |
-| --dcui-state-done | var(--dsw-alias-state-success-primary, rgb(46 160 67)) | 105 |
-| --dcui-state-warn | var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warn-label)) | 106 |
-| --dcui-state-error | var(--dsw-alias-state-error-primary, rgb(248 81 73)) | 107 |
+| --dcui-state-idle | var(--dsw-alias-label-tertiary, rgb(130 136 144)) | 104 |
+| --dcui-state-busy | var(--dsw-alias-state-business-primary, rgb(47 111 235)) | 105 |
+| --dcui-state-done | var(--dsw-alias-state-success-primary, rgb(46 160 67)) | 106 |
+| --dcui-state-warn | var(--dsw-alias-state-warn-primary, var(--dsw-alias-state-warn-label)) | 107 |
+| --dcui-state-error | var(--dsw-alias-state-error-primary, rgb(248 81 73)) | 108 |
 
 ### 阴影 (shadow)（2）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-shadow-1 | var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12)) | 109 |
-| --dcui-shadow-2 | 0 14px 38px rgb(0 0 0 / 0.18) | 110 |
+| --dcui-shadow-1 | var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12)) | 110 |
+| --dcui-shadow-2 | 0 14px 38px rgb(0 0 0 / 0.18) | 111 |
 
-### 版面 (layout)（22）
+### 版面 (layout)（23）
 
 | token | 值 | 定义行 |
 |---|---|---|
 | --dcui-card-gap | 8px | 32 |
 | --dcui-card-tint | 5% | 33 |
 | --dcui-card-radius-scale | 1 | 34 |
-| --dcui-bubble-max | 85% | 112 |
-| --dcui-bubble-radius | 24px | 113 |
-| --dcui-card-radius | 10px | 114 |
-| --dcui-bubble-tail | 0px | 120 |
-| --dcui-bubble-radius | 8px | 1284 |
-| --dcui-bubble-tail | 0px | 1291 |
-| --dcui-bubble-max | min(640px, 85%) | 1292 |
-| --dcui-bubble-radius | 8px | 1306 |
-| --dcui-bubble-tail | 0px | 1313 |
-| --dcui-bubble-max | 85% | 1314 |
-| --dcui-bubble-radius | 16px | 1328 |
-| --dcui-bubble-tail | 0px | 1335 |
-| --dcui-bubble-max | 85% | 1336 |
-| --dcui-bubble-radius | 20px | 1350 |
-| --dcui-bubble-tail | 4px | 1357 |
-| --dcui-bubble-max | 80% | 1358 |
-| --dcui-bubble-radius | 20px | 2462 |
-| --dcui-card-radius | 10px | 2463 |
-| --dcui-bubble-max | 85% | 2464 |
+| --dcui-card-stroke | var(--dcui-stroke-bold, rgb(0 0 0 / 16%)) | 35 |
+| --dcui-bubble-max | 85% | 113 |
+| --dcui-bubble-radius | 24px | 114 |
+| --dcui-card-radius | 10px | 115 |
+| --dcui-bubble-tail | 0px | 121 |
+| --dcui-bubble-radius | 8px | 1285 |
+| --dcui-bubble-tail | 0px | 1292 |
+| --dcui-bubble-max | min(640px, 85%) | 1293 |
+| --dcui-bubble-radius | 8px | 1307 |
+| --dcui-bubble-tail | 0px | 1314 |
+| --dcui-bubble-max | 85% | 1315 |
+| --dcui-bubble-radius | 16px | 1329 |
+| --dcui-bubble-tail | 0px | 1336 |
+| --dcui-bubble-max | 85% | 1337 |
+| --dcui-bubble-radius | 20px | 1351 |
+| --dcui-bubble-tail | 4px | 1358 |
+| --dcui-bubble-max | 80% | 1359 |
+| --dcui-bubble-radius | 20px | 2463 |
+| --dcui-card-radius | 10px | 2464 |
+| --dcui-bubble-max | 85% | 2465 |
 
 ### 其他（36）
 
 | token | 值 | 定义行 |
 |---|---|---|
-| --dcui-body-fs | 16px | 52 |
-| --dcui-dock-top | 32px | 63 |
-| --dcui-code-fs | 13px | 67 |
-| --dcui-body-size | 15px | 75 |
-| --dcui-leading | 1.6 | 76 |
-| --dcui-composer-radius | 14px | 119 |
-| --dcui-code-radius | 10px | 121 |
-| --dcui-shimmer-dur | 2s | 122 |
-| --dcui-body-fs | 14px | 1285 |
-| --dcui-code-fs | 12px | 1287 |
-| --dcui-msg-gap | 14px | 1289 |
-| --dcui-composer-radius | 20px | 1290 |
-| --dcui-code-radius | 4px | 1293 |
-| --dcui-shimmer-dur | 2s | 1294 |
-| --dcui-body-fs | 15px | 1307 |
-| --dcui-code-fs | 13px | 1309 |
-| --dcui-msg-gap | 16px | 1311 |
-| --dcui-composer-radius | 0px | 1312 |
-| --dcui-code-radius | 0px | 1315 |
-| --dcui-shimmer-dur | 2s | 1316 |
-| --dcui-body-fs | 16px | 1329 |
-| --dcui-code-fs | 14px | 1331 |
-| --dcui-msg-gap | 22px | 1333 |
-| --dcui-composer-radius | 14px | 1334 |
-| --dcui-code-radius | 12px | 1337 |
-| --dcui-shimmer-dur | 3s | 1338 |
-| --dcui-body-fs | 16px | 1351 |
-| --dcui-code-fs | 14px | 1353 |
-| --dcui-msg-gap | 20px | 1355 |
-| --dcui-composer-radius | 26px | 1356 |
-| --dcui-code-radius | 12px | 1359 |
-| --dcui-shimmer-dur | 1.2s | 1360 |
-| --dcui-composer-radius | 26px | 2460 |
-| --dcui-body-fs | 16px | 2467 |
-| --dcui-code-fs | 13px | 2468 |
-| --dcui-code-radius | 10px | 2469 |
+| --dcui-body-fs | 16px | 53 |
+| --dcui-dock-top | 32px | 64 |
+| --dcui-code-fs | 13px | 68 |
+| --dcui-body-size | 15px | 76 |
+| --dcui-leading | 1.6 | 77 |
+| --dcui-composer-radius | 14px | 120 |
+| --dcui-code-radius | 10px | 122 |
+| --dcui-shimmer-dur | 2s | 123 |
+| --dcui-body-fs | 14px | 1286 |
+| --dcui-code-fs | 12px | 1288 |
+| --dcui-msg-gap | 14px | 1290 |
+| --dcui-composer-radius | 20px | 1291 |
+| --dcui-code-radius | 4px | 1294 |
+| --dcui-shimmer-dur | 2s | 1295 |
+| --dcui-body-fs | 15px | 1308 |
+| --dcui-code-fs | 13px | 1310 |
+| --dcui-msg-gap | 16px | 1312 |
+| --dcui-composer-radius | 0px | 1313 |
+| --dcui-code-radius | 0px | 1316 |
+| --dcui-shimmer-dur | 2s | 1317 |
+| --dcui-body-fs | 16px | 1330 |
+| --dcui-code-fs | 14px | 1332 |
+| --dcui-msg-gap | 22px | 1334 |
+| --dcui-composer-radius | 14px | 1335 |
+| --dcui-code-radius | 12px | 1338 |
+| --dcui-shimmer-dur | 3s | 1339 |
+| --dcui-body-fs | 16px | 1352 |
+| --dcui-code-fs | 14px | 1354 |
+| --dcui-msg-gap | 20px | 1356 |
+| --dcui-composer-radius | 26px | 1357 |
+| --dcui-code-radius | 12px | 1360 |
+| --dcui-shimmer-dur | 1.2s | 1361 |
+| --dcui-composer-radius | 26px | 2461 |
+| --dcui-body-fs | 16px | 2468 |
+| --dcui-code-fs | 13px | 2469 |
+| --dcui-code-radius | 10px | 2470 |
 
 ---
 
