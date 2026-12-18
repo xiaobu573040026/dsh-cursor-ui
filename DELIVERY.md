@@ -1,4 +1,4 @@
-# 交付清单 · DSH会话样式美化小布定制 9.9.1
+# 交付清单 · DSH会话样式美化小布定制 9.9.2
 > 对象：work/dsh-cursor-ng（项目名「DSH会话样式美化小布定制」；包名/路由/localStorage 前缀仍为 dsh-cursor-ui，改动会使已装配置失效，故保留）
 > 安装位置：~/.dsh/profiles/desktop，dsh.profile.bundles 末位
 > 判定标准：截图能验收 + 离线断言全绿 + 每一项都有"做/不做"的结论
@@ -47,7 +47,7 @@ node verification/verify-structure.mjs # 13 条：模块数量、单文件行数
 node verification/verify-settings.mjs  # 13 条：设置项 值→DOM 属性→CSS 链路
 node verification/verify-themes.mjs    # 62 条：四套模板完整性与优先级
 
-预期：二十份全 PASS，共 588 条断言。
+预期：二十份全 PASS，共 589 条断言。
 
 ---
 

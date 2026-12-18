@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.9.2 — 2026-12-19
+
+### Test · verify-all 的 SUITES 清单与磁盘 verify-*.mjs 双向比对
+
+审计发现：`verify-all.mjs` 里的 `SUITES` 是手写的 20 个套件名。新增一个 `verify-xxx.mjs` 忘了登记 → 它永远不会被跑，而输出仍是 ALL PASS。
+
+- 新增检查：`readdirSync(verification)` 取出所有 `verify-*.mjs`（排除 verify-all），与 `SUITES` 双向比对：磁盘有但清单没有（missing）或清单有但磁盘没有（ghost）都 FAIL 退出。
+- 本检查自身计入断言：TOTAL 588→589；README/DELIVERY 的断言数同步改 589（verify-docs 的「README 与 DELIVERY 声明断言总数一致」断言校验）。
+- 门禁：verify-all 589/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.9.1`。
 ## 9.9.1 — 2026-12-19
 
 ### Fixed · README/DELIVERY 数字陈旧 + verify-docs 键数断言形同虚设

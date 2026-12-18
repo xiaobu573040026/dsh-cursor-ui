@@ -2,6 +2,7 @@
 // 教训：单套门禁用 new Function 求值，bundle 语法错误时 PASS=0/FAIL=0 但 exit=1，
 // 只看 PASS/FAIL 计数会误判通过。本脚本用 exit code 兜底。
 import { execFileSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +14,19 @@ const SUITES = ['verify-spec','verify-host','verify-client','verify-clock','veri
 
 let total = 0;
 let bad = [];
+
+// 9.9.2：SUITES 是手写清单 —— 新增 verify-*.mjs 忘了登记会被静默跳过。这里与磁盘双向比对。
+{
+  const onDisk = readdirSync(HERE).filter(f => /^verify-.*\.mjs$/.test(f) && f !== 'verify-all.mjs').map(f => f.replace(/\.mjs$/, '')).sort();
+  const missing = onDisk.filter(x => !SUITES.includes(x));
+  const ghost = SUITES.filter(x => !onDisk.includes(x));
+  if (missing.length || ghost.length) {
+    console.log('FAIL  verify-all SUITES 与磁盘套件不一致  missing=' + missing.join(',') + ' ghost=' + ghost.join(','));
+    process.exit(1);
+  }
+  console.log('PASS  verify-all SUITES 与磁盘一致 (' + onDisk.length + ')');
+  total += 1;
+}
 
 // 0) bundle 语法：node --check，失败直接退出
 try {
