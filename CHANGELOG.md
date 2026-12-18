@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 8.1.8 — 2026-12-18
+
+### Changed（性能：运行时/浏览卡顿）
+
+- **四个 MutationObserver 在流式输出时每帧全量扫 DOM → 统一改 120ms 节流**。
+  `03-offscreen.js`（每次全量 `document.querySelectorAll('[data-chat-anchor-key]')`）、`31-tool-status.js`（全量扫 tool-call 行 + 文本正则）、`38-think-auto.js`（全量扫 THINK_ROOT + 逐个读 data-state）、`35-busy.js`（querySelector running）原来都是 mutation → requestAnimationFrame（≤16ms），流式输出时每个 token 触发一次。改为 setTimeout(120ms) 合并 + cleanup 里 clearTimeout。视觉无感（120ms 内连续变化合并成一次）。
+- **reportGeometry 双通道重复 → 单通道 + 降频**。原来 `40-skin-watch.js` 每 5s（ticks%10）调一次，`50-entry.js` 的 `setInterval(reportGeometry, 15000)` 又调一次；reportGeometry 每次做 3 次全 document querySelectorAll。现在只由 skin-watch tick 驱动，频率 5s→15s（ticks===5 首次 2.5s 先报一次），50-entry 只留 1.5s 首报。
+- **`41-geometry.js` 的 `document.querySelectorAll('div,span,p')` → createTreeWalker + 早停**（够 12 个候选就停）。原来每次构造整页 NodeList（上万节点）。
+
+门禁：TOTAL=587 SUITES=20 BAD=0。
 ## 8.1.7 — 2026-12-18
 
 ### Fixed
