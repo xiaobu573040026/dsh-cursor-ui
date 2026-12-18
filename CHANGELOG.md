@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.9.4 — 2026-12-19
+
+### Fixed · bubbleStyle / codeStyle 的「填充」档是死档位（与 standard 视觉相同）
+
+**现象**：`气泡材质` 与 `代码块材质` 的 seg 各摆 4 档（填充 / 标准 / 描边 / 无框 | 填充 / 标准 / 描边 / 贴边），但 CSS 里只有 `outlined` / `plain`(code 的 `flat`) 的规则 —— `filled` **没有任何规则** → 选了「填充」后 rendered 与「标准」完全一致。
+
+**处理**：
+- `23-settings.js` 从两个 seg 中删掉 `{ value: 'filled', label: '填充' }`（各余 3 档：标准 / 描边 / 无框 | 标准 / 描边 / 贴边）。
+- `40-workspace.js` 预设「小布·均衡」里的 `codeStyle: 'filled', bubbleStyle: 'filled'` 同步改 `normal`。
+- 兼容：旧 localStorage 里残留 `'filled'` 的，`data-dcui-*-style="filled"` 无规则 → 仍是默认外观，不破；用户重选一次即写入新值。
+- 断言：verify-settings 新增「bubbleStyle/codeStyle 无死档位 filled」；TOTAL 593→594，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.3`。
 ## 9.9.3 — 2026-12-19
 
 ### Fixed · 卡片层次 4 个设置（cardGap/cardTint/cardRadius/cardStroke）的档位在真机全部无效

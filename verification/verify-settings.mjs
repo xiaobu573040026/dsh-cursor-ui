@@ -53,6 +53,9 @@ const quickIdx = client.indexOf('层次一键方案');
 const quickSeg = quickIdx >= 0 ? client.slice(quickIdx, quickIdx + 1500) : '';
 check('层次一键方案覆盖 4 个卡片层次键',
   ['cardGap', 'cardTint', 'cardRadius', 'cardStroke'].every(k => quickSeg.includes(k)));
+
+// 9.9.4：bubbleStyle / codeStyle 的 filled 档没有 CSS 规则（与 normal 视觉相同）→ 死档位，已删
+check('bubbleStyle/codeStyle 无死档位 filled', !/seg\('(?:bubbleStyle|codeStyle)'[^\n]*value: 'filled'/.test(client));
 check('搜索态保留 panel-tabs/nav（无 data-pane 元素显式 show）',
   searchFn.includes("classList.contains('dcui-panel-tabs')") && searchFn.includes("classList.contains('dcui-nav')"));
 
