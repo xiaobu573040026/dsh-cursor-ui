@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 9.7.0 — 2026-12-19
+
+### Added · 卡片层次一键方案
+
+「卡片层次」的三个设置（cardGap / cardTint / cardRadius）各自有 3 档；用户要对比三种层次观感得分别改 3 处。
+
+- 在「卡片层次」组加一行「层次一键方案」三个 chip，一次更新三个键：
+  - **标准** → `cardGap: normal, cardTint: normal, cardRadius: normal`
+  - **清爽** → `cardGap: tight, cardTint: soft, cardRadius: normal`
+  - **浓郁** → `cardGap: loose, cardTint: strong, cardRadius: lg`
+- 复用现有 `update()`，无新 DEFAULTS 键、无新 CSS 规则；22-advanced.js 242→246 行。
+- 门禁：verify-all 586/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.6.1`。
 ## 9.6.1 — 2026-12-19
 
 ### Fixed · 9.6.0 新增的 cardRadius 未进 KEY_LABELS
