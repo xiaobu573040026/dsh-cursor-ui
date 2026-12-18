@@ -27,7 +27,7 @@ const html = [
   css,
   '</style></head><body>',
   '<div data-chat-flow id="flow">',
-  '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp"><div id="respInner">x</div></div>',
+  '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp"><div data-slot="conversation.chat.node" style="display:contents"><div id="respInner">x</div></div></div>',
   '  <div data-chat-flow-kind="tool-call" id="tool">t</div>',
   '  <div data-variant="think" id="think">k</div>',
   '</div>',

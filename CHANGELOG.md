@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 9.0.4 — 2026-12-19
+
+### Fixed · 正文内层白框真正显示（跳过宿主 slot 包装）
+
+**根因**：真机 diag `cardGeo.respInner = [0,0,0,…, ""]` —— 9.0.3 的 `response > :first-child` 选中了宿主的 slot 包装 `<div data-slot style="display:contents">`，display:contents 不生成盒子，加框不可见。宿主源码 `scoped-slots.tsx` 的 `ANCHOR_STYLE = { display: 'contents' }` 确认。
+
+**修复**：选择器跳过包装层 → `[data-chat-flow] [data-chat-group-part="response"] > [data-slot="conversation.chat.node"] > div`，命中 AssistantMarkdown.root。
+
+**真机证据**（diag 01:34:19）：`respInner = [577,1355,778,"border-box","12px","12px",…,"xMeOpW_root"]`；外层 `resp=[569,1363,794]` → 577=569+8、1355=1363-8，内层正好缩进 8px。verify-cascade 探针同步改为带 data-slot 包装的 DOM，`response 内层白框 box-shadow 生效` 断言 PASS。
+
+### 回滚
+
+`git checkout v9.0.3`。
 ## 9.0.3 — 2026-12-19
 
 ### Fixed · 上下对齐 + 真正的双层小白框
