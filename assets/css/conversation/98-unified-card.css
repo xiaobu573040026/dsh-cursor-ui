@@ -9,7 +9,7 @@
   box-sizing: border-box;
   background: var(--dcui-surface, rgb(255 255 255));
   border-radius: var(--dcui-radius-sm, 6px);
-  box-shadow: inset 0 0 0 1px var(--dcui-stroke, rgba(0,0,0,.08));
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
   padding: var(--dcui-space-3, 12px);
 }
 
