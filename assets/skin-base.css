@@ -2630,9 +2630,10 @@ html[data-dcui-hr-soft="1"] [data-chat-flow] hr { opacity: 0.55; }
 /* 5.40.0 · 好玩设定：标题渐变 / 极光背景 / 气泡上浮 / 代码高光 / 状态呼吸 */
 html[data-dcui-heading-gradient="accent"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6) { background: linear-gradient(90deg, var(--dcui-accent), var(--dcui-fg)); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 html[data-dcui-heading-gradient="rainbow"] [data-chat-flow] :is(h1,h2,h3,h4,h5,h6) { background: linear-gradient(90deg,#ff4d6d,#f9a826,#37d67a,#4d9fff,#a56bff); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
-/* 8.1.3 · 极光对称化：左右镜像四光晕（12%/88%），动画只垂直平移（水平 50% 固定）→ 左右永远匀称 */
-@keyframes dcui-aurora { 0%,100% { background-position: 50% 0%; } 50% { background-position: 50% 100%; } }
-html[data-dcui-aurora-bg="1"] [data-chat-flow] { background-image: radial-gradient(circle at 12% 22%, color-mix(in srgb, var(--dcui-accent) 10%, transparent), transparent 42%), radial-gradient(circle at 88% 22%, color-mix(in srgb, var(--dcui-accent) 10%, transparent), transparent 42%), radial-gradient(circle at 12% 78%, color-mix(in srgb, var(--dcui-accent) 8%, transparent), transparent 42%), radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--dcui-accent) 8%, transparent), transparent 42%); background-size: 100% 160%; animation: dcui-aurora 14s ease-in-out infinite; }
+/* 8.1.4 · 极光真对称：8.1.3 用 background-size:100% 160% 把径向渐变参照拉伸，光晕畸变仍不对称。
+   改固定像素椭圆（560px 380px）+ 6%/94% 镜像位 + 四层各自垂直 ±40px 交错（水平恒 0）→ 数学上左右镜像 */
+@keyframes dcui-aurora { 0%,100% { background-position: 0 0, 0 0, 0 0, 0 0; } 50% { background-position: 0 30px, 0 30px, 0 -30px, 0 -30px; } }
+html[data-dcui-aurora-bg="1"] [data-chat-flow] { background-image: radial-gradient(560px 380px at 6% 18%, color-mix(in srgb, var(--dcui-accent) 10%, transparent), transparent 70%), radial-gradient(560px 380px at 94% 18%, color-mix(in srgb, var(--dcui-accent) 10%, transparent), transparent 70%), radial-gradient(560px 380px at 6% 82%, color-mix(in srgb, var(--dcui-accent) 8%, transparent), transparent 70%), radial-gradient(560px 380px at 94% 82%, color-mix(in srgb, var(--dcui-accent) 8%, transparent), transparent 70%); background-repeat: no-repeat; animation: dcui-aurora 14s ease-in-out infinite; }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble] { transition: transform var(--dcui-dur-slow, 200ms) var(--dcui-ease), box-shadow var(--dcui-dur-slow, 200ms) var(--dcui-ease); }
 html[data-dcui-bubble-float="1"] [data-chat-flow] [data-message-bubble]:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12) !important; }
 html[data-dcui-code-shine="1"] [data-chat-flow] pre { position: relative; overflow: hidden; }
