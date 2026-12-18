@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.3.0 — 2026-12-19
+
+### Added · 设置键的中文标签（已调整项 / 最近使用清单不再显示英文 key）
+
+审计发现：设置面板两个面向用户的清单把 `DEFAULTS` 的键名原样展示 —— 已调整项清单渲染 `h('code', null, key)`，最近使用清单渲染 `key + ' = ' + value`。用户看到 `cardGap`、`bubbleGlow`、`lane` 这类英文键名，无法一眼知道是哪个设置。
+
+- 新增 `lib/client/05-key-labels.js`：`KEY_LABELS` 映射 **218 个键全部覆盖**（195 个从 UI 行的 `h('span', null, '标签')` 自动提取，23 个模板/外观类键手补：theme=整体模板、font=字体、shadow=阴影、lane=对话宽度、userBg=用户气泡背景 等）。
+- `26-search.js` 已调整项：`h('code', { title: key }, KEY_LABELS[key] || key)`（鼠标悬停仍可看到原 key）。
+- `31-recent.js` 最近使用：显示 `中文标签 = 值`，重置按钮的 `data-label` 同步改中文；无映射时回退原 key。
+- 门禁：verify-all 585/20 BAD=0；bundle 内 KEY_LABELS 引用 4 处。
+
+### 回滚
+
+`git checkout v9.2.1`。
 ## 9.2.1 — 2026-12-19
 
 ### Changed · 9.2.0 卡片层次设置的归位与可验证性
