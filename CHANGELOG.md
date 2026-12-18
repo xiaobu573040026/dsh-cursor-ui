@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 8.3.1 — 2026-12-18
+
+### Fixed · 正文卡与上方小白框对齐（用户截图实测）
+
+用户截图测量：上文注入卡 / 思考卡外框 x=73..1086（宽 1013px），正文卡 x=73..1104（宽 1031px）——**正文卡右缘超出 18px、宽度多 18px**。根因：8.3.0 给正文卡加了 16px padding 却没设 `box-sizing:border-box`，而 flowItem 自带 `width:100% !important`，padding 在 100% 基础上往外撑。
+
+修复：`98-unified-card.css` 三种卡（正文 / 工具 / 思考 / 上下文注入）统一 `box-sizing:border-box; width:100%; padding:var(--dcui-space-3,12px); border-radius/box-shadow 完全一致`。headless Chrome 探针实测：ctx/think/resp 全部 `[0,850,850,border-box,12px,相同描边]` —— 严格对齐。
+
+### Added
+
+- `41-geometry.js` 诊断新增 `cardGeo`（ctx/think/resp/flowItem 的 left/right/width/boxSizing/padding/margin/class），重启后可从 diag.json 直接读真机几何，不必开 DevTools。
+
+门禁：`TOTAL=589 SUITES=20 BAD=0`。
 ## 8.3.0 — 2026-12-18
 
 ### Changed · 全局视觉统一 + 极光 v3 横向流光

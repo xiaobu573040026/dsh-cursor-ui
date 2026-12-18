@@ -1,19 +1,20 @@
-/* 8.3.0 · 全局统一卡片语言（正文 / 思考 / 工具 / 过程组）
- * 整个会话界面同一套卡片：白底 + 1px 描边 + 圆角 + 内边距，无断层。
- * 极光在内容下方（z-index:-1），本文件不设 z-index，不覆盖思考流/正文文字。
- * 选择器用 :is 压缩到 <=160 字符，两套主题通吃，走 token。 */
+/* 8.3.1 · 全局统一卡片语言（对齐修正）
+ * 8.3.0 的正文卡加了 16px padding 却没有 border-box，导致它在 width:100% 基础上往外撑
+ * 18px（真机量：正文卡右缘 x=1104，注入/思考卡 x=1086）。三种卡改为完全相同的盒模型：
+ * box-sizing:border-box + 同 padding + 同描边 + 同圆角，宽度严格对齐。 */
 
-/* 1) 正文框内边距：内容不再贴边框 */
-[data-chat-flow] [data-chat-group-part="response"] { padding: var(--dcui-space-4, 16px); }
-
-/* 2) 所有内容框同一张白卡：正文 / 思考 / 工具 / 过程组展示体 */
-[data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]) {
-  background: var(--dcui-surface, rgb(255 255 255));
+/* 三种卡统一盒模型：padding 计入 width，不再外撑 */
+[data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]),
+[data-context-injection-body] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--dcui-space-3, 12px);
   border-radius: var(--dcui-radius-md, 10px);
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16));
 }
+/* 正文卡内容不再贴边：padding 已在上面统一给出（12px，与注入卡同） */
 
-/* 3) 深色主题：同样描边，底色跟随 token（--dcui-surface 在深色下已切换） */
+/* 深色主题：描边跟随 token（--dcui-stroke-bold 在深色下已切换） */
 [data-ds-dark-theme] [data-chat-flow] :is([data-chat-group-part="response"],[data-chat-flow-kind="tool-call"],[data-variant="think"]) {
   box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(255,255,255,.22));
 }
