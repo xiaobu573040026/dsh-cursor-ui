@@ -345,9 +345,10 @@ button[aria-label="发送消息"]:hover{
 }
 /* 5.2.0: 思考块标题/图标、工具行、计时数字的颜色改由 conversation/85-host-content.css
    与 93-timer.css 用 data-* 钩子 + 主题 token 接管（这里原本是 #33383F / #2F6FEB 等硬编码）。 */
+/* 8.1.6 · 8.1.5 之前这里还有 box-shadow:none !important —— 它把所有 assistant-step（含 response 正文块）
+   的阴影压成 none，导致「正文卡片描边」规则永远不生效（真机实测 boxShadow=none 根因）。删掉。 */
 :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"]{
   background:transparent !important;
-  box-shadow:none !important;
 }
 /* 5.2.0: 代码块底色/圆角/字号交给 60-content 与 85-host-content 的模板 token
    （--dcui-code-radius / --dcui-code-fs / --dsw-alias-markdown-code-block），这里只留布局。 */
@@ -1036,7 +1037,6 @@ html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.
 }
 html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
   background:transparent !important;
-  box-shadow:none !important;
 }
 html:not([data-dcui-theme]) [data-ds-dark-theme] [data-chat-flow] [data-variant="think"] [class*="_row"],
 html:not([data-dcui-theme]) [data-ds-dark-theme] :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-variant="think"] [class*="_title"] {
@@ -1052,7 +1052,6 @@ html:not([data-dcui-theme]) [data-ds-dark-theme] :is([data-chat-flow], [data-slo
 }
 html:not([data-dcui-theme]) [data-ds-dark-theme] :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
   background:transparent !important;
-  box-shadow:none !important;
 }
 html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [class*="_timeStart"],
 html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [class*="_durationNumber"] {
@@ -1973,10 +1972,12 @@ html:not([data-dcui-theme])[data-dcui-motion="off"] [class^="dcui-"]::after {
 }
 
 /* 输出内容框：5.1.0 的框来自宿主哈希类 wtg9ga_root（新版宿主已无），用稳定钩子重画同一个框。 */
+/* 8.1.6 · 输出内容框：5.1.0 的框来自宿主哈希类 wtg9ga_root（新版宿主已无），用稳定钩子重画同一个框。
+   8.1.5 之前这里是 box-shadow:none !important —— 把正文块的描边压没了。改为 inset 描边（token 档位 bold）。 */
 html:not([data-dcui-theme]) :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
   background:#F9F9F9 !important;
-  border-radius:10px;
-  box-shadow:none !important;
+  border-radius:var(--dcui-radius-md, 10px);
+  box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16)) !important;
 }
 html:not([data-dcui-theme]) body[data-ds-dark-theme] :is([data-chat-flow], [data-slot="conversation.chat.flow"]) [data-chat-flow-kind="assistant-step"] {
   background:#171717 !important;

@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## 8.1.6 — 2026-12-18
+
+### Fixed
+
+- **正文消息卡描边的真根因：skin-base 里 4 条 `box-shadow:none !important` 规则直接命中 `[data-chat-flow-kind="assistant-step"]`（response 正文块的 kind 就是 assistant-step）**，把 60-content.css 的描边规则整条压成 none。其中一条还带 `background:#F9F9F9 !important`，正是真机实测 `backgroundColor=rgb(249,249,249)` 的来源——background 被这条压到 #F9F9F9、box-shadow 被压到 none，两个现象同一根因。
+  证据（真机 Console，2026-12-18 10:55）：`SKIN4>1|3`（含 stroke-bold 的 style 有 1 个 → 规则确已注入）；`TOK2>rgba(0,0,0,0.21)|1|rgba(0,0,0,0.21)|rgba(0,0,0,0.21)`（元素上 --dcui-stroke-bold / body 上 --dsw-alias-border-l4 / 8.1.5 fallback 版已注入，三者全有效）→ 注入✓ 命中✓ 值有效✓，只剩「被覆盖」→ 锁定 !important 压制。
+  修复：删掉 L348 / L1037 / L1053 三处 assistant-step 的 `box-shadow:none !important`；L1976「输出内容框」那条的 `box-shadow:none !important` 改为 `box-shadow: inset 0 0 0 1px var(--dcui-stroke-bold, rgba(0,0,0,.16)) !important`，border-radius 走 `var(--dcui-radius-md, 10px)`。
+  影响：response 正文块（60 个）从此有 1px inset 描边；!important 预算 9→6；verify-perf 规则数不变。
+
+### Corrected
+
+- **8.1.5 的「已修复」判定作废**。8.1.5 记的「像素量化 块内 174 / 描边对比度 136.6 → BORDER_VISIBLE」+ `research/evidence-8.1.5-card.png` **量的是过程组卡片（turn-process）的边框，不是 response 正文块**。8.1.5 的 token fallback 修复本身是有效改进（11 个 token 补齐 + verify-spec 第 7 条门禁保留），但**它没修好正文框**——真根因是 !important 压制，见上。
+- 8.1.5 的「诊断链」结论「排除宿主特异性压制」是错的：不是特异性，是 !important。
+
+### 诊断四步（写给下一次）
+
+注入? → 命中? → 值有效? → 被覆盖? 四步必须逐项留真机证据，跳步必错。本次前三步全部通过（SKIN4 / SKIN2 / TOK2），最后一步 `grep "box-shadow:\s*none\s*!important"` 一搜即中 4 条。
+
+### 时间线
+
+| 🕐 时间 | 事件 | 结果 / 证据 |
+|---|---|---|
+| 10:41 | SKIN4>1|3 | 规则文本在页面里 |
+| 10:45 | TOK2>rgba(0,0,0,0.21)|1|rgba(0,0,0,0.21)|rgba(0,0,0,0.21) | 元素上 token 有效、8.1.5 fallback 已注入 |
+| 10:50 | grep skin-base `box-shadow:none !important` | 4 条命中 assistant-step → 根因锁定 |
+| 10:58 | 删 3 条 + L1976 改 inset 描边 | verify-all 581/19 BAD=0 |
+
 ## 8.1.5 — 2026-12-18
 
 ### Fixed
