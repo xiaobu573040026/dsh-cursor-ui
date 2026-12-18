@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.5.0 — 2026-12-19
+
+### Added · 设置值也显示中文（已调整项 / 最近使用）
+
+9.3.x 只把键名换成了中文，值仍是英文枚举（`tight`、`normal`、`on`）。本轮把值也本地化：
+
+- `05-key-labels.js` 新增 `VALUE_LABELS`：从全仓库 UI 的 `{ value: 'x', label: 'y' }` 选项提取 **82 个值→中文**（normal=标准、tight=紧、loose=松、soft=柔和、strong=强、sans=无衬线、serif=衬线、mono=等宽、compact=紧凑、narrow=窄 …），同值取出现最多的标签。
+- 新增 `showValue(v)`：查表 → 空串显示「（空）」→ 超过 24 字符截断加 `…`（customCss 这类长文本不会撑爆行）→ 其余原样。
+- `26-search.js` 已调整项：`showValue(当前) → showValue(默认)`；`31-recent.js` 最近使用：`中文键 = showValue(值)`。
+- 门禁：verify-all 585/20 BAD=0。
+
+### 回滚
+
+`git checkout v9.4.0`。
 ## 9.4.0 — 2026-12-19
 
 ### Changed · 卡片内层留白跟随「卡片内间距」联动 + 分组说明
