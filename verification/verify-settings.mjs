@@ -311,6 +311,13 @@ const recentSrc = cli('31-recent.js');
 check('update广播键变更', setSrc.includes("'dcui:key-changed'") && setSrc.includes('Object.keys(patch)'));
 check('recent按时间队列去重', recentSrc.includes("'dcui:key-changed'") && recentSrc.includes('arr.indexOf(k) === i') && recentSrc.includes('RECENT_MAX'));
 
+// 9.9.8 审计：多开关写同一 CSS 属性必须聚合（否则后写者吞掉前一个）
+const BS3 = 'var(--dcui-bs-glow, 0 0 transparent), var(--dcui-bs-inset, 0 0 transparent), var(--dcui-bs-edge, 0 0 transparent)';
+check('bubble 三联 box-shadow 聚合（glow+inset+edge 同表达式 ×3）', css.split(BS3).length - 1 >= 3, String(css.split(BS3).length - 1));
+check('code box-shadow 聚合（shadow+glow）', css.includes('var(--dcui-cs-shadow, 0 0 transparent), var(--dcui-cs-glow, 0 0 transparent)'));
+check('img box-shadow 聚合（shadow+frame）', css.includes('var(--dcui-img-sh, 0 0 transparent), var(--dcui-img-fr, 0 0 transparent)'));
+check('selBg 覆盖 selection=accent 的白字（补 color: var(--dcui-fg)）', /data-dcui-sel-bg="1"[^{]*\{[^}]*color:\s*var\(--dcui-fg\)/.test(css));
+
 console.log('');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');

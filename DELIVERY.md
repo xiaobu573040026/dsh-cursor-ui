@@ -47,7 +47,7 @@ node verification/verify-structure.mjs # 13 条：模块数量、单文件行数
 node verification/verify-settings.mjs  # 13 条：设置项 值→DOM 属性→CSS 链路
 node verification/verify-themes.mjs    # 62 条：四套模板完整性与优先级
 
-预期：二十份全 PASS，共 597 条断言。
+预期：二十份全 PASS，共 601 条断言。
 
 ---
 
