@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 9.9.10 — 2026-12-19
+
+### Fixed · /api/diag URL 超长会被 Node maxHeaderSize(16KB) 挡掉 → 诊断静默丢失
+
+**量测**：当前 diag payload JSON 4628 字符 → `encodeURIComponent` 后 8220 字符，已接近 Node 默认 16KB 请求头上限；页面元素一多（`flow` 1220 / `slots` 900 字符）就可能越线 → `/api/diag` 请求被拒 → 诊断不再更新且无提示。
+
+**修复**：`41-geometry.js` 发送前若 JSON > 5000 字符，先丢 `flow` / `slots` 两个大字段，仍超就发 `{ v, truncated: true }`。
+
+**断言**：verify-client 加「diag URL 有长度保护」；TOTAL 613→614，README/DELIVERY 同步。
+
+### Removed
+
+- `verification/token-table.md`：0 引用、46 token 的过时表（自述由 assets/skin.css 解析生成，但该脚本早已不存在，内容与现状 token 不符）→ 删除。
+
+### 回滚
+
+`git checkout v9.9.9`。
 ## 9.9.9 — 2026-12-19
 
 ### Fixed · /api/state 超限请求：413 JSON 送不到客户端（连接被重置）

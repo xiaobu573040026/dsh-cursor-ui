@@ -153,6 +153,12 @@ check('主题分享链接', clientSrc.includes('#dcui=') && clientSrc.includes('
 check('Tab 工作区', clientSrc.includes('SettingsWorkspace') && clientSrc.includes('BUI_PRESETS') && clientSrc.includes('MAX_TABS'));
 check('预设单一选项框', clientSrc.includes('dcui-preset-pick') && clientSrc.includes('h(Select'));
 console.log('');
+// 9.9.10：/api/diag URL 超长（Node maxHeaderSize 16KB）会静默失败 → 超 5000 字符先丢 flow/slots 并截断
+{
+  const geomSrc = readFileSync(join(PKG, 'lib', 'client', '41-geometry.js'), 'utf8');
+  check('diag URL 有长度保护（超长丢 flow/slots 并截断）', geomSrc.includes('payload.length > 5000') && geomSrc.includes('truncated: true') && geomSrc.includes('encodeURIComponent(payload)'));
+}
+
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');
   for (const failure of failures) console.log('  - ' + failure);
