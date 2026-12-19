@@ -159,6 +159,12 @@ console.log('');
   check('diag URL 有长度保护（超长丢 flow/slots 并截断）', geomSrc.includes('payload.length > 5000') && geomSrc.includes('truncated: true') && geomSrc.includes('encodeURIComponent(payload)'));
 }
 
+// 9.9.13：设置面板有组合冲突提示（hideClock / hideStatus / codeHeader+codeLang / outlined+userBg）
+{
+  const conflictsSrc = readFileSync(join(PKG, 'lib', 'client', '28-conflicts.js'), 'utf8');
+  check('设置面板有组合冲突提示（4 组文案 + SettingsConflicts）', conflictsSrc.includes('隐藏计时已开') && conflictsSrc.includes('代码头部已隐藏') && conflictsSrc.includes('气泡描边 + 用户底色') && conflictsSrc.includes('function SettingsConflicts'));
+}
+
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');
   for (const failure of failures) console.log('  - ' + failure);

@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 9.9.13 — 2026-12-19
+
+### Added · 设置面板组合冲突提示（SettingsConflicts）
+
+新模块 `lib/client/28-conflicts.js`：检测 4 组「一个设置让另一个失效/被覆盖」的组合，在设置面板搜索框下方显示 ⚠ 提示。
+
+- `hideClock=on` 且 `timer` / `clockFs` / `clockFmt` / `clockLabel` / `timerFs` 非默认 → 「隐藏计时已开：计时样式 / 字号 / 格式 / 标签不生效」。
+- `hideStatus=on` 且 `status` / `statusPos` / `statusPulse` 非默认 → 「隐藏状态条已开：状态样式 / 位置 / 脉冲不生效」。
+- `codeHeader=hide` 且 `codeLang=on` → 「代码头部已隐藏：语言标签（codeLang）不生效」。
+- `bubbleStyle=outlined` 且 `userBg≠normal` → 「气泡描边 + 用户底色：底色覆盖 outlined 的透明底（描边保留）」。
+
+**验证**（node 跑 settingsConflicts）：hideClock + timer=pill → 1 条；codeHeader=hide + codeLang=on + outlined + tint → 2 条；默认 → 0 条。
+
+**接入**：23-settings.js 插入 `h(SettingsConflicts, { value })`，合并一行保持 250 行上限。**断言**：verify-client +1 → TOTAL 618→619，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.12`。
 ## 9.9.12 — 2026-12-19
 
 ### Documented · 组合优先级契约（隐式 → 显式断言）
