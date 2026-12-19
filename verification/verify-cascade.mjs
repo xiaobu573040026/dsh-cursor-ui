@@ -25,11 +25,14 @@ const css = cssFiles.map(f => readFileSync(f, 'utf8')).join('\n');
 const html = [
   '<!doctype html><html><head><meta charset="utf-8"><style>',
   css,
-  '</style></head><body>',
+  '* { transition: none !important; }</style></head><body>',
   '<div data-chat-flow id="flow">',
   '  <div data-chat-flow-kind="assistant-step" data-chat-group-part="response" id="resp"><div data-slot="conversation.chat.node" style="display:contents"><div id="respInner">x</div></div></div>',
   '  <div data-chat-flow-kind="tool-call" id="tool">t</div>',
   '  <div data-variant="think" id="think">k</div>',
+  '  <div data-chat-flow-kind="user" id="bubwrap"><div data-message-bubble id="bub">b</div></div>',
+  '  <pre id="pre">x</pre>',
+  '  <img id="im" alt="">',
   '</div>',
   '<script>',
   'const g = id => getComputedStyle(document.getElementById(id));',
@@ -44,10 +47,28 @@ const html = [
   'document.documentElement.removeAttribute("data-dcui-card-tint");',
   'document.documentElement.removeAttribute("data-dcui-card-radius");',
   'document.documentElement.removeAttribute("data-dcui-card-stroke");',
+  'document.documentElement.setAttribute("data-dcui-bubble-glow","1");',
+  'document.documentElement.setAttribute("data-dcui-bubble-inset","1");',
+  'document.documentElement.setAttribute("data-dcui-bubble-edge","1");',
+  'const bubShadow = g("bub").boxShadow;',
+  'document.documentElement.removeAttribute("data-dcui-bubble-glow");',
+  'document.documentElement.removeAttribute("data-dcui-bubble-inset");',
+  'document.documentElement.removeAttribute("data-dcui-bubble-edge");',
+  'document.documentElement.setAttribute("data-dcui-code-shadow","1");',
+  'document.documentElement.setAttribute("data-dcui-code-glow","1");',
+  'const codeShadow = g("pre").boxShadow;',
+  'document.documentElement.removeAttribute("data-dcui-code-shadow");',
+  'document.documentElement.removeAttribute("data-dcui-code-glow");',
+  'document.documentElement.setAttribute("data-dcui-img-shadow","1");',
+  'document.documentElement.setAttribute("data-dcui-img-frame","1");',
+  'const imgShadow = g("im").boxShadow;',
+  'document.documentElement.removeAttribute("data-dcui-img-shadow");',
+  'document.documentElement.removeAttribute("data-dcui-img-frame");',
   'document.body.setAttribute("data-probe", JSON.stringify({',
   '  resp: g("resp").boxShadow, respBg: g("resp").backgroundColor, respInner: g("respInner").boxShadow,',
   '  tool: g("tool").boxShadow, think: g("think").boxShadow,',
   '  varsBefore: before, varsAfter: after,',
+  '  bubShadow, codeShadow, imgShadow,',
   '}));',
   '</script></body></html>',
 ].join('\n');
@@ -93,6 +114,22 @@ if (isBorder(probe.think)) console.log('PASS  think box-shadow 生效: ' + probe
 else { console.log('FAIL  think box-shadow = ' + probe.think); process.exitCode = 1; }
 if (probe.respBg && probe.respBg !== 'rgba(0, 0, 0, 0)') console.log('PASS  正文块底色: ' + probe.respBg);
 else { console.log('FAIL  正文块底色缺失: ' + probe.respBg); process.exitCode = 1; }
+
+
+// 9.9.8 审计：多开关同属性聚合在真级联里共存（bubble 3 / code 2 / img 2）
+{
+  const b = String(probe.bubShadow || '');
+  const c = String(probe.codeShadow || '');
+  const i = String(probe.imgShadow || '');
+  const insetN = b.split('inset').length - 1;
+  const okB = insetN >= 2 && /2px/.test(b);
+  const okC = /4px/.test(c) && /14px/.test(c);
+  const okI = /10px/.test(i) && /1px/.test(i);
+  console.log((okB ? 'PASS' : 'FAIL') + '  bubble glow+inset+edge 三 shadow 共存（inset×' + insetN + '）: ' + b.slice(0, 160));
+  console.log((okC ? 'PASS' : 'FAIL') + '  code shadow+glow 两 shadow 共存: ' + c.slice(0, 160));
+  console.log((okI ? 'PASS' : 'FAIL') + '  img shadow+frame 两 shadow 共存: ' + i.slice(0, 160));
+  if (!(okB && okC && okI)) process.exitCode = 1;
+}
 
 // 9.9.3：卡片层次 4 个档位变量必须真的在 body 上生效（:root,body 的默认值会压住 html 上的覆盖）
 {
