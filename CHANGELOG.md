@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 9.9.12 — 2026-12-19
+
+### Documented · 组合优先级契约（隐式 → 显式断言）
+
+把两组「不同设置作用于同一元素/变量」的隐式优先级写成断言，锁住现状：
+
+- **codeHeader=hide 压过 codeLang**：hide 的 `display:none !important` 让 codeLang 的 banner 样式（font-weight/color）无对象 → hide 优先。
+- **userBg=tint 覆盖 bubbleStyle=outlined 的 `--dcui-msg-bg: transparent`**（同 specificity，tint 规则在后）→ 结果：tint 底 + outlined 描边共存（描边规则不受影响）。
+
+**断言**：verify-settings +3 → TOTAL 615→618，README/DELIVERY 同步。
+
+### 回滚
+
+`git checkout v9.9.11`。
 ## 9.9.11 — 2026-12-19
 
 ### Added · 设置搜索支持英文设置键名（cardGap / cardTint / clockFmt …）

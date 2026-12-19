@@ -331,6 +331,11 @@ check('quote 档位 !important 优先于 quoteBg', /data-dcui-quote="plain"[^}]*
 // 9.9.11：搜索支持英文设置键名（matchSearch 查 KEY_LABELS 反查中文标签）
 check('搜索支持英文设置键名（matchSearch 查 KEY_LABELS）', client.includes('Object.keys(KEY_LABELS)') && client.includes('k.toLowerCase() === term'));
 
+// 9.9.12：组合优先级契约（隐式变显式）
+check('codeHeader=hide 压过 codeLang（hide !important，codeLang 无 !important）', /data-dcui-code-header="hide"[^}]*!important/.test(css) && !/data-dcui-code-lang="1"[^}]*!important/.test(css));
+check('userBg=tint 覆盖 bubbleStyle 的 --dcui-msg-bg（tint 规则在后）', css.indexOf('data-dcui-user-bg="tint"') > css.indexOf('--dcui-msg-bg: transparent'));
+check('bubbleStyle=outlined 的描边不受 userBg 影响（规则体含 border）', /data-dcui-bubble-style="outlined"\]\s*\[data-chat-flow\]\s*\[data-chat-flow-kind="user"\]\s*\[data-message-bubble\]\s*\{[^}]*border/.test(css));
+
 console.log('');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');
