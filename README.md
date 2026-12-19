@@ -1,5 +1,5 @@
-# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.9.7
-![版本](https://img.shields.io/badge/version-9.9.7-blue) ![asserts](https://img.shields.io/badge/asserts-611-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-20-orange)
+# 🎨 DSH会话样式美化小布定制 · dsh-xiaobu-style 9.9.8
+![版本](https://img.shields.io/badge/version-9.9.8-blue) ![asserts](https://img.shields.io/badge/asserts-611-green) ![license](https://img.shields.io/badge/license-MIT-green) ![runtime%20deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen) ![gates](https://img.shields.io/badge/gates-20-orange)
 
 > 🎯 把 DSH 的会话界面改成你看得惯的样子 —— 四套平台设计语言 + **220 项**可调设定，改完立刻生效，不用重启。
 > 📦 纯注入插件：Host 侧分层合成 CSS 注入首帧，client 侧走宿主自己的槽位与锚点，零坐标计算、零运行时依赖。

@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## 9.9.8 — 2026-12-19
+
+### Fixed · 多开关写同一 CSS 属性时互相覆盖（7 组，全量扫描出的 11 组里修掉 4 组 + 3 组本轮）
+
+对全 CSS 的 217 条带 `data-dcui-*` 条件规则做「同 target 同属性」分组扫描 → 11 组是「不同设置写同一属性」。修掉会互相吞掉的：
+
+- **bubble 三联 box-shadow**：bubbleGlow / bubbleInset / bubbleEdge 三条 `box-shadow !important` 互相覆盖 → 改 `--dcui-bs-glow/inset/edge` 变量 + 同一条 `box-shadow` 表达式，任意组合叠加。
+- **code box-shadow**：codeShadow / codeGlow → `--dcui-cs-shadow/cs-glow` 聚合。
+- **img box-shadow**：imgShadow / imgFrame → `--dcui-img-sh/img-fr` 聚合。
+- **bubble hover transform**：bubbleFloat 的 `translateY(-3px)` 被 bubbleTilt 的 `rotate(-.4deg)` 顶掉 → `--dcui-float-y` + `--dcui-tilt-deg` 合成 `translateY() rotate()`。
+- **bubbleBorder + bubbleStyle=outlined**：`bubbleBorder` 的 `!important` 把 outlined 的 `stroke-strong` 描边压成 `stroke` → `--dcui-bubble-border-color` 由 outlined 提供强描边色。
+- **codeBorder + codeStyle=outlined**：同上 `--dcui-code-border-color`。
+- **selBg=1 + selection=accent**：selBg 的 30% accent 底配上 selection 的 `color:#fff` 白字看不清 → selBg 补 `color: var(--dcui-fg)`。
+
+### Added · 门禁（597 → 611）
+
+- verify-settings +4 条聚合断言（bubble/code/img box-shadow 聚合 + selBg 选中文字色）。
+- verify-cascade +3 条**真 Chromium** 级联断言：探针 DOM 加 `[data-message-bubble]` / `<pre>` / `<img>`，设 html 属性后读 computed `box-shadow` 验证三组聚合共存；探针 style 追加 `* { transition: none !important; }`（pre/img 有 `transition: box-shadow`，设完属性立刻读拿到的是过渡初值，会让聚合误判成 fallback）。
+- verify-settings +7 条细项优先断言（顺序类：linkWeight>link=bold、quoteInk>quote、tableHeadWeight>thead=bold、emphWeight>emph=underline；`!important` 类：placeholderTone>placeholderFade、codeBorder>codeStyle=flat、quote 档>quoteBg）。
+
+### 说明
+
+实时计时显示消失不是代码 bug：用户配置 `.state/skin.json` 的 `hideClock=on` + `hideStatus=on` 同时隐藏 `.dcui-block-clock` 与 `[data-chat-running]`，且与 `timer=pill` / `clockFs=lg` / `clockFmt=zh` / `status=dot` 直接矛盾 → 已通过 `POST /dsh-cursor-ui/api/state` 改回 `off`。
+
+### 回滚
+
+`git checkout v9.9.7`。
 ## 9.9.7 — 2026-12-19
 
 ### Fixed · 热替换在 /api/skin 拉取失败一次之后永久停摆（rev 提前推进）
