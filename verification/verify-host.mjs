@@ -156,6 +156,30 @@ check('白名单覆盖全部设置键', missing.length === 0 && defKeys.length >
   check('白名单无重复项', dup.length === 0, '重复=' + dup.join(','));
 }
 
+// 9.9.9：readBody 超限不 destroy socket —— 413 JSON 必须能送到客户端（真 Node http 往返）
+{
+  const { createServer } = await import('node:http');
+  const { readBody, sendJson } = await import('../lib/host/http.js');
+  const srv = createServer((req, res) => {
+    readBody(req, 1024).then(raw => {
+      if (raw === null) sendJson(res, 413, { ok: false, error: 'payload too large' });
+      else sendJson(res, 200, { ok: true, size: raw.length });
+    });
+  });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+  const port = srv.address().port;
+  let big = null, small = null;
+  try {
+    const r = await fetch('http://127.0.0.1:' + port + '/', { method: 'POST', body: 'x'.repeat(4096) });
+    big = { status: r.status, text: await r.text() };
+    const r2 = await fetch('http://127.0.0.1:' + port + '/', { method: 'POST', body: 'hello' });
+    small = { status: r2.status, text: await r2.text() };
+  } catch (e) { big = { status: 0, text: String(e) }; }
+  srv.close();
+  check('readBody 超限：客户端能收到 413 JSON（不是连接重置）', !!big && big.status === 413 && big.text.includes('payload too large'), big ? big.status + ' ' + String(big.text).slice(0, 60) : 'null');
+  check('readBody 未超限：正常 200 且 body 长度对', !!small && small.status === 200 && small.text.includes('"size":5'), small ? small.status + ' ' + String(small.text).slice(0, 60) : 'null');
+}
+
 console.log('');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');

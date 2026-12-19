@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.9.9 — 2026-12-19
+
+### Fixed · /api/state 超限请求：413 JSON 送不到客户端（连接被重置）
+
+**根因**：`lib/host/http.js` 的 `readBody()` 在 `size > limit` 时立即 `finish(null)` 并 `req.destroy()`。destroy 销毁底层 socket → handler 里的 `sendJson(res, 413, ...)` 写不回去 → 客户端只看到 `TypeError: fetch failed`（连接重置），拿不到 413 JSON。
+
+**修复**：超限后不再 destroy —— 标记 `over`、丢弃后续 chunk，等请求 `end` 再 `resolve(null)`；handler 照常 `sendJson(res, 413)`，连接保持可写。
+
+**断言（verify-host，真 Node http 往返）**：4096B body 对 1024 limit → 413 + `payload too large`；5B → 200 + `size:5`。TOTAL 611→613，README/DELIVERY 同步。
+
+**反证**：旧实现（destroy）下 fetch 抛 `TypeError: fetch failed`（实测）。
+
+### 回滚
+
+`git checkout v9.9.8`。
 ## 9.9.8 — 2026-12-19
 
 ### Fixed · 多开关写同一 CSS 属性时互相覆盖（7 组，全量扫描出的 11 组里修掉 4 组 + 3 组本轮）
