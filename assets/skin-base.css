@@ -2573,7 +2573,7 @@ html:not([data-dcui-theme]) .dcui-search-empty { display: none; padding: 6px 2px
 /* 5.33.0 · 排版补充：分隔线颜色 / 图片阴影 / 单元格垂直对齐 / 段落缩进 / 有序列表编号 */
 html[data-dcui-hr-color="accent"] [data-chat-flow] hr { border-color: var(--dcui-accent) !important; }
 html[data-dcui-hr-color="muted"] [data-chat-flow] hr { border-color: var(--dcui-stroke) !important; }
-html[data-dcui-img-shadow="1"] [data-chat-flow] img { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); }
+html[data-dcui-img-shadow="1"] [data-chat-flow] img { --dcui-img-sh: 0 2px 10px rgba(0, 0, 0, 0.14); box-shadow: var(--dcui-img-sh, 0 0 transparent), var(--dcui-img-fr, 0 0 transparent); }
 html[data-dcui-cell-valign="top"] [data-chat-flow] :is(th, td) { vertical-align: top !important; }
 html[data-dcui-cell-valign="middle"] [data-chat-flow] :is(th, td) { vertical-align: middle !important; }
 html[data-dcui-para-indent="1"] [data-chat-flow] p { text-indent: 2em; }
@@ -2678,7 +2678,7 @@ html[data-dcui-table-stripe="1"] [data-chat-flow] tbody tr:nth-child(odd) { back
 html[data-dcui-code-lang="1"] [data-code-block-banner] { font-weight: 600; color: var(--dcui-accent); }
 html[data-dcui-quote-bg="1"] [data-chat-flow] blockquote { background: color-mix(in srgb, var(--dcui-accent) 7%, transparent); }
 html[data-dcui-link-italic="1"] [data-chat-flow] a { font-style: italic; }
-html[data-dcui-img-frame="1"] [data-chat-flow] img { border: 4px solid var(--dcui-surface); box-shadow: 0 0 0 1px var(--dcui-stroke); }
+html[data-dcui-img-frame="1"] [data-chat-flow] img { border: 4px solid var(--dcui-surface); --dcui-img-fr: 0 0 0 1px var(--dcui-stroke); box-shadow: var(--dcui-img-sh, 0 0 transparent), var(--dcui-img-fr, 0 0 transparent); }
 html[data-dcui-bubble-edge="1"] [data-message-bubble] { --dcui-bs-edge: inset 0 1px 0 color-mix(in srgb, #fff 30%, transparent); box-shadow: var(--dcui-bs-glow, 0 0 transparent), var(--dcui-bs-inset, 0 0 transparent), var(--dcui-bs-edge, 0 0 transparent) !important; }
 
 /* 5.49.0 · 视觉维度 4 */
@@ -2701,7 +2701,7 @@ html[data-dcui-clock-fs="sm"] [data-clock] { font-size: .85em !important; }
 html[data-dcui-clock-fs="lg"] [data-clock] { font-size: 1.15em !important; }
 html[data-dcui-status-pos="top"] [data-dcui-tool-status] { align-self: flex-start; }
 html[data-dcui-status-pos="inline"] [data-dcui-tool-status] { display: inline-flex; }
-html[data-dcui-sel-bg="1"] [data-chat-flow] ::selection { background: color-mix(in srgb, var(--dcui-accent) 30%, transparent) !important; }
+html[data-dcui-sel-bg="1"] [data-chat-flow] ::selection { background: color-mix(in srgb, var(--dcui-accent) 30%, transparent) !important; color: var(--dcui-fg); }
 html[data-dcui-focus-ring="1"] :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--dcui-accent); outline-offset: 2px; }
 
 /* 5.56.0 · 真实 DOM 钩子：kbd / details / error */
