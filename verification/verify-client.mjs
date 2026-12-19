@@ -162,7 +162,7 @@ console.log('');
 // 9.9.13：设置面板有组合冲突提示（hideClock / hideStatus / codeHeader+codeLang / outlined+userBg）
 {
   const conflictsSrc = readFileSync(join(PKG, 'lib', 'client', '28-conflicts.js'), 'utf8');
-  check('设置面板有组合冲突提示（4 组文案 + SettingsConflicts）', conflictsSrc.includes('隐藏计时已开') && conflictsSrc.includes('代码头部已隐藏') && conflictsSrc.includes('气泡描边 + 用户底色') && conflictsSrc.includes('function SettingsConflicts'));
+  check('设置面板有组合冲突提示（6 组文案 + SettingsConflicts）', conflictsSrc.includes('隐藏计时已开') && conflictsSrc.includes('代码头部已隐藏') && conflictsSrc.includes('气泡描边 + 用户底色') && conflictsSrc.includes('隐藏思考块已开') && conflictsSrc.includes('隐藏工具块已开') && conflictsSrc.includes('function SettingsConflicts'));
 }
 
 if (failures.length) {

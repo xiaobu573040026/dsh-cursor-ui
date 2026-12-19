@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 9.9.14 — 2026-12-19
+
+### Added · 组合冲突提示扩到 6 组（补 hideThink / hideTool）
+
+- `hideThink=on` 且 `thinkAuto≠on` / `thinkAutoFold≠on` / `summaryTint≠off` → 「隐藏思考块已开：思考自动展开 / 折叠 / 摘要染色不生效」。
+- `hideTool=on` 且 `toolTint≠off` → 「隐藏工具块已开：工具块染色不生效」。
+- 判定口径与已有 4 组一致：只在「被覆盖的设置处于非默认值」时提示（默认值不提示）。
+
+**依据**：全 CSS 扫描作用于 `[data-variant="think"]` 的设置属性 = theme, hide-think, think-auto, think-auto-fold, summary-tint, fx, motion, status；作用于 `[data-chat-flow-kind="tool-call"]` 的 = tool-status, theme, density, hide-tool, tool-tint。
+
+**验证**：node 跑 settingsConflicts —— hideThink + thinkAuto=off → 1 条；hideTool + toolTint=on → 1 条；hideThink/hideTool + 全默认 → 0 条。verify-client 断言更新为 6 组文案，TOTAL 619 不变。
+
+### 回滚
+
+`git checkout v9.9.13`。
 ## 9.9.13 — 2026-12-19
 
 ### Added · 设置面板组合冲突提示（SettingsConflicts）
