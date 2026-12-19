@@ -16,6 +16,7 @@
  *   flat     无圆角无边框，贴边排版（终端风）
  * ------------------------------------------------------------------------- */
 html[data-dcui-code-style="outlined"] [data-chat-flow] pre {
+  --dcui-code-border-color: var(--dcui-stroke-strong);
   background: transparent;
   border: 1px solid var(--dcui-stroke-strong);
 }
@@ -39,6 +40,7 @@ html[data-dcui-code-style="flat"] [data-chat-flow] pre {
    背景带 !important，直接写 background 压不过它，走变量才能生效。 */
 html[data-dcui-bubble-style="outlined"] { --dcui-msg-bg: transparent; }
 html[data-dcui-bubble-style="outlined"] [data-chat-flow] [data-chat-flow-kind="user"] [data-message-bubble] {
+  --dcui-bubble-border-color: var(--dcui-stroke-strong);
   border: 1px solid var(--dcui-stroke-strong);
 }
 html[data-dcui-bubble-style="plain"] { --dcui-msg-bg: transparent; }

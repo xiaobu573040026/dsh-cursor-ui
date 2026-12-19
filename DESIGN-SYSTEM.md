@@ -153,7 +153,7 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 
 ## 附录 A · token 全量表（由 assets/css 分层解析生成）
 
-> 本表由脚本直接读取 CSS 生成，不是手抄。共 147 个 token。
+> 本表由脚本直接读取 CSS 生成，不是手抄。共 149 个 token。
 
 ### 间距 (space)（5）
 
@@ -201,7 +201,7 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 | --dcui-leading-normal | 1.6 | 1305 |
 | --dcui-leading-normal | 1.7 | 1327 |
 | --dcui-leading-normal | 1.55 | 1349 |
-| --dcui-leading-normal | 1.6 | 2463 |
+| --dcui-leading-normal | 1.6 | 2465 |
 
 ### 动效 (motion)（20）
 
@@ -240,7 +240,7 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 | --dcui-lane-max | 820px | 1307 |
 | --dcui-lane-max | 720px | 1329 |
 | --dcui-lane-max | 800px | 1351 |
-| --dcui-lane-max | 780px | 2462 |
+| --dcui-lane-max | 780px | 2464 |
 
 ### 色彩 (color)（25）
 
@@ -268,9 +268,9 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 | --dcui-fg | var(--dsw-static-neutral-200, var(--dsw-alias-label-primary)) | 439 |
 | --dcui-fg-muted | var(--dsw-static-neutral-300, var(--dsw-alias-label-secondary)) | 440 |
 | --dcui-fg-faint | var(--dsw-static-neutral-400, var(--dsw-alias-label-tertiary)) | 441 |
-| --dcui-fg | rgb(10, 12, 16) | 2099 |
-| --dcui-fg-muted | rgb(52, 58, 66) | 2100 |
-| --dcui-fg-faint | rgb(96, 102, 110) | 2101 |
+| --dcui-fg | rgb(10, 12, 16) | 2101 |
+| --dcui-fg-muted | rgb(52, 58, 66) | 2102 |
+| --dcui-fg-faint | rgb(96, 102, 110) | 2103 |
 
 ### 状态 (state)（5）
 
@@ -288,7 +288,7 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 |---|---|---|
 | --dcui-shadow-1 | var(--dsw-elevation-panel, 0 8px 24px rgb(0 0 0 / 0.12)) | 107 |
 
-### 版面 (layout)（23）
+### 版面 (layout)（24）
 
 | token | 值 | 定义行 |
 |---|---|---|
@@ -312,11 +312,12 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 | --dcui-bubble-radius | 20px | 1347 |
 | --dcui-bubble-tail | 4px | 1354 |
 | --dcui-bubble-max | 80% | 1355 |
-| --dcui-bubble-radius | 20px | 2459 |
-| --dcui-card-radius | 10px | 2460 |
-| --dcui-bubble-max | 85% | 2461 |
+| --dcui-bubble-border-color | var(--dcui-stroke-strong) | 2023 |
+| --dcui-bubble-radius | 20px | 2461 |
+| --dcui-card-radius | 10px | 2462 |
+| --dcui-bubble-max | 85% | 2463 |
 
-### 其他（36）
+### 其他（37）
 
 | token | 值 | 定义行 |
 |---|---|---|
@@ -352,10 +353,11 @@ portal + fixed，自动选向（上不够高就向下），视口钳制，max-he
 | --dcui-composer-radius | 26px | 1353 |
 | --dcui-code-radius | 12px | 1356 |
 | --dcui-shimmer-dur | 1.2s | 1357 |
-| --dcui-composer-radius | 26px | 2457 |
-| --dcui-body-fs | 16px | 2464 |
-| --dcui-code-fs | 13px | 2465 |
-| --dcui-code-radius | 10px | 2466 |
+| --dcui-code-border-color | var(--dcui-stroke-strong) | 1999 |
+| --dcui-composer-radius | 26px | 2459 |
+| --dcui-body-fs | 16px | 2466 |
+| --dcui-code-fs | 13px | 2467 |
+| --dcui-code-radius | 10px | 2468 |
 
 ---
 
