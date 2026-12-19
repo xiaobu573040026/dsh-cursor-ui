@@ -318,6 +318,16 @@ check('code box-shadow 聚合（shadow+glow）', css.includes('var(--dcui-cs-sha
 check('img box-shadow 聚合（shadow+frame）', css.includes('var(--dcui-img-sh, 0 0 transparent), var(--dcui-img-fr, 0 0 transparent)'));
 check('selBg 覆盖 selection=accent 的白字（补 color: var(--dcui-fg)）', /data-dcui-sel-bg="1"[^{]*\{[^}]*color:\s*var\(--dcui-fg\)/.test(css));
 
+// 9.9.9：隐式优先级显式化（细项设置覆盖档位：顺序类 / !important 类）
+const at = s => css.indexOf(s);
+check('linkWeight 在 link=bold 之后（细项优先）', at('data-dcui-link-weight="medium"') > at('data-dcui-link="bold"') && at('data-dcui-link="bold"') > 0);
+check('quoteInk 在 quote 档之后（细项优先）', at('data-dcui-quote-ink="accent"') > at('data-dcui-quote="plain"') && at('data-dcui-quote="plain"') > 0);
+check('tableHeadWeight 在 thead=bold 之后（细项优先）', at('data-dcui-table-head-weight="bold"') > at('data-dcui-thead="bold"') && at('data-dcui-thead="bold"') > 0);
+check('emphWeight 在 emph=underline 之后（细项优先）', at('data-dcui-emph-weight="bold"') > at('data-dcui-emph="underline"') && at('data-dcui-emph="underline"') > 0);
+check('placeholderTone 用 !important 压过 placeholderFade', /data-dcui-placeholder-tone="accent"[^}]*!important/.test(css));
+check('codeBorder 用 !important 压过 codeStyle=flat', /data-dcui-code-border="1"[^}]*!important/.test(css));
+check('quote 档位 !important 优先于 quoteBg', /data-dcui-quote="plain"[^}]*!important/.test(css) && !/data-dcui-quote-bg="1"[^}]*!important/.test(css));
+
 console.log('');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');
