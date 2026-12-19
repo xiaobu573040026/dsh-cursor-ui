@@ -328,6 +328,9 @@ check('placeholderTone 用 !important 压过 placeholderFade', /data-dcui-placeh
 check('codeBorder 用 !important 压过 codeStyle=flat', /data-dcui-code-border="1"[^}]*!important/.test(css));
 check('quote 档位 !important 优先于 quoteBg', /data-dcui-quote="plain"[^}]*!important/.test(css) && !/data-dcui-quote-bg="1"[^}]*!important/.test(css));
 
+// 9.9.11：搜索支持英文设置键名（matchSearch 查 KEY_LABELS 反查中文标签）
+check('搜索支持英文设置键名（matchSearch 查 KEY_LABELS）', client.includes('Object.keys(KEY_LABELS)') && client.includes('k.toLowerCase() === term'));
+
 console.log('');
 if (failures.length) {
   console.log('RESULT: FAIL (' + failures.length + ')');

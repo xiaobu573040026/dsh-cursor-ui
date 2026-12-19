@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 9.9.11 — 2026-12-19
+
+### Added · 设置搜索支持英文设置键名（cardGap / cardTint / clockFmt …）
+
+**现象**：搜索框只匹配行的中文文本 + 有限的 `SEARCH_ALIAS`（accent/radius/…），输入英文设置键名（如 `cardgap`、`cardtint`、`clockFmt`）搜不到对应行。
+
+**修复**：`26-search.js` 的 `matchSearch` 增加一路反查 —— term 与 `KEY_LABELS` 的键（小写比较）匹配后，用它的中文标签再匹配行文本。
+
+**验证**（node 跑 matchSearch）：`cardgap`→卡片内间距 true、`cardtint`→卡片层次对比 true、`accent`→强调色 true、`zzz`→false、中文→true。
+
+**断言**：verify-settings 加「搜索支持英文设置键名（matchSearch 查 KEY_LABELS）」→ TOTAL 614→615，README/DELIVERY 同步。
+
+**行数**：26-search.js 仍 250 行（合并 readFolded 两行 + matchSearch 两行腾位）。
+
+### 回滚
+
+`git checkout v9.9.10`。
 ## 9.9.10 — 2026-12-19
 
 ### Fixed · /api/diag URL 超长会被 Node maxHeaderSize(16KB) 挡掉 → 诊断静默丢失
